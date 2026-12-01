@@ -21,13 +21,23 @@ export const revenueInputs = {
   rtmPerPatient: { label: "RTM revenue per patient each month", min: 0, max: 300, step: 1, default: 100, format: formatDollars },
 } as const satisfies Record<string, InputSpec>;
 
-export const rtmCodes = [
-  { code: "98975", use: "Setup and patient education, once per episode" },
-  { code: "98985", use: "Device supply, 2 to 15 days in 30" },
-  { code: "98977", use: "Device supply, 16 to 30 days in 30" },
-  { code: "98979", use: "Treatment management, first 10 to 19 minutes in a month" },
-  { code: "98980", use: "Treatment management, first 20 minutes in a month" },
-  { code: "98981", use: "Treatment management, each additional 20 minutes" },
+export const rtmCodeGroups = [
+  { name: "Setup", codes: [{ code: "98975", use: "Setup and education" }] },
+  {
+    name: "Device supply",
+    codes: [
+      { code: "98985", use: "2 to 15 days" },
+      { code: "98977", use: "16 to 30 days" },
+    ],
+  },
+  {
+    name: "Treatment management",
+    codes: [
+      { code: "98979", use: "10 to 19 minutes" },
+      { code: "98980", use: "First 20 minutes" },
+      { code: "98981", use: "Each extra 20 minutes" },
+    ],
+  },
 ] as const;
 
 export type InputKey = keyof typeof revenueInputs;

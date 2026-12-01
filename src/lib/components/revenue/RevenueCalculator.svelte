@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { NumberTicker } from "$lib/components/magic/number-ticker";
-	import { revenueInputs, revenueStreams, rtmCodes } from "@/lib/revenue";
+	import { revenueInputs, revenueStreams, rtmCodeGroups } from "@/lib/revenue";
 	import { calculatorCard, resultCard, resultNumber, resultTitle, resultFormula, totalCard, totalNumber } from "./styles";
 	import RangeField from "./RangeField.svelte";
 
@@ -49,16 +49,6 @@
 				<h4 class={resultTitle}>RTM revenue each month</h4>
 				<p class={resultFormula} aria-live="polite">{result.homeMonitoringFormula}</p>
 			</li>
-			<li class={calculatorCard}>
-				<h4 class="text-base font-semibold">Musculoskeletal RTM codes</h4>
-				<dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-					{#each rtmCodes as { code, use } (code)}
-						<dt class="font-semibold tabular-nums">{code}</dt>
-						<dd class="text-slate">{use}</dd>
-					{/each}
-				</dl>
-				<p class="mt-4 text-sm text-slate">Bill 98985 or 98977 in a 30-day period, not both. Coverage and rates depend on the payer.</p>
-			</li>
 		</ul>
 	</section>
 </div>
@@ -77,3 +67,20 @@
 	</div>
 	<p class="{resultFormula} sm:mt-8">Before any costs. An estimate, not a forecast.</p>
 </div>
+<section aria-labelledby="rtm-codes" class="{calculatorCard} mt-4">
+	<h3 id="rtm-codes" class="text-xl font-semibold tracking-[-0.015em]">Musculoskeletal RTM codes</h3>
+	<div class="mt-6 grid gap-8 sm:grid-cols-3">
+		{#each rtmCodeGroups as group (group.name)}
+			<div class="min-w-0">
+				<h4 class="text-sm font-semibold text-slate">{group.name}</h4>
+				<dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-2">
+					{#each group.codes as { code, use } (code)}
+						<dt class="font-semibold tabular-nums">{code}</dt>
+						<dd class="text-slate">{use}</dd>
+					{/each}
+				</dl>
+			</div>
+		{/each}
+	</div>
+	<p class="mt-6 text-sm text-slate">Device supply and treatment management are billed per 30 days. Bill 98985 or 98977, not both. Coverage and rates depend on the payer.</p>
+</section>
