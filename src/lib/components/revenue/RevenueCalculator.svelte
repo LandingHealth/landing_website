@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { NumberTicker } from "$lib/components/magic/number-ticker";
-	import { revenueInputs, revenueStreams } from "@/lib/revenue";
+	import { revenueInputs, revenueStreams, rtmCodes } from "@/lib/revenue";
 	import { calculatorCard, resultCard, resultNumber, resultTitle, resultFormula, totalCard, totalNumber } from "./styles";
 	import RangeField from "./RangeField.svelte";
 
@@ -48,6 +48,16 @@
 				<p class={resultNumber}><NumberTicker value={result.homeMonitoring} prefix="$" /></p>
 				<h4 class={resultTitle}>RTM revenue each month</h4>
 				<p class={resultFormula} aria-live="polite">{result.homeMonitoringFormula}</p>
+			</li>
+			<li class={calculatorCard}>
+				<h4 class="text-base font-semibold">Musculoskeletal RTM codes</h4>
+				<dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+					{#each rtmCodes as { code, use } (code)}
+						<dt class="font-semibold tabular-nums">{code}</dt>
+						<dd class="text-slate">{use}</dd>
+					{/each}
+				</dl>
+				<p class="mt-4 text-sm text-slate">Bill 98985 or 98977 in a 30-day period, not both. Coverage and rates depend on the payer.</p>
 			</li>
 		</ul>
 	</section>
