@@ -1,18 +1,20 @@
 <script lang="ts">
 	import { NumberTicker } from "$lib/components/magic/number-ticker";
 	import { revenueInputs, revenueStreams } from "@/lib/revenue";
-	import { calculatorCard, resultCard, resultNumber, resultTitle, resultFormula, totalCard } from "./styles";
+	import { calculatorCard, resultCard, resultNumber, resultTitle, resultFormula, totalCard, totalNumber } from "./styles";
 	import RangeField from "./RangeField.svelte";
 
 	let recoveryPatients = $state<number>(revenueInputs.recoveryPatients.default);
 	let monitoringPerPatient = $state<number>(revenueInputs.monitoringPerPatient.default);
 	let programPatients = $state<number>(revenueInputs.programPatients.default);
 	let programFee = $state<number>(revenueInputs.programFee.default);
+	let homePatients = $state<number>(revenueInputs.homePatients.default);
+	let rtmPerPatient = $state<number>(revenueInputs.rtmPerPatient.default);
 
-	const result = $derived(revenueStreams({ recoveryPatients, monitoringPerPatient, programPatients, programFee }));
+	const result = $derived(revenueStreams({ recoveryPatients, monitoringPerPatient, programPatients, programFee, homePatients, rtmPerPatient }));
 </script>
 
-<div class="grid gap-10 lg:grid-cols-2 lg:gap-8">
+<div class="grid gap-10 lg:grid-cols-3 lg:gap-8">
 	<section aria-labelledby="stream-recovery">
 		<h3 id="stream-recovery" class="text-xl font-semibold tracking-[-0.015em]">In recovery</h3>
 		<ul class="mt-4 grid gap-4">
@@ -37,10 +39,31 @@
 			</li>
 		</ul>
 	</section>
+	<section aria-labelledby="stream-home-monitoring">
+		<h3 id="stream-home-monitoring" class="text-xl font-semibold tracking-[-0.015em]">Home monitoring</h3>
+		<ul class="mt-4 grid gap-4">
+			<li class={calculatorCard}><RangeField name="homePatients" bind:value={homePatients} /></li>
+			<li class={calculatorCard}><RangeField name="rtmPerPatient" bind:value={rtmPerPatient} /></li>
+			<li class={resultCard}>
+				<p class={resultNumber}><NumberTicker value={result.homeMonitoring} prefix="$" /></p>
+				<h4 class={resultTitle}>RTM revenue each month</h4>
+				<p class={resultFormula} aria-live="polite">{result.homeMonitoringFormula}</p>
+			</li>
+		</ul>
+	</section>
 </div>
 <div class={totalCard}>
-	<p class="text-5xl font-semibold leading-none tracking-[-0.025em] text-blue tabular-nums sm:text-6xl"><NumberTicker value={result.total} prefix="$" /></p>
-	<h3 class={resultTitle}>Added revenue each month</h3>
-	<p class={resultFormula} aria-live="polite">{result.totalFormula}</p>
-	<p class={resultFormula}>Before any costs. An estimate, not a forecast.</p>
+	<div class="grid gap-10 sm:grid-cols-2 sm:gap-8">
+		<div class="min-w-0">
+			<p class={totalNumber}><NumberTicker value={result.total} prefix="$" /></p>
+			<h3 class={resultTitle}>Added revenue each month</h3>
+			<p class={resultFormula} aria-live="polite">{result.totalFormula}</p>
+		</div>
+		<div class="min-w-0">
+			<p class={totalNumber}><NumberTicker value={result.perYear} prefix="$" /></p>
+			<h3 class={resultTitle}>Added revenue per year</h3>
+			<p class={resultFormula} aria-live="polite">{result.perYearFormula}</p>
+		</div>
+	</div>
+	<p class="{resultFormula} sm:mt-8">Before any costs. An estimate, not a forecast.</p>
 </div>
