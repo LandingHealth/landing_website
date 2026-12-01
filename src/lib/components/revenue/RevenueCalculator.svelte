@@ -21,6 +21,21 @@
 	const streamHeading = "text-xl font-semibold tracking-[-0.015em]";
 </script>
 
+<div class={totalCard}>
+	<div class="grid gap-10 sm:grid-cols-2 sm:gap-8">
+		<div class="min-w-0">
+			<p class={totalNumber}><NumberTicker value={result.perYear} prefix="$" /></p>
+			<h3 class={resultTitle}>Added revenue per year</h3>
+			<p class={resultFormula} aria-live="polite">{result.perYearFormula}</p>
+		</div>
+		<div class="min-w-0">
+			<p class={totalNumber}><NumberTicker value={result.total} prefix="$" /></p>
+			<h3 class={resultTitle}>Added revenue each month</h3>
+			<p class={resultFormula} aria-live="polite">{result.totalFormula}</p>
+		</div>
+	</div>
+	<p class="{resultFormula} sm:mt-8">Before any costs. An estimate, not a forecast.</p>
+</div>
 <div class="grid gap-10 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-4">
 	<section aria-labelledby="stream-recovery" class={column}>
 		<h3 id="stream-recovery" class={streamHeading}>In recovery</h3>
@@ -94,18 +109,3 @@
 		98975.
 	</p>
 </section>
-<div class={totalCard}>
-	<div class="grid gap-10 sm:grid-cols-2 sm:gap-8">
-		<div class="min-w-0">
-			<p class={totalNumber}><NumberTicker value={result.total} prefix="$" /></p>
-			<h3 class={resultTitle}>Added revenue each month</h3>
-			<p class={resultFormula} aria-live="polite">{result.totalFormula}</p>
-		</div>
-		<div class="min-w-0">
-			<p class={totalNumber}><NumberTicker value={result.perYear} prefix="$" /></p>
-			<h3 class={resultTitle}>Added revenue per year</h3>
-			<p class={resultFormula} aria-live="polite">{result.perYearFormula}</p>
-		</div>
-	</div>
-	<p class="{resultFormula} sm:mt-8">Before any costs. An estimate, not a forecast.</p>
-</div>
