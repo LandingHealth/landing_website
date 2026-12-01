@@ -34,7 +34,7 @@ export default function RevenueSection() {
       <Sheet id="calculator" tone="white" round="top">
         <SectionHeading
           eyebrow="Calculator"
-          title="Add up both streams with your own numbers."
+          title="Add up all three streams with your own numbers."
           lead="Every input is your clinic’s own estimate. The monitoring figure is yours, not a Landing rate, and the program fee is yours to set."
         />
         <div className="mt-10 lg:mt-14">
