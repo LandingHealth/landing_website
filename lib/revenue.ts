@@ -14,31 +14,41 @@ export const formatDollars = (value: number) => dollars.format(value);
 
 export const revenueInputs = {
   recoveryPatients: { label: "Patients using Landing in recovery", min: 1, max: 500, step: 1, default: 40, format: count.format },
-  monitoringPerPatient: { label: "Your estimate of monitoring reimbursement per patient each month", min: 0, max: 300, step: 1, default: 100, format: formatDollars },
+  monitoringPerPatient: { label: "Reimbursement per patient each month", min: 0, max: 300, step: 1, default: 100, format: formatDollars },
   programPatients: { label: "Patients on your program after discharge", min: 1, max: 500, step: 1, default: 40, format: count.format },
   programFee: { label: "Monthly program fee per patient", min: 25, max: 1000, step: 1, default: 100, format: formatDollars },
   homePatients: { label: "Patients you monitor at home", min: 1, max: 500, step: 1, default: 40, format: count.format },
-  rtmPerPatient: { label: "RTM revenue per patient each month", min: 0, max: 300, step: 1, default: 100, format: formatDollars },
+  rtmPerPatient: { label: "RTM payment per patient each month", min: 0, max: 300, step: 1, default: 100, format: formatDollars },
 } as const satisfies Record<string, InputSpec>;
 
+type RtmCode = { code: string; use: string; rate: number };
+
+// Rounded CY 2026 Medicare national averages, non-facility. They vary by locality and payer.
 export const rtmCodeGroups = [
-  { name: "Setup", codes: [{ code: "98975", use: "Setup and education" }] },
+  { name: "Setup", note: "Once per episode", codes: [{ code: "98975", use: "Setup and education", rate: 22 }] },
   {
     name: "Device supply",
+    note: "Each 30 days, one of the two",
     codes: [
-      { code: "98985", use: "2 to 15 days" },
-      { code: "98977", use: "16 to 30 days" },
+      { code: "98985", use: "2 to 15 days of data", rate: 40 },
+      { code: "98977", use: "16 to 30 days of data", rate: 40 },
     ],
   },
   {
     name: "Treatment management",
+    note: "PT time each month",
     codes: [
-      { code: "98979", use: "10 to 19 minutes" },
-      { code: "98980", use: "First 20 minutes" },
-      { code: "98981", use: "Each extra 20 minutes" },
+      { code: "98979", use: "10 to 19 minutes", rate: 26 },
+      { code: "98980", use: "First 20 minutes", rate: 54 },
+      { code: "98981", use: "Each extra 20 minutes", rate: 41 },
     ],
   },
 ] as const;
+
+const rtmRate = (code: string) => rtmCodeGroups.flatMap((group): ReadonlyArray<RtmCode> => group.codes).find((row) => row.code === code)!.rate;
+
+// A month with 16+ days of data and 20 minutes of PT review: 98977 + 98980.
+export const typicalRtmMonth = rtmRate("98977") + rtmRate("98980");
 
 export type InputKey = keyof typeof revenueInputs;
 
