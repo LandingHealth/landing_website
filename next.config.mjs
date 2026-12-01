@@ -18,7 +18,7 @@ const nextConfig = {
     return [
       { source: "/apply", destination: "/careers#apply", permanent: false },
       { source: "/schedule", destination: "https://calendly.com/landinghealth", permanent: false },
-      { source: "/revenue", destination: "/resources/clinic-planning", permanent: true },
+      { source: "/resources/clinic-planning", destination: "/revenue", permanent: true },
       { source: "/devices", destination: "/safesock", permanent: true },
       { source: "/integration", destination: "/getting-started", permanent: true },
       { source: "/about", destination: "/company", permanent: true },

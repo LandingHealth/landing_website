@@ -29,7 +29,7 @@ const guides = [
     kind: "Calculators",
     title: "Clinic planning",
     text: "Estimate monthly revenue from monitoring patients in recovery and a paid program after discharge, using numbers you enter.",
-    href: "/resources/clinic-planning",
+    href: "/revenue",
   },
   {
     kind: "PDF",
