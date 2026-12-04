@@ -15,7 +15,7 @@ This file is the visual contract for the Landing Health marketing site. `app/glo
 
 ## Design direction
 
-- The site follows the visual system of vitalize.care: white and fog sheets, ink headings in Inter, one strong blue for actions, and soft blue gradient frames around product visuals. Landing keeps its own copy, logo, photos, and videos. Never copy Vitalize's logos, imagery, text, or font files.
+- The site follows the visual system of vitalize.care: white and fog sheets, ink headings in Geist, one strong blue for actions, and soft blue gradient frames around product visuals. Landing keeps its own copy, logo, photos, and videos. Never copy Vitalize's logos, imagery, text, or font files.
 - Sections alternate between white and `fog`. A sheet can round its top or bottom corners by 40px so it reads as laid over its neighbor.
 - Blue marks actions and position: the primary button, the active feature menu item, eyebrows, and links. It never fills a content section. The announcement bar is the one full-width blue band.
 - Product visuals sit inside a `GradientFrame`. The final call to action sits on the solid graphite `CtaSheet`. No other gradients, background images, or background video.
@@ -60,7 +60,7 @@ The Landing palette sits beside the semantic tokens as plain Tailwind colors.
 
 ## Typography
 
-HeroUI components inherit the site fonts. Everything is Inter (`font-sans`). Eyebrows and small labels are Geist Mono 500 (`font-mono`). Both load through `next/font/google` in `app/layout.tsx`.
+HeroUI components inherit the site fonts. Everything is Geist (`font-sans`). Eyebrows and small labels are Geist Mono 500 (`font-mono`). Both load through `next/font/google` in `app/layout.tsx`.
 
 Take every heading, lead, body, and label size from the `type` table in `lib/site.ts`. Do not write a new font size on a page.
 
@@ -165,7 +165,6 @@ Rules for new motion:
 
 ## Do
 
-- Read the component page in `.heroui-docs/react/` before you use a HeroUI component.
 - Start a section from `components/ui/` and the `type` table.
 - Keep the first paint useful without JavaScript. Text, links, and the first feature in the tour render on the server.
 - Add screenshots of every changed view to the pull request, before and after.
@@ -173,7 +172,6 @@ Rules for new motion:
 ## Don't
 
 - Don't hardcode a color, radius, shadow, or font size that a token or the `type` table already names.
-- Don't use `gray-*` utilities.
 - Don't put a second dark card or a second blue band on a page.
 - Don't restyle a HeroUI component until it stops looking like the rest of the site. Change the theme variables in `app/globals.css` so every component follows.
 - Don't install a component from another library when HeroUI has one. A VantaUI item is allowed only when HeroUI has no equivalent and the item follows this file.
@@ -186,4 +184,3 @@ Rules for new motion:
 - Section primitives: `components/ui/`
 - HeroUI default variables: `node_modules/@heroui/styles/dist/themes/default/variables.css`
 - HeroUI Tailwind token mappings: `node_modules/@heroui/styles/dist/themes/shared/theme.css`
-- HeroUI component docs: `.heroui-docs/react/components/`
