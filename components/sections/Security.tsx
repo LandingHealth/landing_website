@@ -49,7 +49,7 @@ const topics: readonly Topic[] = [
       { label: "Clinic staff", body: "Staff join by invitation only. There is no open sign-up for clinic accounts." },
       {
         label: "Patients",
-        body: "Patients are added by their PT and sign up with the email on their record. Landing links an account to a patient only through that invited email.",
+        body: "Patients are added by their PT and get an email with a temporary password at the address on their record. Landing links an account to a patient only through that invited email.",
       },
       {
         label: "Passwords and two-step",

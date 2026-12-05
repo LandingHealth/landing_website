@@ -47,7 +47,7 @@ const steps: readonly Step[] = [
   },
   {
     title: "Add a patient and assign exercises",
-    body: "Add each patient with one short form. Then assign their exercise sessions with sets, reps, rest, and your cues. The patient signs up with their email in a phone or laptop browser.",
+    body: "Add each patient with one short form. Then assign their exercise sessions with sets, reps, rest, and your cues. The patient gets an email with a temporary password and signs in on a phone or laptop browser.",
     visual: (
       <GradientFrame size="md">
         <div className="w-full max-w-lg">
