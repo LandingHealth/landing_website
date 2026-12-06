@@ -10,9 +10,9 @@ import { container, focusRing, type } from "@/lib/site";
 const text = type.prose;
 export const body = `mt-5 ${text}`;
 
-const link = `rounded-sm text-blue underline decoration-blue/30 underline-offset-2 hover:decoration-blue ${focusRing}`;
+const link = `rounded-sm text-navy underline decoration-navy/40 underline-offset-2 hover:decoration-navy ${focusRing}`;
 
-const prose = `${text} [&_a]:rounded-sm [&_a]:text-blue [&_a]:underline [&_a]:decoration-blue/30 [&_a]:underline-offset-2 [&_a:hover]:decoration-blue [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-ink [&>h2]:mt-12 [&>h2]:text-2xl [&>h2]:leading-[1.2] [&>h2]:font-semibold [&>h2]:tracking-[-0.01em] [&>h2]:text-balance [&>p]:mt-5 [&>p:first-child]:mt-0`;
+const prose = `${text} [&_a]:rounded-sm [&_a]:text-navy [&_a]:underline [&_a]:decoration-navy/40 [&_a]:underline-offset-2 [&_a:hover]:decoration-navy [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-attention [&>h2]:mt-12 [&>h2]:text-2xl [&>h2]:leading-[1.2] [&>h2]:font-semibold [&>h2]:tracking-[-0.01em] [&>h2]:text-balance [&>p]:mt-5 [&>p:first-child]:mt-0`;
 
 const measure = "mx-auto w-full max-w-[680px]";
 
@@ -55,9 +55,9 @@ const sidenoteSide = {
 function Sidenote({ n, side, children }: { n: number; side: keyof typeof sidenoteSide; children: ReactNode }) {
   return (
     <span
-      className={`hidden w-56 text-[13px] leading-[1.55] text-slate xl:mt-1 xl:mb-4 xl:block ${sidenoteSide[side]} [&_a]:rounded-sm [&_a]:text-blue [&_a]:underline [&_a]:decoration-blue/30 [&_a]:underline-offset-2`}
+      className={`hidden w-56 text-[13px] leading-[1.55] text-slate xl:mt-1 xl:mb-4 xl:block ${sidenoteSide[side]} [&_a]:rounded-sm [&_a]:text-navy [&_a]:underline [&_a]:decoration-navy/40 [&_a]:underline-offset-2`}
     >
-      <span className="mr-1 font-medium text-blue">{n}</span>
+      <span className="mr-1 font-medium text-navy">{n}</span>
       {children}
     </span>
   );
@@ -69,7 +69,7 @@ export function ArticleCard({ resource, rowOnPhones = false }: { resource: Resou
   return (
     <Link
       href={href}
-      className={`group flex h-full flex-col items-center rounded-3xl text-center ${row("max-sm:items-stretch max-sm:rounded-none max-sm:border-b max-sm:border-cloud max-sm:pb-[30px] max-sm:text-left")} ${focusRing}`}
+      className={`group flex h-full flex-col items-center rounded-3xl text-center ${row("max-sm:items-stretch max-sm:rounded-none max-sm:border-b max-sm:border-hair max-sm:pb-[30px] max-sm:text-left")} ${focusRing}`}
     >
       <Image
         src={cover.src}
@@ -77,9 +77,9 @@ export function ArticleCard({ resource, rowOnPhones = false }: { resource: Resou
         width={cover.width}
         height={cover.height}
         sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
-        className={`aspect-3/2 w-full rounded-2xl bg-fog object-cover ring-1 ring-ink/5 transition-opacity duration-300 group-hover:opacity-90 motion-reduce:transition-none ${row("max-sm:hidden")}`}
+        className={`aspect-3/2 w-full rounded-2xl bg-sky-soft object-cover ring-1 ring-navy/5 transition-opacity duration-300 group-hover:opacity-90 motion-reduce:transition-none ${row("max-sm:hidden")}`}
       />
-      <h3 className={`${type.h3} mt-5 text-balance group-hover:text-blue ${row("max-sm:mt-0 max-sm:truncate")}`}>{title}</h3>
+      <h3 className={`${type.h3} mt-5 text-balance underline-offset-4 group-hover:underline ${row("max-sm:mt-0 max-sm:truncate")}`}>{title}</h3>
       <p className={`${type.body} mx-auto mt-3 ${row("max-sm:mx-0 max-sm:mt-2.5 max-sm:truncate")}`}>{description}</p>
       <p className={`mt-4 text-sm text-mute ${row("max-sm:mt-3 max-sm:text-base")}`}>
         {rowOnPhones && <span className="sm:hidden">{author.name} <span aria-hidden>•</span> </span>}
@@ -126,11 +126,11 @@ export default function Article({
           height={cover.height}
           sizes="100vw"
           priority
-          className="mt-10 aspect-3/2 w-full rounded-3xl bg-fog object-cover ring-1 ring-ink/5 sm:aspect-5/2"
+          className="mt-10 aspect-3/2 w-full rounded-3xl bg-sky-soft object-cover ring-1 ring-navy/5 sm:aspect-5/2"
         />
 
-        <aside aria-label="Takeaway" className={`${measure} mt-12 rounded-2xl bg-fog p-6 sm:p-8`}>
-          <p className={`${type.label} text-blue`}>Takeaway</p>
+        <aside aria-label="Takeaway" className={`${measure} mt-12 rounded-2xl bg-sky-soft p-6 sm:p-8`}>
+          <p className={`${type.label} text-slate`}>Takeaway</p>
           <p className={`${text} mt-3 text-pretty`}>{takeaway}</p>
         </aside>
 
@@ -138,12 +138,12 @@ export default function Article({
 
         <section aria-labelledby="sources" className={`${measure} mt-16 border-t border-hair pt-10 xl:hidden`}>
           <h2 id="sources" className={type.h3}>Notes and sources</h2>
-          <ol className={`${type.small} mt-6 list-decimal space-y-3 pl-6 leading-[1.55] text-slate marker:text-blue`}>
+          <ol className={`${type.small} mt-6 list-decimal space-y-3 pl-6 leading-[1.55] text-slate marker:text-navy`}>
             {sources.list.map((source, index) => (
               <li
                 key={index}
                 id={`source-${index + 1}`}
-                className="scroll-mt-28 pl-1 break-words [&_a]:rounded-sm [&_a]:text-blue [&_a]:underline [&_a]:decoration-blue/30 [&_a]:underline-offset-2 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-ink"
+                className="scroll-mt-28 pl-1 break-words [&_a]:rounded-sm [&_a]:text-navy [&_a]:underline [&_a]:decoration-navy/40 [&_a]:underline-offset-2 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-attention"
               >
                 {source}{" "}
                 <a href={`#cite-${index + 1}`} aria-label={`Back to citation ${index + 1}`} className="no-underline!">
@@ -155,7 +155,7 @@ export default function Article({
         </section>
       </article>
 
-      <section aria-labelledby="related" className="bg-fog [--reveal-mask:var(--color-fog)]">
+      <section aria-labelledby="related" className="bg-sky-soft [--reveal-mask:var(--color-sky-soft)]">
         <div className={`${container} py-16 lg:py-20`}>
           <div className="flex flex-col items-center gap-4 text-center">
             <h2 id="related" className={type.h2}>Related reading</h2>

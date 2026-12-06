@@ -42,7 +42,7 @@ function subscribeToPhone(onChange: () => void) {
 const usePhone = () => useSyncExternalStore(subscribeToPhone, () => matchMedia(phoneQuery).matches, () => false);
 
 const menuTrigger = (
-  <Button isIconOnly variant="ghost" aria-label="Menu" className="size-9 rounded-[4px] text-ink lg:hidden">
+  <Button isIconOnly variant="ghost" aria-label="Menu" className="size-9 rounded-[4px] text-navy lg:hidden">
     <Icon name="menu" className="size-5" />
   </Button>
 );
@@ -67,7 +67,7 @@ function PhoneMenu({ pathname }: { pathname: string }) {
               <Link href="/" aria-label="Landing Health home" onClick={close} className={`shrink-0 rounded-sm ${focusRing}`}>
                 <BrandLockup wordmarkClassName="hidden h-[15px] min-[380px]:block" />
               </Link>
-              <Button isIconOnly variant="ghost" aria-label="Close menu" onPress={close} className="size-9 rounded-[4px] text-ink">
+              <Button isIconOnly variant="ghost" aria-label="Close menu" onPress={close} className="size-9 rounded-[4px] text-navy">
                 <Icon name="close" className="size-5" />
               </Button>
             </div>
@@ -81,7 +81,7 @@ function PhoneMenu({ pathname }: { pathname: string }) {
                       href={href}
                       aria-current={active ? "page" : undefined}
                       onClick={close}
-                      className={`self-start rounded-[4px] p-2 text-base leading-[1.2] font-medium ${focusRing} ${active ? "text-ink" : "text-slate"}`}
+                      className={`self-start rounded-[4px] p-2 text-base leading-[1.2] font-medium ${focusRing} ${active ? "text-navy" : "text-slate"}`}
                     >
                       {label}
                     </Link>
@@ -117,7 +117,7 @@ function DropdownMenu({ pathname }: { pathname: string }) {
                   href={href}
                   aria-current={isActive(pathname, href) ? "page" : undefined}
                   onPress={() => setOpen(false)}
-                  className={`rounded-[4px] px-3 py-2.5 text-base font-medium no-underline ${isActive(pathname, href) ? "text-ink" : "text-slate"}`}
+                  className={`rounded-[4px] px-3 py-2.5 text-base font-medium no-underline ${isActive(pathname, href) ? "text-navy" : "text-slate"}`}
                 >
                   {label}
                 </MenuLink>
@@ -150,7 +150,7 @@ export default function Header() {
                   key={href}
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`shrink-0 rounded-[4px] p-2 text-sm font-medium transition-colors hover:text-ink ${focusRing} ${active ? "text-ink" : "text-slate"}`}
+                  className={`shrink-0 rounded-[4px] p-2 text-sm font-medium transition-colors hover:text-navy ${focusRing} ${active ? "text-navy" : "text-slate"}`}
                 >
                   {label}
                 </Link>

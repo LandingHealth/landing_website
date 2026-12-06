@@ -20,7 +20,7 @@ const streams = [
 export default function RevenueSection() {
   return (
     <>
-      <Sheet tone="fog" round="top">
+      <Sheet tone="sky" round="top">
         <ul className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
           {streams.map(({ eyebrow, title, text }) => (
             <li key={eyebrow} className="min-w-0 rounded-3xl bg-white p-6 ring-1 ring-inset ring-hair sm:p-8">

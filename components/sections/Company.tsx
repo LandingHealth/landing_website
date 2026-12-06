@@ -73,18 +73,18 @@ export default function CompanySection() {
       <section className={`${container} pt-16 pb-16 sm:pt-24 lg:pt-28 lg:pb-24`}>
         <Eyebrow className="mb-6">Company</Eyebrow>
         <h1 className={`${type.h1} max-w-5xl`}>We’re building the between‑visit layer for physical therapy.</h1>
-        <div className="mt-12 grid gap-8 border-t-2 border-ink pt-8 lg:mt-16 lg:grid-cols-4 lg:gap-x-10">
+        <div className="mt-12 grid gap-8 border-t-2 border-navy pt-8 lg:mt-16 lg:grid-cols-4 lg:gap-x-10">
           <p className={`${type.lead} max-w-2xl text-pretty lg:col-span-2`}>
             Our goal is better outcomes from care that adjusts between visits, with less work for the people who deliver it.
           </p>
           <div className="lg:col-span-2 lg:text-right">
-            <p className={`${type.h1} text-blue tabular-nums`}>98.8%</p>
+            <p className={`${type.h1} tabular-nums`}>98.8%</p>
             <p className={`${type.body} mt-3 lg:ml-auto`}>of a patient’s week is spent outside the clinic.</p>
           </div>
         </div>
       </section>
 
-      <Sheet tone="fog" round="top">
+      <Sheet tone="sky" round="top">
         <SectionHeading align="split" eyebrow="What we believe" title="Four ideas shape every part of Landing." />
         <ol className="mt-12 grid border-t border-hair md:grid-cols-2 lg:mt-16">
           {principles.map(({ title, body }, index) => (
@@ -101,7 +101,7 @@ export default function CompanySection() {
         </ol>
       </Sheet>
 
-      <div className="bg-fog">
+      <div className="bg-sky-soft">
         <div className={`${container} pb-16 lg:pb-20`}>
           <DarkCard
             eyebrow="What we’re building"
@@ -130,7 +130,7 @@ export default function CompanySection() {
       <section className={`${container} pb-16 lg:pb-20`}>
         <ul className="grid gap-4 md:grid-cols-2 lg:gap-10">
           {doors.map(({ eyebrow, title, body, href, action }) => (
-            <li key={eyebrow} className="flex flex-col items-start rounded-3xl bg-fog p-8 max-sm:rounded-2xl sm:p-12">
+            <li key={eyebrow} className="flex flex-col items-start rounded-3xl bg-sky-soft p-8 max-sm:rounded-2xl sm:p-12">
               <Eyebrow className="mb-4">{eyebrow}</Eyebrow>
               <h2 className={type.h2}>{title}</h2>
               <p className={`${type.body} mt-3 break-words`}>{body}</p>

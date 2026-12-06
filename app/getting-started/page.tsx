@@ -94,7 +94,7 @@ export default function GettingStartedPage() {
         />
       </div>
 
-      <Sheet tone="fog" round="top">
+      <Sheet tone="sky" round="top">
         <SectionHeading
           align="center"
           title="Setup in three steps"
@@ -104,7 +104,7 @@ export default function GettingStartedPage() {
           {steps.map(({ title, body, visual }, index) => (
             <li key={title} className="grid items-center gap-6 lg:grid-cols-4 lg:gap-x-10">
               <div className="text-center">
-                <p className={`${type.label} text-blue`}>Step {String(index + 1).padStart(2, "0")}</p>
+                <p className={`${type.label} text-slate`}>Step {String(index + 1).padStart(2, "0")}</p>
                 <h3 className={`${type.h3} mt-3`}>{title}</h3>
                 <p className={`${type.body} mx-auto mt-3`}>{body}</p>
               </div>
@@ -115,7 +115,7 @@ export default function GettingStartedPage() {
       </Sheet>
 
       <Sheet round="top" bleed className={`${container} flex min-h-[calc(100svh-4.25rem)] flex-col py-4 sm:py-6`}>
-        <div className="grid flex-1 content-center items-center gap-4 rounded-3xl bg-blue px-5 py-5 text-white sm:gap-10 sm:p-12 lg:grid-cols-2 lg:gap-x-20 lg:p-16">
+        <div className="grid flex-1 content-center items-center gap-4 rounded-3xl bg-navy px-5 py-5 text-white sm:gap-10 sm:p-12 lg:grid-cols-2 lg:gap-x-20 lg:p-16">
           <div>
             <SectionHeading
               align="left"

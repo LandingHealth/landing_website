@@ -89,7 +89,7 @@ export default function ProductPage() {
         <NumberedRows items={workflow} heading="h2" className="mt-16 w-full lg:mt-20" />
       </Sheet>
 
-      <Sheet tone="fog" round="top">
+      <Sheet tone="sky" round="top">
         <SectionHeading
           align="center"
           eyebrow="How it works"

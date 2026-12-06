@@ -3,10 +3,10 @@ import Icon from "@/components/Icon";
 type SessionStatus = "inProgress" | "notStarted" | "complete" | "overdue";
 
 const sessionChip: Record<SessionStatus, { label: string; className: string }> = {
-  inProgress: { label: "In progress", className: "border-transparent bg-blue/10" },
-  notStarted: { label: "Not started", className: "border-ink/20" },
-  complete: { label: "Complete", className: "border-transparent bg-ink/10" },
-  overdue: { label: "Overdue", className: "border-blue" },
+  inProgress: { label: "In progress", className: "border-transparent bg-sky" },
+  notStarted: { label: "Not started", className: "border-navy/20" },
+  complete: { label: "Complete", className: "border-transparent bg-navy/10" },
+  overdue: { label: "Overdue", className: "border-transparent bg-attention/10 text-attention" },
 };
 
 const patient = {
@@ -62,7 +62,7 @@ const sessionGroups: { label: string; sessions: Session[] }[] = [
 ];
 
 const chipBase = "inline-flex items-center rounded border px-1.5 py-px text-[10.5px] font-medium";
-const rowCard = "flex items-center gap-3 rounded-md border border-ink/12 px-2.5 py-1.5";
+const rowCard = "flex items-center gap-3 rounded-md border border-navy/12 px-2.5 py-1.5";
 const smallLabel = "text-[10.5px] font-medium";
 const heading = "text-[13px] font-semibold";
 
@@ -73,7 +73,7 @@ function Chip({ status }: { status: SessionStatus }) {
 
 function PatientHeader() {
   return (
-    <div className="border-b border-ink/10 px-4 pb-3 pt-3 sm:px-5">
+    <div className="border-b border-navy/10 px-4 pb-3 pt-3 sm:px-5">
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-1">
           <Icon name="chevronLeft" className="size-3.5" />
@@ -81,7 +81,7 @@ function PatientHeader() {
         </span>
         <span className="flex items-center gap-2">
           Next
-          <kbd className="min-w-[1.75em] rounded-[0.35em] bg-white px-[0.5em] text-center font-sans text-[0.75em] leading-[1.7em] shadow-[inset_0_-1px_0_rgb(12_14_50/0.18),0_0_0_1px_rgb(12_14_50/0.12)]">
+          <kbd className="min-w-[1.75em] rounded-[0.35em] bg-white px-[0.5em] text-center font-sans text-[0.75em] leading-[1.7em] shadow-[inset_0_-1px_0_color-mix(in_oklab,var(--color-navy)_18%,transparent),0_0_0_1px_var(--color-hair)]">
             J
           </kbd>
         </span>
@@ -106,10 +106,10 @@ function PatientHeader() {
 
 function Brief() {
   return (
-    <div className="rounded-lg border border-ink/12 p-3">
+    <div className="rounded-lg border border-navy/12 p-3">
       <div className="flex items-start justify-between gap-3">
         <p className={heading}>Next appointment brief</p>
-        <span className={`${chipBase} shrink-0 border-transparent bg-blue/10`}>For your review</span>
+        <span className={`${chipBase} shrink-0 border-transparent bg-sky`}>For your review</span>
       </div>
       <p className="mt-1">Next visit · {brief.nextVisit}</p>
       <p className="mt-2.5 font-medium">Patient snapshot</p>
@@ -120,11 +120,11 @@ function Brief() {
       </ul>
       <div className="mt-2.5 flex items-center justify-between gap-3">
         <p className="font-medium">Exercise proposals for PT review</p>
-        <span className={`${chipBase} shrink-0 border-ink/20`}>In development</span>
+        <span className={`${chipBase} shrink-0 border-navy/20`}>In development</span>
       </div>
       <div className="mt-1 space-y-1.5">
         {brief.proposals.map(({ title, dose, rationale }) => (
-          <div key={title} className="rounded-md border border-ink/10 px-2.5 py-2">
+          <div key={title} className="rounded-md border border-navy/10 px-2.5 py-2">
             <p className="font-medium">{title}</p>
             <p className="mt-0.5">
               <span className="font-medium">Dose</span> {dose}
@@ -145,7 +145,7 @@ function Sessions() {
     <div>
       <div className="flex items-center justify-between">
         <p className={heading}>Sessions</p>
-        <span className="rounded border border-transparent bg-blue px-2 py-0.5 text-[11px] font-medium text-white">
+        <span className="rounded border border-transparent bg-navy px-2 py-0.5 text-[11px] font-medium text-white">
           New session
         </span>
       </div>
@@ -174,7 +174,7 @@ function Sessions() {
 
 const caption = "Sample patient and clinic data, shown for illustration.";
 
-const frame = "pointer-events-none relative select-none overflow-hidden rounded-[18px] border border-ink/10 bg-white text-left text-[11.5px] leading-[1.45] shadow-preview max-sm:shadow-none";
+const frame = "pointer-events-none relative select-none overflow-hidden rounded-[18px] border border-navy/10 bg-white text-left text-[11.5px] leading-[1.45] shadow-preview max-sm:shadow-none";
 
 export function ProgressPreview() {
   return (

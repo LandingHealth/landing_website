@@ -79,7 +79,7 @@ export default function CareersSection() {
                     aria-label={`Apply for ${role.title}`}
                     className={`group block py-6 sm:grid sm:grid-cols-[1.3fr_1fr_1fr_1fr] sm:items-baseline sm:gap-6 ${focusRing}`}
                   >
-                    <span className="block text-lg leading-snug transition-colors group-hover:text-blue">{role.title}</span>
+                    <span className="block text-lg leading-snug underline-offset-4 group-hover:underline">{role.title}</span>
                     <span className="mt-1 block text-slate sm:hidden">
                       {role.department} · {role.employment} · {role.location}
                     </span>
@@ -98,7 +98,7 @@ export default function CareersSection() {
         <DarkCard eyebrow="Expectations" title="Remote, with hours that fit." items={expectations} />
       </div>
 
-      <Sheet tone="fog" round="top" id="apply">
+      <Sheet tone="sky" round="top" id="apply">
         <SectionHeading eyebrow="Application process" title="Apply" />
         <div className="mx-auto mt-10 max-w-2xl rounded-3xl bg-white p-6 sm:p-10">
           <ApplicationForm />

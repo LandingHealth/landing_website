@@ -140,11 +140,11 @@ export default function LoadingChart() {
     >
       <div className="rounded-2xl bg-white p-5 shadow-preview sm:p-8">
         <div ref={measureRef}>
-          <p className="text-base font-semibold text-ink">Weight-bearing progression</p>
+          <p className="text-base font-semibold text-navy">Weight-bearing progression</p>
           <p className="mt-1 text-sm text-mute">Daily peak load against the prescribed restriction</p>
           <p className={`${type.label} mt-4 text-mute sm:mt-5`}>% body weight</p>
           <div
-            className="relative mt-1 rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            className="relative mt-1 rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-attention"
             tabIndex={0}
             role="group"
             aria-label="Daily peak load plot. Use the left and right arrow keys to read each day."
@@ -159,7 +159,7 @@ export default function LoadingChart() {
               onPointerDown={(event) => setActive(dayAt(event))}
               onPointerLeave={(event) => event.pointerType === "mouse" && setActive(null)}
             >
-              <rect x={futureStart} y={margin.top} width={plotWidthPx - margin.right - futureStart} height={plotHeight} className="fill-fog" />
+              <rect x={futureStart} y={margin.top} width={plotWidthPx - margin.right - futureStart} height={plotHeight} className="fill-sky-soft" />
 
               {ticks.map((tick) => (
                 <g key={tick}>
@@ -168,7 +168,7 @@ export default function LoadingChart() {
                     x2={plotWidthPx - margin.right}
                     y1={y(tick)}
                     y2={y(tick)}
-                    className={tick === 0 ? "stroke-ink/35" : "stroke-hair/70"}
+                    className={tick === 0 ? "stroke-navy/35" : "stroke-hair/70"}
                     strokeWidth={1}
                     shapeRendering="crispEdges"
                   />
@@ -178,23 +178,23 @@ export default function LoadingChart() {
                 </g>
               ))}
 
-              <line x1={futureStart} x2={futureStart} y1={margin.top - 14} y2={margin.top + plotHeight} className="stroke-ink/40" strokeWidth={1} shapeRendering="crispEdges" />
-              <text x={futureStart - 6} y={margin.top - 6} textAnchor="end" className={`${axisText} fill-ink`}>
+              <line x1={futureStart} x2={futureStart} y1={margin.top - 14} y2={margin.top + plotHeight} className="stroke-navy/40" strokeWidth={1} shapeRendering="crispEdges" />
+              <text x={futureStart - 6} y={margin.top - 6} textAnchor="end" className={`${axisText} fill-navy`}>
                 Today
               </text>
               <text x={futureStart + 6} y={margin.top - 6} className={`${axisText} fill-mute`}>
                 Planned
               </text>
 
-              <path d={steps} fill="none" className="stroke-ink" strokeWidth={1.5} strokeDasharray="6 4" />
+              <path d={steps} fill="none" className="stroke-navy" strokeWidth={1.5} strokeDasharray="6 4" />
               {phases.map((p) => (
                 <text key={p.fromWeek} x={edge((p.fromWeek - 1) * 7) + 4} y={y(p.limit) - 7} className={`${axisText} fill-slate`}>
                   {narrow ? `${p.limit}%` : `${p.limit}% · ${p.label}`}
                 </text>
               ))}
 
-              <path ref={lineRef} pathLength={1} d={line} fill="none" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" className="stroke-blue" />
-              {!narrow && days.map((v, i) => !isOver(i) && <circle key={i} cx={x(i)} cy={y(v)} r={2.5} className="fill-blue" />)}
+              <path ref={lineRef} pathLength={1} d={line} fill="none" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" className="stroke-navy" />
+              {!narrow && days.map((v, i) => !isOver(i) && <circle key={i} cx={x(i)} cy={y(v)} r={2.5} className="fill-navy" />)}
               {days.map((v, i) => isOver(i) && <circle key={i} cx={x(i)} cy={y(v)} r={4.5} strokeWidth={2} className="fill-danger stroke-white" />)}
 
               {Array.from({ length: weeks }, (_, w) => (
@@ -205,8 +205,8 @@ export default function LoadingChart() {
 
               {active !== null && (
                 <g>
-                  <line x1={x(active)} x2={x(active)} y1={margin.top} y2={margin.top + plotHeight} className="stroke-ink/40" strokeWidth={1} shapeRendering="crispEdges" />
-                  <circle cx={x(active)} cy={y(days[active])} r={4.5} strokeWidth={2} className={`${isOver(active) ? "fill-danger" : "fill-blue"} stroke-white`} />
+                  <line x1={x(active)} x2={x(active)} y1={margin.top} y2={margin.top + plotHeight} className="stroke-navy/40" strokeWidth={1} shapeRendering="crispEdges" />
+                  <circle cx={x(active)} cy={y(days[active])} r={4.5} strokeWidth={2} className={`${isOver(active) ? "fill-danger" : "fill-navy"} stroke-white`} />
                 </g>
               )}
 
@@ -241,7 +241,7 @@ export default function LoadingChart() {
               <span className="size-2.5 rounded-full bg-danger" />
             </LegendItem>
             <LegendItem label="Planned">
-              <span className="size-3 rounded-[3px] bg-fog ring-1 ring-hair ring-inset" />
+              <span className="size-3 rounded-[3px] bg-sky-soft ring-1 ring-hair ring-inset" />
             </LegendItem>
           </ul>
           <div className="sr-only">
@@ -310,7 +310,7 @@ function Tooltip({
         {rows.map((row) => (
           <li key={row.id} className="flex items-center gap-2 text-sm">
             <LineKey kind={row.kind} />
-            <span className="font-semibold text-ink tabular-nums">{row.value}</span>
+            <span className="font-semibold text-navy tabular-nums">{row.value}</span>
             <span className="text-slate">{row.label}</span>
           </li>
         ))}
@@ -323,9 +323,9 @@ function LineKey({ kind }: { kind: KeyKind }) {
   return (
     <svg width="16" height="8" viewBox="0 0 16 8" aria-hidden="true" className="shrink-0">
       {kind === "limit" ? (
-        <line x1="0" x2="16" y1="4" y2="4" strokeWidth="1.5" strokeDasharray="4 3" className="stroke-ink" />
+        <line x1="0" x2="16" y1="4" y2="4" strokeWidth="1.5" strokeDasharray="4 3" className="stroke-navy" />
       ) : (
-        <line x1="1" x2="15" y1="4" y2="4" strokeWidth="2" strokeLinecap="round" className="stroke-blue" />
+        <line x1="1" x2="15" y1="4" y2="4" strokeWidth="2" strokeLinecap="round" className="stroke-navy" />
       )}
     </svg>
   );

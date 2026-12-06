@@ -38,7 +38,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${geist.variable} ${robotoSerif.variable} ${geistMono.variable}`}>
-      <body className="bg-white font-sans text-ink antialiased">
+      <body className="bg-white font-sans text-navy antialiased">
         <Reveal />
         <AnnouncementBar />
         <Header />

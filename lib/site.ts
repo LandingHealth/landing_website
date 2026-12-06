@@ -53,9 +53,9 @@ const buttonBase =
   "inline-flex items-center justify-center rounded-[4px] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2";
 
 export const button = {
-  primary: `${buttonBase} bg-blue text-white hover:bg-blue/90 focus-visible:outline-ink`,
-  secondary: `${buttonBase} bg-fog/85 text-ink ring-1 ring-inset ring-ink/5 hover:bg-hair/50 focus-visible:outline-ink`,
-  light: `${buttonBase} bg-white text-ink hover:bg-white/90 focus-visible:outline-white`,
+  primary: `${buttonBase} bg-accent text-accent-foreground hover:bg-accent-hover focus-visible:outline-attention`,
+  secondary: `${buttonBase} bg-sky text-navy hover:bg-sky-hover focus-visible:outline-attention`,
+  light: `${buttonBase} bg-white text-navy hover:bg-white/90 focus-visible:outline-white`,
   onDark: `${buttonBase} bg-white/10 text-white ring-1 ring-inset ring-white/25 hover:bg-white/20 focus-visible:outline-white`,
 } as const;
 
@@ -70,7 +70,7 @@ export type ButtonVariant = keyof typeof button;
 export const gutter = "px-4 sm:px-10 lg:px-20";
 export const container = `mx-auto w-full max-w-[1440px] ${gutter}`;
 export const sectionPad = "py-16 lg:py-20";
-export const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+export const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-attention";
 
 export const type = {
   h1: "font-display font-[380] [font-stretch:110%] text-[clamp(2.5rem,1.6rem+3vw,3.75rem)] leading-[1] tracking-[-0.02em] text-balance",

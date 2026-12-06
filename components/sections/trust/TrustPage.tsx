@@ -3,7 +3,7 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import IndexNumber from "@/components/ui/IndexNumber";
 import { container, focusRing, type } from "@/lib/site";
 
-export const proseLink = `rounded-sm text-blue underline decoration-blue/30 underline-offset-4 hover:decoration-blue ${focusRing}`;
+export const proseLink = `rounded-sm text-navy underline decoration-navy/40 underline-offset-4 hover:decoration-navy ${focusRing}`;
 
 export type JumpLink = { id: string; label: string; note?: string };
 
@@ -36,7 +36,7 @@ export function TrustHero({
               <a href={`#${id}`} className={`group flex gap-4 py-3.5 ${focusRing}`}>
                 <IndexNumber index={index} />
                 <span>
-                  <span className="block font-medium text-ink group-hover:text-blue">{label}</span>
+                  <span className="block font-medium text-navy underline-offset-4 group-hover:underline">{label}</span>
                   {note && <span className={`${type.small} mt-1 block leading-[1.4] text-slate`}>{note}</span>}
                 </span>
               </a>
@@ -83,7 +83,7 @@ export function RuledRows({ rows }: { rows: readonly TrustRow[] }) {
     <dl className="flex grow flex-col border-t border-hair">
       {rows.map(({ label, body }) => (
         <div key={label} className="grid grow content-start gap-2 border-b border-hair py-5 md:grid-cols-3 md:gap-10">
-          <dt className="font-medium leading-[1.35] text-ink">{label}</dt>
+          <dt className="font-medium leading-[1.35] text-navy">{label}</dt>
           <dd className={`${type.body} md:col-span-2`}>{body}</dd>
         </div>
       ))}

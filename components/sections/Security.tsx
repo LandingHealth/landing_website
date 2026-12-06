@@ -133,7 +133,7 @@ export default function SecuritySection() {
               <li key={id}>
                 <a
                   href={`#${id}`}
-                  className={`${type.small} block rounded-[4px] bg-fog px-3 py-2 font-medium text-slate hover:text-ink ${focusRing}`}
+                  className={`${type.small} block rounded-[4px] bg-sky-soft px-3 py-2 font-medium text-slate hover:text-navy ${focusRing}`}
                 >
                   {title}
                 </a>
@@ -143,7 +143,7 @@ export default function SecuritySection() {
         </nav>
       </section>
 
-      <Sheet tone="fog" round="top" className="flex flex-col gap-20 lg:gap-28">
+      <Sheet tone="sky" round="top" className="flex flex-col gap-20 lg:gap-28">
         {topics.map(({ id, title, art, items }, index) => {
           const cell = cellWidth(items.length + (art ? 1 : 0));
           return (

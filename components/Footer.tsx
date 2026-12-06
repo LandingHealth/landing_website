@@ -6,7 +6,7 @@ const linkClass = `rounded-sm text-base font-medium text-white underline-offset-
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/12 bg-graphite px-4 pt-6 pb-16 text-white sm:px-6">
+    <footer className="border-t border-white/12 bg-navy px-4 pt-6 pb-16 text-white sm:px-6">
       <div className="grid gap-y-10 lg:grid-cols-2">
         <p className="text-base text-white/55">© {new Date().getFullYear()} Landing Health</p>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6">

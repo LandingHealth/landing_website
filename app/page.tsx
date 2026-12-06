@@ -98,7 +98,7 @@ export default function Home() {
           </div>
         </div>
         <figure style={delay(380)} className={`${container} relative mt-14 motion-safe:animate-arrive max-sm:mt-10 max-sm:px-6 sm:mt-18`}>
-          <GradientFrame className="max-sm:rounded-xl max-sm:border-edge max-sm:bg-frame-glow max-sm:p-6">
+          <GradientFrame className="max-sm:rounded-xl max-sm:p-6">
             <ExpandableMedia
               media={{
                 video: {
@@ -114,7 +114,7 @@ export default function Home() {
         </figure>
       </section>
 
-      <Sheet tone="fog" round="top">
+      <Sheet tone="sky" round="top">
         <SectionHeading align="center" title="From the home session to the next visit." />
         <div className="mt-12 grid gap-x-10 gap-y-14 max-sm:gap-y-10 lg:mt-16 lg:grid-cols-3">
           {features.map(({ id, title, body, link, visual }) => (
@@ -127,7 +127,7 @@ export default function Home() {
               <p className="mt-auto pt-5 max-sm:pt-4">
                 <a
                   href={`/product#${id}`}
-                  className={`rounded-sm font-medium text-blue underline-offset-4 hover:underline ${focusRing}`}
+                  className={`rounded-sm font-medium text-navy underline-offset-4 hover:underline ${focusRing}`}
                 >
                   {link} <span aria-hidden>→</span>
                 </a>

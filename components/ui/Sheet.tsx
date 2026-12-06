@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { container, sectionPad } from "@/lib/site";
 
 const tones = {
-  white: { sheet: "bg-white", under: "bg-fog" },
-  fog: { sheet: "bg-fog [--reveal-mask:var(--color-fog)]", under: "bg-white" },
+  white: { sheet: "bg-white", under: "bg-sky-soft" },
+  sky: { sheet: "bg-sky-soft [--reveal-mask:var(--color-sky-soft)]", under: "bg-white" },
 } as const;
 
 const corners = {

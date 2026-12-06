@@ -15,11 +15,12 @@ This file is the visual contract for the Landing Health marketing site. `app/glo
 
 ## Design direction
 
-- The site follows the visual system of vitalize.care: white and fog sheets, ink headings in Geist, one strong blue for actions, and soft blue gradient frames around product visuals. Landing keeps its own copy, logo, photos, and videos. Never copy Vitalize's logos, imagery, text, or font files.
-- Sections alternate between white and `fog`. A sheet can round its top or bottom corners by 40px so it reads as laid over its neighbor.
-- Blue marks actions and position: the primary button, the active feature menu item, eyebrows, and links. It never fills a content section. The announcement bar is the one full-width blue band.
-- Product visuals sit inside a `GradientFrame`. The final call to action sits on the solid graphite `CtaSheet`. No other gradients, background images, or background video.
-- `blue` also fills the one dark card per page (`DarkCard`), such as how Landing partners with a clinic. Below `sm` it follows vitalize.care's partner card layout in Landing's blue: 16px corners, each step stacks the mono number, the H3 and the body 12px apart, with a `white/25` rule 24px under every step, the last included.
+- The site wears the palette of the Landing apps (the PT app, patient web and the native app): white and `sky-soft` sheets, `navy` text, `sky` panels around product visuals, and `orange` for the primary action. The apps' theme files are the reference: `landing_assistant/src/app/globals.css`, `landing_patient_facing_app/src/app/globals.css` and `landing_patient_mobile/src/ui/theme.ts`. A color that is not in those files does not belong on the site.
+- The page layouts follow vitalize.care. Landing keeps its own copy, logo, photos, and videos. Never copy Vitalize's logos, imagery, text, or font files.
+- Sections alternate between white and `sky-soft`. A sheet can round its top or bottom corners by 40px so it reads as laid over its neighbor.
+- Orange fills the primary button and nothing else. It never colors text, and white text never sits on it, because both pairs fall under 4.5:1. Navy does the rest of the marking, as it does in the apps: links are navy and underlined, the active feature menu item is navy with a navy rule, and a title that is a link underlines on hover. Eyebrows, small labels and index numbers are `slate`. The announcement bar is the one full-width `sky` band.
+- Product visuals sit inside a `GradientFrame`, which is a flat `sky` panel with a `hair` border. The component keeps its old name. The final call to action sits on the solid navy `CtaSheet`. No gradients, background images, or background video.
+- `navy` also fills the one dark card per page (`DarkCard`), such as how Landing partners with a clinic. Below `sm` it follows vitalize.care's partner card layout in Landing's navy: 16px corners, each step stacks the mono number, the H3 and the body 12px apart, with a `white/25` rule 24px under every step, the last included.
 - The site has one mode. Do not add dark mode, a `.dark` class, `data-theme="dark"`, or a `prefers-color-scheme` rule.
 - Build from HeroUI components before you write a custom control. Style them with the tokens below.
 
@@ -29,34 +30,52 @@ Use the semantic HeroUI utilities for anything built from HeroUI components. Use
 
 | Role | Tailwind utilities | CSS variables | Value | Use |
 | --- | --- | --- | --- | --- |
-| Canvas | `bg-background text-foreground` | `--background`, `--foreground` | white, ink | Page background and default text |
+| Canvas | `bg-background text-foreground` | `--background`, `--foreground` | white, navy | Page background and default text |
 | Surface | `bg-surface` | `--surface` | white | Cards and accordions |
-| Secondary surface | `bg-surface-secondary` | `--surface-secondary` | fog | A quiet nested region |
+| Secondary surface | `bg-surface-secondary` | `--surface-secondary` | sky-soft | A quiet nested region |
 | Overlay | `bg-overlay` | `--overlay` | white | Menus, popovers, dialogs |
-| Accent | `bg-accent text-accent-foreground` | `--accent`, `--accent-foreground` | blue, white | The primary action |
-| Neutral action | `bg-default text-default-foreground` | `--default`, `--default-foreground` | fog, ink | Neutral controls and selected states |
-| Focus | `outline-focus`, `ring-focus` | `--focus` | ink | Focus outline on every control |
-| Link | none | `--link` | blue | HeroUI `Link` color |
-| Field | `bg-field text-field-foreground` | `--field-background`, `--field-foreground`, `--field-border` | white, ink, hair 1px | Inputs and text areas |
+| Accent | `bg-accent text-accent-foreground`, `hover:bg-accent-hover` | `--accent`, `--accent-foreground`, `--accent-hover` | orange, navy, orange-hover | The primary action |
+| Neutral action | `bg-default text-default-foreground` | `--default`, `--default-foreground` | sky-soft, navy | Neutral controls and selected states |
+| Focus | `outline-focus`, `ring-focus` | `--focus` | attention | Focus outline on every control |
+| Link | none | `--link` | navy | HeroUI `Link` color |
+| Field | `bg-field text-field-foreground` | `--field-background`, `--field-foreground`, `--field-border` | white, navy, navy at 20% 1px | Inputs and text areas |
 | Border and separator | `border-border`, `border-separator` | `--border`, `--separator` | hair | Component edges and rules |
-| Danger | `text-danger`, `bg-danger` | `--danger` | `oklch(0.52 0.2 26)` | Validation errors only |
+| Danger | `text-danger`, `bg-danger` | `--danger` | attention | Validation errors and the over-limit marks in the SafeSock chart. The apps have no red |
 
-Ink is the focus color because it keeps at least 3:1 against white, fog, and the blue bar. On a blue fill, use `focus-visible:outline-white`, as the `onDark` button does.
+Attention is the focus color, as in the apps. It keeps at least 4.9:1 against white, `sky-soft` and `sky`. On a navy fill, use `focus-visible:outline-white`, as the `onDark` button does.
 
 The Landing palette sits beside the semantic tokens as plain Tailwind colors.
 
 | Utility stem | Value | Use |
 | --- | --- | --- |
-| `ink` | `#191f2d` | Headings and primary text |
-| `slate` | `#545a62` | Body text, leads, nav links |
-| `mute` | `#9298a2` | Inactive feature menu items, captions |
-| `hair` | `#cad0d7` | Rules between menu items and rows |
-| `blue` | `#186ff1` | Primary buttons, active menu item, eyebrows, links, the announcement bar |
-| `blue-light` | `#3d8bff` | Unused since the dark card moved to blue |
-| `fog` | `#f4f4f4` | Alternate section background, secondary button |
-| `edge` | `#bfcfdd` | The 1px border around the phone hero frame and phone media tiles |
+| `navy` | `#0c0e32` | Headings and primary text, the dark card, the CTA sheet, the footer, the active feature menu item |
+| `sky` | `#dcebf4` | Frames around product visuals, the announcement bar, the secondary button, chips |
+| `sky-soft` | `#eef5f9` | Alternate section background, quiet cards |
+| `sky-hover` | sky mixed with 8% black | Hover on a sky fill |
+| `orange` | `#ea652b` | The primary button fill and the logo mark. Never text |
+| `orange-hover` | `#f07a45` | Hover on the primary button |
+| `attention` | `#a4471e` | Focus outlines, validation errors, the over-limit chart marks. The one orange that may color text |
+| `ready` | `#157a46` | A positive status dot |
+| `slate` | navy at 75% | Body text, leads, nav links, eyebrows, index numbers |
+| `mute` | navy at 60% | Inactive feature menu items, captions |
+| `hair` | navy at 12% | Rules, card and frame borders |
 
-`app/globals.css` holds three background utilities. `bg-frame` is the soft blue gradient frame behind product visuals, near-white blue at the top left into `#4f8df5` at the bottom right. `bg-frame-glow` is the phone hero frame, pale `#f2f7ff` at the top deepening into a bright `#4391f4` pool at the bottom, recreated in CSS from colors sampled off vitalize.care's frame image. `bg-cta` is solid `graphite` (`#262626`) behind the final call to action, with white text and a white button.
+The apps write secondary text and rules as navy at an opacity (`text-foreground/75`, `border-foreground/12`). `slate`, `mute` and `hair` name the three steps this site uses, so they are see-through colors. Put them on white, `sky-soft` or `sky` only. On a navy fill use `white/85` for text and `white/25` for rules.
+
+Contrast, measured for text on each background (WCAG ratio, 4.5:1 is the floor for body text):
+
+| Text | On white | On sky-soft | On sky |
+| --- | --- | --- | --- |
+| `navy` | 18.7 | 17.0 | 15.3 |
+| `slate` | 8.6 | 8.1 | 7.7 |
+| `mute` | 5.0 | 4.8 | 4.7 |
+| `attention` | 6.0 | 5.5 | 4.9 |
+
+On `orange`, navy text is 5.7 and white text is 3.3. On `navy`, white is 18.7, `white/85` is 13.5 and `white/55` is 6.2. `orange` on white is 3.3, which is why it never colors text.
+
+`app/globals.css` holds two background utilities. `bg-frame` is the flat `sky` panel behind product visuals. `bg-cta` is solid `navy` behind the final call to action, with white text and a white button.
+
+Two colors sit outside the palette on purpose. `app/safesock/page.tsx` sets `#f1f1ee` behind the SafeSock render because that gray is the background baked into the image. `components/EncryptionLock.tsx` keeps the red and green of the ported lock animation.
 
 ## Typography
 
@@ -77,7 +96,7 @@ Take every heading, lead, body, and label size from the `type` table in `lib/sit
 | `small` | 15px, size only | Capability lists, meta rows, notes under a heading |
 | `caption` | 13px, size only | Field hints, errors, and range labels |
 
-- Headings carry no color of their own. They inherit ink from the body and white inside the blue card.
+- Headings carry no color of their own. They inherit navy from the body and white inside the navy card.
 - Headings use sentence case and `text-balance`.
 - Use tabular numbers for values that change, such as the revenue calculator totals.
 
@@ -87,7 +106,7 @@ The spacing base is 4px through Tailwind spacing utilities.
 
 - `container` in `lib/site.ts` gives a 1280px content width with 80px gutters at 1440, 40px on tablets, and 16px on phones. `gutter` is the same padding without the max width.
 - `sectionPad` is 80px top and bottom on desktop, 64px on phones.
-- Use `components/ui/Sheet.tsx` for a white or fog section. It already applies `container` and `sectionPad`. Pass `bleed` when the content must run edge to edge, such as the SafeSock scroll stage.
+- Use `components/ui/Sheet.tsx` for a white or `sky-soft` section (`tone="sky"`). It already applies `container` and `sectionPad`. Pass `bleed` when the content must run edge to edge, such as the SafeSock scroll stage.
 - Wide layouts use a four-column grid with 40px gaps. The feature tour puts its menu in column one, the demo in columns two and three, and the text in column four. `SectionHeading align="split"` uses the same grid.
 - Never crop a product video to fit a frame. Fit the frame to the video.
 - The header must fit one row at 320px wide. Below `lg` the navigation links live in the menu.
@@ -96,10 +115,10 @@ The spacing base is 4px through Tailwind spacing utilities.
 
 - Buttons and fields use 4px corners. Do not use pill-shaped buttons.
 - Large frames, image cards, and the dark card use 24px (`rounded-3xl`).
-- Feature demo frames use 16px (`rounded-2xl`, `GradientFrame size="md"`). Below `sm` they become vitalize.care's media tile: a 3:2 box (taller content grows it), a 1px `edge` border, `bg-frame-glow`, no padding, and the screen or clip centered at 79% of the width with no shadow. Home feature text sits left-aligned under the tile, the title 24px below it, the body 10px under the title and the link 16px under the body, with 40px between features. /product tour text is left-aligned below `sm` too.
+- Feature demo frames use 16px (`rounded-2xl`, `GradientFrame size="md"`). Below `sm` they become vitalize.care's media tile: a 3:2 box (taller content grows it), a 1px `hair` border, `bg-frame`, no padding, and the screen or clip centered at 79% of the width with no shadow. Home feature text sits left-aligned under the tile, the title 24px below it, the body 10px under the title and the link 16px under the body, with 40px between features. /product tour text is left-aligned below `sm` too.
 - Sheets use 40px on tablets and up, 24px on phones. The CTA sheet is square.
 - Media inside a frame uses 12px (`rounded-xl`).
-- Below `sm` the home hero frame matches vitalize.care's phone frame: 342px wide (24px side margins), 12px corners, 24px padding, a 1px `edge` border and `bg-frame-glow`. Its video fills the frame with 10px corners and no shadow.
+- Below `sm` the home hero frame matches vitalize.care's phone frame: 342px wide (24px side margins), 12px corners, 24px padding, a 1px `hair` border and `bg-frame`. Its video fills the frame with 10px corners and no shadow.
 
 ## Elevation
 
@@ -116,15 +135,15 @@ Page chrome is rendered by `app/layout.tsx`: `AnnouncementBar`, `Header`, then t
 - **Announcement bar.** `components/AnnouncementBar.tsx` reads the single `announcement` entry in `lib/site.ts`. Set it to `null` to hide the bar.
 - **Header.** Logo left, `navigation` centered, a secondary Contact button and a primary Book a demo button on the right. Below `lg`, the links move into the HeroUI Popover menu from `sm`, and into the phone menu below `sm`.
 - **Phone menu.** Below `sm` the menu is a HeroUI `Drawer` (placement top) that starts at the header's top edge, so the announcement bar stays visible while it is on screen, and fills the rest of the screen, following vitalize.care. Its first row repeats the closed header with a close icon in place of the menu icon. Below it a 20px-padded column holds the links (8px padding, 4px apart, so the labels sit 39px apart and start 28px from the edge) and, pinned to the bottom with 8px padding and 12px between them, full-width 39px Contact and Book a demo buttons. The drawer keeps focus inside, closes on Escape and returns focus to the trigger, locks page scroll, and the trigger carries `aria-expanded`.
-- **CTA sheet.** `components/ui/CtaSheet.tsx`. A full-bleed, square-cornered graphite section with a centered white H2, a short lead, and one white `light` Book a demo button. It takes no props: the heading and lead come from `demo` in `lib/site.ts`, so every page closes on the same text.
-- **Footer.** Solid `graphite` under the `CtaSheet`, split from it by a faint hairline. Copyright on the left, then the two untitled `footerColumns` from `lib/site.ts` (site pages, then Contact and LinkedIn). Edge-to-edge padding like the header.
+- **CTA sheet.** `components/ui/CtaSheet.tsx`. A full-bleed, square-cornered navy section with a centered white H2, a short lead, and one white `light` Book a demo button. It takes no props: the heading and lead come from `demo` in `lib/site.ts`, so every page closes on the same text.
+- **Footer.** Solid `navy` under the `CtaSheet`, split from it by a faint hairline. Copyright on the left, then the two untitled `footerColumns` from `lib/site.ts` (site pages, then Contact and LinkedIn). Edge-to-edge padding like the header.
 - **Section primitives.** `components/ui/` holds `Eyebrow`, `SectionHeading`, `Sheet`, `GradientFrame`, `DarkCard`, `FeatureTour`, `NumberedRows`, `IndexNumber`, `InDevelopment`, and `BackLink`. Build page sections from these before you write new layout.
-- **Numbered rows.** `NumberedRows` is the ruled three-column list with a mono index, an H3, and a short body. `IndexNumber` is that blue mono `01` on its own, with `onDark` for the blue card.
+- **Numbered rows.** `NumberedRows` is the ruled three-column list with a mono index, an H3, and a short body. `IndexNumber` is that slate mono `01` on its own, with `onDark` for the navy card.
 - **Status chip.** `InDevelopment` is the one marker for anything not built yet. Use it instead of writing "In development:" into copy.
-- **Article list.** On /resources, below `sm`, each article is a vitalize.care blog row: no cover, the title and summary on one line each (truncated), the author and date in `mute` under them, and a 1px `cloud` rule 30px below. From `sm` the articles stay cards with covers. Guides stay cards at every width.
+- **Article list.** On /resources, below `sm`, each article is a vitalize.care blog row: no cover, the title and summary on one line each (truncated), the author and date in `mute` under them, and a 1px `hair` rule 30px below. From `sm` the articles stay cards with covers. Guides stay cards at every width.
 - **Back link.** `BackLink` is the small mono link above a page title that returns to its parent, such as Resources.
-- **Feature tour.** `FeatureTour` is the sticky feature menu. It takes a list of features, each with a `demo` node. The feature crossing the middle of the viewport is active. Its menu item turns blue with a blue rule and carries `aria-current="location"`, and the other features dim to 30% on desktop. On phones the menu is a sticky row of chips.
-- **Buttons.** A call to action that navigates is a link, so use `components/ButtonLink.tsx`, which carries the press ripple. Variants are `primary` (blue), `secondary` (fog), and `onDark`. Use the HeroUI `Button` for an action inside a form or a control.
+- **Feature tour.** `FeatureTour` is the sticky feature menu. It takes a list of features, each with a `demo` node. The feature crossing the middle of the viewport is active. Its menu item turns navy with a navy rule and carries `aria-current="location"`, and the other features dim to 30% on desktop. On phones the menu is a sticky row of chips.
+- **Buttons.** A call to action that navigates is a link, so use `components/ButtonLink.tsx`, which carries the press ripple. Variants are `primary` (orange with navy text), `secondary` (sky), `light` (white, for the CTA sheet), and `onDark`. Use the HeroUI `Button` for an action inside a form or a control.
 - **Forms.** Use HeroUI `Form`, `TextField`, `Label`, `Description`, `Input`, `TextArea`, and `FieldError`. Labels sit above the field. Show a validation message under the field it belongs to. Show a pending state on the submit button while the request runs.
 - **Disclosure.** Use HeroUI `Accordion` for stacked questions. Style it as a ruled list with `hair` rules and the `plus` icon that turns 45 degrees when open.
 - **Overlays.** Use HeroUI overlay components so focus, Escape, and outside press behave correctly. Do not build a menu or dialog from a `div`.
@@ -153,13 +172,13 @@ Rules for new motion:
 - Use `--ease-out-soft` for custom transitions, and keep them under 400ms for controls.
 - Every animation stops or shortens under `prefers-reduced-motion: reduce`. Use `motion-reduce:transition-none` on custom transitions.
 - HeroUI sets `view-transition-name: none` on the root. `app/globals.css` restores the default so the media expand transition keeps its cross-fade. Do not remove that rule.
-- The line reveal mask takes its color from `--reveal-mask`. A fog `Sheet` sets it, so rules on fog reveal cleanly.
+- The line reveal mask takes its color from `--reveal-mask`. A sky `Sheet` sets it, so rules on `sky-soft` reveal cleanly.
 
 ## Interaction
 
-- Every interactive element shows a 2px focus outline with a 2px offset on keyboard focus. Use `focusRing` from `lib/site.ts`. On blue, use a white outline.
+- Every interactive element shows a 2px focus outline with a 2px offset on keyboard focus. Use `focusRing` from `lib/site.ts`. On navy, use a white outline.
 - Style HeroUI states with the React Aria data attributes, such as `data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`, and `data-invalid`.
-- Navigation links are slate and turn ink on hover. The current page is ink and carries `aria-current="page"`.
+- Navigation links are slate and turn navy on hover. The current page is navy and carries `aria-current="page"`.
 - Disabled controls use the HeroUI default opacity of 0.5.
 - Touch targets are at least 36px tall. Icon-only buttons have an accessible name.
 
@@ -172,7 +191,7 @@ Rules for new motion:
 ## Don't
 
 - Don't hardcode a color, radius, shadow, or font size that a token or the `type` table already names.
-- Don't put a second dark card or a second blue band on a page.
+- Don't put a second dark card or a second sky band on a page.
 - Don't restyle a HeroUI component until it stops looking like the rest of the site. Change the theme variables in `app/globals.css` so every component follows.
 - Don't install a component from another library when HeroUI has one. A VantaUI item is allowed only when HeroUI has no equivalent and the item follows this file.
 - Don't state a compliance claim, a payout term, or a patient outcome that the page copy does not already make.

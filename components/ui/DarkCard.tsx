@@ -23,7 +23,7 @@ export default function DarkCard({
   className?: string;
 }) {
   return (
-    <div className={`rounded-3xl bg-blue px-6 py-10 text-white max-sm:rounded-2xl sm:p-12 lg:grid lg:grid-cols-2 lg:gap-x-20 lg:p-16 ${className}`}>
+    <div className={`rounded-3xl bg-navy px-6 py-10 text-white max-sm:rounded-2xl sm:p-12 lg:grid lg:grid-cols-2 lg:gap-x-20 lg:p-16 ${className}`}>
       <div className="flex flex-col items-start">
         {eyebrow && <Eyebrow onDark className="mb-4">{eyebrow}</Eyebrow>}
         <h2 className={type.h2}>{title}</h2>

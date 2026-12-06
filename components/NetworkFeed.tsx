@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 type Tone = "on" | "off";
 
 const dot: Record<Tone, string> = {
-  on: "bg-emerald-500",
-  off: "bg-rose-400",
+  on: "bg-ready",
+  off: "bg-attention",
 };
 
 const rows: { label: string; status: string; tone: Tone }[] = [
@@ -62,7 +62,7 @@ export default function NetworkFeed() {
           .map(({ label, status, tone }) => (
             <li key={label} className="grid grid-rows-[1fr] motion-safe:animate-feed-row">
               <div className="min-h-0 pb-1.5">
-                <div className="flex items-center gap-2 whitespace-nowrap rounded-lg border border-ink/12 bg-white px-2.5 py-1.5 text-xs leading-4 motion-safe:animate-feed-card">
+                <div className="flex items-center gap-2 whitespace-nowrap rounded-lg border border-navy/12 bg-white px-2.5 py-1.5 text-xs leading-4 motion-safe:animate-feed-card">
                   <span className={`size-1.5 shrink-0 rounded-full ${dot[tone]}`} />
                   <span className="font-medium">{label}</span>
                   <span className="ml-auto">{status}</span>

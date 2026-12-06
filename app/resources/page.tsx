@@ -53,7 +53,7 @@ export default function ResourcesPage() {
         />
       </Sheet>
 
-      <Sheet tone="fog" round="top">
+      <Sheet tone="sky" round="top">
         <SectionHeading eyebrow="Practical guides" title="Plan your clinic’s first steps." />
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {guides.map((guide) => (
@@ -64,10 +64,10 @@ export default function ResourcesPage() {
                 prefetch={"download" in guide ? false : undefined}
                 className={`group flex h-full flex-col items-center rounded-3xl bg-white p-6 text-center transition-colors duration-150 hover:bg-white/70 motion-reduce:transition-none sm:p-8 ${focusRing}`}
               >
-                <span className={`${type.label} text-blue`}>{guide.kind}</span>
-                <h3 className={`${type.h3} mt-10 group-hover:text-blue`}>{guide.title}</h3>
+                <span className={`${type.label} text-slate`}>{guide.kind}</span>
+                <h3 className={`${type.h3} mt-10 underline-offset-4 group-hover:underline`}>{guide.title}</h3>
                 <p className={`${type.body} mt-3 flex-1`}>{guide.text}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-base font-medium text-blue">
+                <span className="mt-6 inline-flex items-center gap-2 text-base font-medium text-navy">
                   {"download" in guide ? "Download PDF" : "Open guide"}
                   <span aria-hidden>{"download" in guide ? "↓" : "→"}</span>
                 </span>

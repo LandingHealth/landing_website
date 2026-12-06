@@ -38,13 +38,13 @@ export default function SafeSockPage() {
             priority
             className="w-full"
           />
-          <figcaption className={`${type.label} absolute right-4 bottom-4 text-ink/45 sm:right-5 sm:bottom-5`}>
+          <figcaption className={`${type.label} absolute right-4 bottom-4 text-mute sm:right-5 sm:bottom-5`}>
             Concept render
           </figcaption>
         </figure>
       </section>
 
-      <Sheet tone="fog" round="top">
+      <Sheet tone="sky" round="top">
         <SectionHeading align="center" title="The limit is set in the clinic. The loading happens at home." />
         <div className="mx-auto mt-8 max-w-2xl space-y-4 text-center">
           {safesock.problem.map((paragraph) => (

@@ -72,14 +72,14 @@ export default function ReferralSection() {
           <p className={`${type.lead} mt-6 text-pretty`}>Earn $500 when a clinic you refer starts using Landing.</p>
         </div>
       </section>
-      <Sheet tone="fog" round="top">
+      <Sheet tone="sky" round="top">
         <SectionHeading title="How it works" />
         <ol className="mt-10 grid gap-4 lg:mt-14 lg:grid-cols-3 lg:gap-10">
           {steps.map(({ icon, title, text }, index) => (
             <li key={title} className="rounded-3xl bg-white p-8 text-center">
               <div className="flex items-center justify-center gap-3">
                 <IndexNumber index={index} />
-                <Icon name={icon} className="size-6 text-blue" />
+                <Icon name={icon} className="size-6 text-navy" />
               </div>
               <h3 className={`${type.h3} mt-10`}>{title}</h3>
               <p className={`${type.body} mx-auto mt-3`}>{text}</p>

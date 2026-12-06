@@ -45,7 +45,7 @@ export default function FeatureTour({ features, label = "Features" }: { features
     <div className="lg:grid lg:grid-cols-4 lg:gap-x-10">
       <nav
         aria-label={label}
-        className="sticky top-16 z-10 -mx-4 bg-fog px-4 py-3 sm:-mx-10 sm:px-10 lg:top-24 lg:mx-0 lg:self-start lg:bg-transparent lg:p-0"
+        className="sticky top-16 z-10 -mx-4 bg-sky-soft px-4 py-3 sm:-mx-10 sm:px-10 lg:top-24 lg:mx-0 lg:self-start lg:bg-transparent lg:p-0"
       >
         <ul ref={menu} className="relative -mx-4 flex gap-2 overflow-x-auto px-4 [mask-image:linear-gradient(to_right,transparent,black_1rem,black_calc(100%-1rem),transparent)] [scrollbar-width:none] sm:-mx-10 sm:px-10 sm:[mask-image:linear-gradient(to_right,transparent,black_2.5rem,black_calc(100%-2.5rem),transparent)] lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 lg:[mask-image:none]">
           {features.map(({ id, menuLabel }) => {
@@ -58,8 +58,8 @@ export default function FeatureTour({ features, label = "Features" }: { features
                   onClick={() => setActiveId(id)}
                   className={`${type.small} block rounded-[4px] px-3 py-2 font-medium whitespace-nowrap transition-colors duration-300 motion-reduce:transition-none lg:rounded-none lg:border-b lg:px-0 lg:py-3.5 lg:text-base lg:whitespace-normal ${focusRing} ${
                     active
-                      ? "bg-blue text-white lg:border-blue lg:bg-transparent lg:text-blue"
-                      : "bg-white text-slate lg:border-hair lg:bg-transparent lg:text-mute lg:hover:text-ink"
+                      ? "bg-navy text-white lg:border-navy lg:bg-transparent lg:text-navy"
+                      : "bg-white text-slate lg:border-hair lg:bg-transparent lg:text-mute lg:hover:text-navy"
                   }`}
                 >
                   {menuLabel}
