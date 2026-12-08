@@ -15,11 +15,11 @@ This file is the visual contract for the Landing Health marketing site. `app/glo
 
 ## Design direction
 
-- The site wears the palette of the Landing apps (the PT app, patient web and the native app): white and `sky-soft` sheets, `navy` text, `sky` panels around product visuals, and `orange` for the primary action. The apps' theme files are the reference: `landing_assistant/src/app/globals.css`, `landing_patient_facing_app/src/app/globals.css` and `landing_patient_mobile/src/ui/theme.ts`. A color that is not in those files does not belong on the site.
+- The site wears the palette of the Landing apps (the PT app, patient web and the native app): white and `sky-soft` sheets, `navy` text, and `orange` for the primary action. The apps' theme files are the reference: `landing_assistant/src/app/globals.css`, `landing_patient_facing_app/src/app/globals.css` and `landing_patient_mobile/src/ui/theme.ts`. A color that is not in those files does not belong on the site.
 - The page layouts follow vitalize.care. Landing keeps its own copy, logo, photos, and videos. Never copy Vitalize's logos, imagery, text, or font files.
 - Sections alternate between white and `sky-soft`. A sheet can round its top or bottom corners by 40px so it reads as laid over its neighbor.
-- Orange fills the primary button. Its one other use is the over-limit marks in the line drawings on the navy SafeSock card, where `attention` is too dark to see. It never colors text, and white text never sits on it, because both pairs fall under 4.5:1. Navy does the rest of the marking, as it does in the apps: links are navy and underlined, the active feature menu item is navy with a navy rule, and a title that is a link underlines on hover. Small labels and index numbers are `slate`. The announcement bar is the one full-width `sky` band.
-- Product visuals sit inside a `GradientFrame`, which is a flat `sky` panel with a `hair` border. The component keeps its old name. The SafeSock chart is the exception. It sits straight on the sheet at full width, because a frame only made the plot smaller. The final call to action sits on the solid navy `CtaSheet`. No gradients, background images, or background video.
+- Orange fills the primary button. Its other uses are the over-limit marks in the line drawings on the navy SafeSock card and the ring on the knee over the navy-toned session video, where `attention` is too dark to see. It never colors text, and white text never sits on it, because both pairs fall under 4.5:1. Navy does the rest of the marking, as it does in the apps: links are navy and underlined, the active feature menu item is navy with a navy rule, and a title that is a link underlines on hover. Small labels and index numbers are `slate`. The announcement bar is the one full-width `sky` band.
+- Product videos, screens and charts sit straight on the sheet at the full width of their column. Nothing wraps them in a tinted panel, because a panel adds a margin and makes the visual smaller. A white recording gets 12px corners and a 1px `hair` border so its edge shows on a white sheet. The final call to action sits on the solid navy `CtaSheet`. No gradients, background images, or background video.
 - `navy` also fills the one dark card per page (`DarkCard`), such as setting up a clinic. It holds a title and a short list of H3 lines. A body line under an item and a number beside it are optional, and the number is only for a real sequence (`numbered`). Below `sm` it uses 16px corners and a `white/25` rule 24px under every item, the last included.
 - The site has one mode. Do not add dark mode, a `.dark` class, `data-theme="dark"`, or a `prefers-color-scheme` rule.
 - Build from HeroUI components before you write a custom control. Style them with the tokens below.
@@ -49,10 +49,10 @@ The Landing palette sits beside the semantic tokens as plain Tailwind colors.
 | Utility stem | Value | Use |
 | --- | --- | --- |
 | `navy` | `#0c0e32` | Headings and primary text, the dark card, the CTA sheet, the footer, the active feature menu item |
-| `sky` | `#dcebf4` | Frames around product visuals, the announcement bar, the secondary button, chips |
+| `sky` | `#dcebf4` | The announcement bar, the secondary button, chips |
 | `sky-soft` | `#eef5f9` | Alternate section background, quiet cards |
 | `sky-hover` | sky mixed with 8% black | Hover on a sky fill |
-| `orange` | `#ea652b` | The primary button fill, the logo mark, and the over-limit marks in the drawings on the navy SafeSock card. Never text |
+| `orange` | `#ea652b` | The primary button fill, the logo mark, the over-limit marks in the drawings on the navy SafeSock card, and the knee ring over the session video. Never text |
 | `orange-hover` | `#f07a45` | Hover on the primary button |
 | `attention` | `#a4471e` | Focus outlines, validation errors, the over-limit chart marks. The one orange that may color text |
 | `ready` | `#157a46` | A positive status dot |
@@ -73,7 +73,7 @@ Contrast, measured for text on each background (WCAG ratio, 4.5:1 is the floor f
 
 On `orange`, navy text is 5.7 and white text is 3.3. On `navy`, white is 18.7, `white/85` is 13.5 and `white/55` is 6.2. `orange` on white is 3.3, which is why it never colors text.
 
-`app/globals.css` holds two background utilities. `bg-frame` is the flat `sky` panel behind product visuals. `bg-cta` is solid `navy` behind the final call to action, with white text and a white button.
+`app/globals.css` holds one background utility. `bg-cta` is solid `navy` behind the final call to action, with white text and a white button.
 
 Two colors sit outside the palette on purpose. `app/safesock/page.tsx` sets `#f1f1ee` behind the SafeSock render because that gray is the background baked into the image. `components/EncryptionLock.tsx` keeps the red and green of the ported lock animation.
 
@@ -92,7 +92,7 @@ Take every heading, lead, body, and label size from the `type` table in `lib/sit
 | `body`, `bodyOnDark` | 16px, line height 1.45, slate or white 70% | Short blurbs |
 | `label` | 13px, weight 500, sentence case | Small captions on frames and figures |
 | `prose` | 16px, 17px from `sm`, line height 1.6 | Article body text |
-| `small` | 15px, size only | Capability lists, meta rows, notes under a heading |
+| `small` | 15px, size only | Meta rows, notes under a heading |
 | `caption` | 13px, size only | Field hints, errors, and fine print such as the note under the revenue calculator |
 
 - Headings carry no color of their own. They inherit navy from the body and white inside the navy card.
@@ -107,25 +107,24 @@ The spacing base is 4px through Tailwind spacing utilities.
 - `container` in `lib/site.ts` gives a 1280px content width with 80px gutters at 1440, 40px on tablets, and 16px on phones. `gutter` is the same padding without the max width.
 - `sectionPad` is 80px top and bottom on desktop, 64px on phones.
 - Use `components/ui/Sheet.tsx` for a white or `sky-soft` section (`tone="sky"`). It already applies `container` and `sectionPad`. Pass `bleed` when the content must run edge to edge, such as the SafeSock scroll stage.
-- Wide layouts use a four-column grid with 40px gaps. The feature tour puts its menu in column one, the demo in columns two and three, and the text in column four. `SectionHeading align="split"` uses the same grid.
+- Wide layouts use a four-column grid with 40px gaps. The feature tour puts its menu in column one. Each feature's title sits above its demo, and both span columns two to four. `SectionHeading align="split"` uses the same grid.
 - Never crop a product video to fit a frame. Fit the frame to the video.
 - The header must fit one row at 320px wide. Below `lg` the navigation links live in the menu.
 
 ## Shapes
 
 - Buttons and fields use 4px corners. Do not use pill-shaped buttons.
-- Large frames, image cards, and the dark card use 24px (`rounded-3xl`).
-- Feature demo frames use 16px (`rounded-2xl`, `GradientFrame size="md"`). Below `sm` they become vitalize.care's media tile: a 3:2 box (taller content grows it), a 1px `hair` border, `bg-frame`, no padding, and the screen or clip centered at 79% of the width with no shadow. /product tour text is left-aligned below `sm` too.
+- Image cards and the dark card use 24px (`rounded-3xl`).
+- /product tour titles are left-aligned at every width.
 - Sheets use 40px on tablets and up, 24px on phones. The CTA sheet is square.
-- Media inside a frame uses 12px (`rounded-xl`).
-- Below `sm` the home hero frame matches vitalize.care's phone frame: 342px wide (24px side margins), 12px corners, 24px padding, a 1px `hair` border and `bg-frame`. Its video fills the frame with 10px corners and no shadow.
+- Product videos and screens use 12px (`rounded-xl`) at every width, the home hero video included.
 
 ## Elevation
 
 The site is flat. Tone changes and rules separate content.
 
 - Do not add a shadow to a card, a field, or a button.
-- A product visual inside a `GradientFrame` may use `shadow-preview` so it lifts off the gradient, from `sm` up. Phone tiles sit flat.
+- A product video or screen may use `shadow-preview` so it lifts off the sheet, from `sm` up. On phones it sits flat.
 - Overlays such as the tablet menu popover keep the HeroUI overlay shadow so they read as floating. The phone menu is a sheet under the announcement bar and has no shadow.
 
 ## Components
@@ -137,20 +136,19 @@ Page chrome is rendered by `app/layout.tsx`: `AnnouncementBar`, `Header`, then t
 - **Phone menu.** Below `sm` the menu is a HeroUI `Drawer` (placement top) that starts at the header's top edge, so the announcement bar stays visible while it is on screen, and fills the rest of the screen, following vitalize.care. Its first row repeats the closed header with a close icon in place of the menu icon. Below it a 20px-padded column holds the links (8px padding, 4px apart, so the labels sit 39px apart and start 28px from the edge) and, pinned to the bottom with 8px padding and 12px between them, full-width 39px Contact and Book a demo buttons. The drawer keeps focus inside, closes on Escape and returns focus to the trigger, locks page scroll, and the trigger carries `aria-expanded`.
 - **CTA sheet.** `components/ui/CtaSheet.tsx`. A full-bleed, square-cornered navy section with a centered white H2 and one white `light` Book a demo button. It takes no props: the heading comes from `demo` in `lib/site.ts`, so every page closes on the same text.
 - **Footer.** Solid `navy` under the `CtaSheet`, split from it by a faint hairline. Copyright on the left, then the two untitled `footerColumns` from `lib/site.ts` (site pages, then Contact and LinkedIn). Edge-to-edge padding like the header.
-- **Section primitives.** `components/ui/` holds `SectionHeading`, `Sheet`, `GradientFrame`, `DarkCard`, `FeatureTour`, `NumberedRows`, `IndexNumber`, `InDevelopment`, and `BackLink`. Build page sections from these before you write new layout.
+- **Section primitives.** `components/ui/` holds `SectionHeading`, `Sheet`, `DarkCard`, `FeatureTour`, `NumberedRows`, `IndexNumber`, and `BackLink`. Build page sections from these before you write new layout.
 - **Numbered rows.** `NumberedRows` is the ruled three-column list with a number, an H3, and an optional short body. `IndexNumber` is that plain slate numeral (`1`, not `01`) on its own, with `onDark` for the navy card. Number a list only when its order matters.
-- **Session drawing.** `components/sections/home/SessionDrawing.tsx` is the home page's picture of how a clip is read: a line figure doing squats inside camera corner marks, the inward knee angle traced across four reps, and the flag card the PT gets for the rep that passes the limit. It sits straight on the `sky-soft` sheet with no frame. Lines are `navy`, the flagged rep is `attention`, and every number in it is made up, which the caption under it says. Do not put a real measurement, threshold or model name in it without the owner's yes.
+- **Session drawing.** `components/sections/home/SessionDrawing.tsx` is the home page's picture of how a clip is read: a video of a staff test recording with the tracked joints drawn over the body, inside camera corner marks, then the inward knee angle traced across two reps, then the flag card the PT gets for the rep that passes the limit. It sits straight on the `sky-soft` sheet with no frame. The video (`public/workspace/session-read.mp4`) is a 4:5 crop toned navy so it reads as part of the drawing, and the white joint lines are in the file. `session-read.json` beside the component holds the rep timing, which comes from the clip, and the line's heights and limit, which are drawn. The caption under the drawing says which part is drawn. Lines are `navy`, the flagged rep is `attention`, and the ring on the knee is `orange`. Do not put a real measurement, threshold or model name in it without the owner's yes.
 - **SafeSock measures card.** `components/sections/safesock/MeasuresCard.tsx` is the navy card on /safesock. Three white line drawings stand in for body text: step peaks against a limit line, a path across a footprint, and a grid of days. Each drawing's `aria-label` carries the sentence it replaced. The footprint shows no sensor positions, because the sensor layout is not public.
-- **Status chip.** `InDevelopment` is the one marker for anything not built yet. Use it instead of writing "In development:" into copy.
 - **Article list.** On /resources, below `sm`, each article is a vitalize.care blog row: no cover, the title on one line (truncated), the author and date in `mute` under them, and a 1px `hair` rule 30px below. From `sm` the articles stay cards with covers. Guides stay cards at every width.
 - **Back link.** `BackLink` is the small link above a page title that returns to its parent, such as Resources.
-- **Feature tour.** `FeatureTour` is the sticky feature menu. It takes a list of features, each with a `demo` node. The feature crossing the middle of the viewport is active. Its menu item turns navy with a navy rule and carries `aria-current="location"`, and the other features dim to 30% on desktop. On phones the menu is a sticky row of chips.
+- **Feature tour.** `FeatureTour` is the sticky feature menu. It takes a list of features, each with a title and a `demo` node, and no bullet list. The feature crossing the middle of the viewport is active. Its menu item turns navy with a navy rule and carries `aria-current="location"`. On phones the menu is a sticky row of chips.
 - **Buttons.** A call to action that navigates is a link, so use `components/ButtonLink.tsx`, which carries the press ripple. Variants are `primary` (orange with navy text), `secondary` (sky), `light` (white, for the CTA sheet), and `onDark`. Use the HeroUI `Button` for an action inside a form or a control.
 - **Forms.** Use HeroUI `Form`, `TextField`, `Label`, `Description`, `Input`, `TextArea`, and `FieldError`. Labels sit above the field. Show a validation message under the field it belongs to. Show a pending state on the submit button while the request runs.
 - **Revenue calculator.** `src/lib/components/revenue/RevenueCalculator.svelte` is a Svelte island. The yearly and monthly totals sit on top. Under them is one ruled panel with one equation row per stream: the stream name, two underlined number fields that each have a 36px slider, and that stream's monthly result. There are no cards and no box per input. The RTM code table sits in a closed native `<details>`, because the React accordion is not available inside Svelte.
 - **Disclosure.** Use HeroUI `Accordion` for stacked questions. Style it as a ruled list with `hair` rules and the `plus` icon that turns 45 degrees when open.
 - **Overlays.** Use HeroUI overlay components so focus, Escape, and outside press behave correctly. Do not build a menu or dialog from a `div`.
-- **Video cuts.** A screen recording that plays at its full width reads as too far away, so the PT review recording plays as a cut that opens on the whole screen and then moves in on the part in use. `scripts/hero-cuts.mjs` renders two cuts of it with ffmpeg. The desktop cut (`exercise-review-app-zoom.mp4`) follows the patient, the flag on the timeline, the flagged rep and the comment. The phone cut is set as `phoneSrc` on the `ExpandableMedia` video and served below `sm` through a `<source media>`. Both keep the recording's ratio. Rerun the script when the recording changes.
+- **Video cuts.** A screen recording that plays at its full width reads as too far away, so the PT review recording and the patient app recording each play as a cut that opens on the whole screen and then moves in on the part in use. `scripts/hero-cuts.mjs` renders a desktop cut and a phone cut of each with ffmpeg. The review cut (`exercise-review-app-zoom.mp4`) follows the patient, the flag on the timeline, the flagged rep and the comment. The patient cut (`exercise-recording-app-zoom.mp4`) follows the exercise card, the camera setup, the position prompts, the squat and the stop control, and it holds the two still screens long enough to read. A phone cut is set as `phoneSrc` on the `ExpandableMedia` video and served below `sm` through a `<source media>`. Every cut keeps its recording's ratio. Rerun the script when a recording changes.
 - **Icons.** Use `components/Icon.tsx`. Add a glyph there in the same stroke style before you import an icon package.
 
 ## Motion
@@ -161,13 +159,13 @@ The user approved each animation below. Keep its timing, easing, and trigger. A 
 | --- | --- | --- |
 | Press ripple | Every `ButtonLink` | `components/ButtonLink.tsx`, `animate-rippling` |
 | Scroll reveal and line reveal | Sections and rules | `components/Reveal.tsx`, `[data-reveal]` |
-| Feature tour active state | Menu color and feature dimming | `components/ui/FeatureTour.tsx`, 300ms and 500ms opacity and color transitions |
+| Feature tour active state | Menu color | `components/ui/FeatureTour.tsx`, a 300ms color transition |
 | Media expand | Click a tile video or image | `components/ExpandableMedia.tsx`, React `ViewTransition` |
-| Looping product videos | Tiles and frames | `components/ExpandableMedia.tsx` |
+| Looping product videos | Product videos | `components/ExpandableMedia.tsx` |
 | Press scale | HeroUI buttons | HeroUI default |
 | Phone menu | Opening fades the white sheet in over the page in 200ms while the links show at once; closing fades the whole menu out in 200ms. Curve `--ease-framer`, `cubic-bezier(0.44, 0, 0.56, 1)` | `components/Header.tsx`, `.menu-backdrop` in `app/globals.css` |
 | Logo marquee | Home, Awarded by. Under reduced motion it stops and stays one row the visitor swipes | `components/Marquee.tsx` |
-| Session drawing loop | Home, How Landing reads a home session. An 11 second loop that runs only while the drawing is on screen: four squats, a pause on the flagged rep while the flag card arrives, then the Correct button fills. A Pause control sits under it. Under reduced motion it shows one still frame with the flag in place | `components/sections/home/SessionDrawing.tsx` |
+| Session drawing loop | Home, How Landing reads a home session. A 10 second loop that runs only while the drawing is on screen. The video is the clock: two lunges play, the video holds for 1.6 seconds on the flagged frame while the ring, the lead line and the flag card arrive, then it plays to the end and the Correct button fills. A Pause control sits under it. Under reduced motion it shows the flagged frame as a still with the flag in place | `components/sections/home/SessionDrawing.tsx` |
 
 Rules for new motion:
 

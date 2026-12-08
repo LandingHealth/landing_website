@@ -4,10 +4,9 @@ import EncryptionLock from "@/components/EncryptionLock";
 import IngestionToAws from "@/components/IngestionToAws";
 import LoadingDots from "@/components/LoadingDots";
 import NetworkFeed from "@/components/NetworkFeed";
-import IndexNumber from "@/components/ui/IndexNumber";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
-import { contactHref, container, focusRing, type } from "@/lib/site";
+import { contactHref, container, type } from "@/lib/site";
 
 type Item = { label: string; body: string };
 type Topic = { id: string; title: string; art?: ReactNode; items: readonly Item[] };
@@ -107,8 +106,6 @@ const topics: readonly Topic[] = [
   },
 ];
 
-const jumpLinks = [...topics.map(({ id, title }) => ({ id, title })), { id: "reviews", title: "Security reviews" }];
-
 // Four cells sit in one row on wide screens; otherwise three per row, centered so a short last row reads as intended.
 const cellWidth = (count: number) =>
   `w-full rounded-3xl bg-white md:w-[calc((100%-1rem)/2)] ${count === 4 ? "lg:w-[calc((100%-3rem)/4)]" : "lg:w-[calc((100%-2rem)/3)]"}`;
@@ -121,35 +118,17 @@ export default function SecuritySection() {
           as="h1"
           align="center"
           title="How Landing protects patient data"
-          lead="What protects patient data in Landing today, listed so your security review can start from facts."
+          lead="Landing is in its pilot stage. These controls run in our current environment, and our production environment is built to the same or stricter settings."
         />
-        <p className={`${type.small} mx-auto mt-4 max-w-xl text-center leading-[1.45] text-pretty text-mute`}>
-          Landing is in its pilot stage. These controls run in our current environment, and our production environment is built to the same or stricter settings.
-        </p>
-        <nav aria-label="On this page" className="mt-10">
-          <ol className="flex flex-wrap justify-center gap-2">
-            {jumpLinks.map(({ id, title }) => (
-              <li key={id}>
-                <a
-                  href={`#${id}`}
-                  className={`${type.small} block rounded-[4px] bg-sky-soft px-3 py-2 font-medium text-slate hover:text-navy ${focusRing}`}
-                >
-                  {title}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
       </section>
 
       <Sheet tone="sky" round="top" className="flex flex-col gap-20 lg:gap-28">
-        {topics.map(({ id, title, art, items }, index) => {
+        {topics.map(({ id, title, art, items }) => {
           const cell = cellWidth(items.length + (art ? 1 : 0));
           return (
             <section key={id} id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24">
               <div className="text-center">
-                <IndexNumber index={index} />
-                <h2 id={`${id}-title`} className={`${type.h2} mt-3`}>{title}</h2>
+                <h2 id={`${id}-title`} className={type.h2}>{title}</h2>
               </div>
               <div className="mt-10 flex flex-wrap justify-center gap-4">
                 {art && (

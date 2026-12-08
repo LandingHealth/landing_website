@@ -2,7 +2,6 @@ import Image from "next/image";
 import { awards } from "@/components/sections/home/Awards";
 import ButtonLink from "@/components/ButtonLink";
 import DarkCard from "@/components/ui/DarkCard";
-import IndexNumber from "@/components/ui/IndexNumber";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
 import { safesock } from "@/lib/safesock";
@@ -73,23 +72,18 @@ export default function CompanySection() {
           <p className={`${type.lead} max-w-2xl text-pretty lg:col-span-2`}>
             Our goal is better outcomes from care that adjusts between visits, with less work for the people who deliver it.
           </p>
-          <div className="lg:col-span-2 lg:text-right">
-            <p className={`${type.h1} tabular-nums`}>98.8%</p>
-            <p className={`${type.body} mt-3 lg:ml-auto`}>of a patient’s week is spent outside the clinic.</p>
-          </div>
         </div>
       </section>
 
       <Sheet tone="sky" round="top">
         <SectionHeading align="split" title="Four ideas shape every part of Landing." />
         <ol className="mt-12 grid border-t border-hair md:grid-cols-2 lg:mt-16">
-          {principles.map(({ title, body }, index) => (
+          {principles.map(({ title, body }) => (
             <li
               key={title}
               data-reveal
               className="flex flex-col gap-4 border-b border-hair py-10 md:px-10 md:odd:border-r md:odd:pl-0 md:even:pr-0 lg:py-14"
             >
-              <IndexNumber index={index} />
               <h3 className={type.h2}>{title}</h3>
               <p className={type.body}>{body}</p>
             </li>
@@ -101,7 +95,6 @@ export default function CompanySection() {
         <div className={`${container} pb-16 lg:pb-20`}>
           <DarkCard
             title="Care that keeps going after the visit ends."
-            body="Landing gathers what happens at home and handles the routine work. The PT makes the clinical calls."
             items={building}
             action={{ label: "See the product", href: "/product" }}
           />

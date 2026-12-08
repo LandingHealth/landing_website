@@ -5,7 +5,6 @@ import Awards from "@/components/sections/home/Awards";
 import HeroArcs from "@/components/sections/home/HeroArcs";
 import SessionDrawing from "@/components/sections/home/SessionDrawing";
 import DarkCard from "@/components/ui/DarkCard";
-import GradientFrame from "@/components/ui/GradientFrame";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
 import { container, demoHref, focusRing, type } from "@/lib/site";
@@ -34,20 +33,18 @@ export default function Home() {
             <ButtonLink href="/product" variant="secondary">See the product</ButtonLink>
           </div>
         </div>
-        <figure style={delay(380)} className={`${container} relative mt-14 motion-safe:animate-arrive max-sm:mt-10 max-sm:px-6 sm:mt-18`}>
-          <GradientFrame className="max-sm:rounded-xl max-sm:p-6">
-            <ExpandableMedia
-              media={{
-                video: {
-                  src: "/workspace/exercise-review-app-zoom.mp4",
-                  phoneSrc: "/workspace/exercise-review-app-phone.mp4",
-                  poster: "/workspace/exercise-review-app.jpg",
-                },
-              }}
-              title="PT review"
-              className="aspect-[1482/994] w-full max-w-5xl rounded-xl bg-white shadow-preview max-sm:overflow-hidden max-sm:rounded-[10px] max-sm:shadow-none"
-            />
-          </GradientFrame>
+        <figure style={delay(380)} className={`${container} relative mt-14 motion-safe:animate-arrive max-sm:mt-10 sm:mt-18`}>
+          <ExpandableMedia
+            media={{
+              video: {
+                src: "/workspace/exercise-review-app-zoom.mp4",
+                phoneSrc: "/workspace/exercise-review-app-phone.mp4",
+                poster: "/workspace/exercise-review-app.jpg",
+              },
+            }}
+            title="PT review"
+            className="aspect-[1482/994] w-full rounded-xl border border-hair bg-white shadow-preview max-sm:shadow-none"
+          />
         </figure>
       </section>
 

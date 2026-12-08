@@ -49,7 +49,7 @@ const expectations = [
   { title: "Location", body: "Every role is remote." },
   {
     title: "Commitment",
-    body: "Two roles are full-time and three are internships. Tell us your weekly hours and when you could start, and we’ll find a schedule that works.",
+    body: "Tell us your weekly hours and when you could start, and we’ll find a schedule that works.",
   },
 ] as const;
 

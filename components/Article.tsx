@@ -129,8 +129,7 @@ export default function Article({
         />
 
         <aside aria-label="Takeaway" className={`${measure} mt-12 rounded-2xl bg-sky-soft p-6 sm:p-8`}>
-          <p className={`${type.label} text-slate`}>Takeaway</p>
-          <p className={`${text} mt-3 text-pretty`}>{takeaway}</p>
+          <p className={`${text} text-pretty`}>{takeaway}</p>
         </aside>
 
         <div className={`${measure} ${prose} mt-12`}>{children}</div>
