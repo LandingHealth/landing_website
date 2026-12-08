@@ -16,9 +16,8 @@ export default function RevenuePage() {
         <SectionHeading
           as="h1"
           align="center"
-          eyebrow="Revenue"
           title="Two ways Landing adds revenue to your clinic"
-          lead="Monitoring patients in recovery, and a paid program after discharge. The calculator uses only the numbers you enter. It uses no data from Landing or from other clinics."
+          lead="Monitoring patients in recovery, and a paid program after discharge."
         />
       </Sheet>
       <RevenueSection />

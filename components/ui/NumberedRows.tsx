@@ -10,7 +10,7 @@ export default function NumberedRows({
   reveal,
   className = "",
 }: {
-  items: ReadonlyArray<{ title: string; body: string }>;
+  items: ReadonlyArray<{ title: string; body?: string }>;
   heading?: "h2" | "h3";
   reveal?: keyof typeof revealAttribute;
   className?: string;
@@ -26,7 +26,7 @@ export default function NumberedRows({
         >
           <IndexNumber index={index} />
           <Heading className={`${type.h3} mt-3`}>{title}</Heading>
-          <p className={`${type.body} mx-auto mt-3`}>{body}</p>
+          {body && <p className={`${type.body} mx-auto mt-3`}>{body}</p>}
         </li>
       ))}
     </ol>

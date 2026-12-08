@@ -8,7 +8,7 @@ export type Feature = {
   id: string;
   menuLabel: string;
   title: string;
-  body: string;
+  body?: string;
   capabilities?: readonly string[];
   inDevelopment?: readonly string[];
   demo: ReactNode;
@@ -79,7 +79,7 @@ export default function FeatureTour({ features, label = "Features" }: { features
           >
             <div className="text-center max-sm:text-left lg:order-2">
               <h3 id={`${id}-title`} className={type.h3}>{title}</h3>
-              <p className={`${type.body} mx-auto mt-3`}>{body}</p>
+              {body && <p className={`${type.body} mx-auto mt-3`}>{body}</p>}
               {capabilities && (
                 <ul className="mt-5 border-t border-hair">
                   {capabilities.map((capability) => (

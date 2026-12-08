@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import Eyebrow from "@/components/ui/Eyebrow";
 import IndexNumber from "@/components/ui/IndexNumber";
 import { container, focusRing, type } from "@/lib/site";
 
@@ -8,13 +7,11 @@ export const proseLink = `rounded-sm text-navy underline decoration-navy/40 unde
 export type JumpLink = { id: string; label: string; note?: string };
 
 export function TrustHero({
-  eyebrow,
   title,
   lead,
   meta,
   jumpLinks,
 }: {
-  eyebrow: string;
   title: string;
   lead: ReactNode;
   meta?: ReactNode;
@@ -23,7 +20,6 @@ export function TrustHero({
   return (
     <section className={`${container} pt-16 pb-16 lg:pt-24 lg:pb-20`}>
       <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-        <Eyebrow className="mb-4">{eyebrow}</Eyebrow>
         <h1 className={type.h1}>{title}</h1>
         <p className={`${type.lead} mt-6 max-w-2xl text-pretty`}>{lead}</p>
         {meta && <p className={`${type.label} mt-6 text-mute`}>{meta}</p>}

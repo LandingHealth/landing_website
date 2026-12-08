@@ -1,5 +1,7 @@
 type InputSpec = {
   label: string;
+  // The visible label under the number. It repeats words from `label`, which stays the accessible name.
+  short: string;
   min: number;
   max: number;
   step: number;
@@ -13,12 +15,12 @@ const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "U
 export const formatDollars = (value: number) => dollars.format(value);
 
 export const revenueInputs = {
-  recoveryPatients: { label: "Patients using Landing in recovery", min: 1, max: 500, step: 1, default: 40, format: count.format },
-  monitoringPerPatient: { label: "Reimbursement per patient each month", min: 0, max: 300, step: 1, default: 100, format: formatDollars },
-  programPatients: { label: "Patients on your program after discharge", min: 1, max: 500, step: 1, default: 40, format: count.format },
-  programFee: { label: "Monthly program fee per patient", min: 25, max: 1000, step: 1, default: 100, format: formatDollars },
-  homePatients: { label: "Patients you monitor at home", min: 1, max: 500, step: 1, default: 40, format: count.format },
-  rtmPerPatient: { label: "RTM payment per patient each month", min: 0, max: 300, step: 1, default: 100, format: formatDollars },
+  recoveryPatients: { label: "Patients using Landing in recovery", short: "patients", min: 1, max: 500, step: 1, default: 40, format: count.format },
+  monitoringPerPatient: { label: "Reimbursement per patient each month", short: "per patient each month", min: 0, max: 300, step: 1, default: 100, format: formatDollars },
+  programPatients: { label: "Patients on your program after discharge", short: "patients", min: 1, max: 500, step: 1, default: 40, format: count.format },
+  programFee: { label: "Monthly program fee per patient", short: "fee per patient", min: 25, max: 1000, step: 1, default: 100, format: formatDollars },
+  homePatients: { label: "Patients you monitor at home", short: "patients", min: 1, max: 500, step: 1, default: 40, format: count.format },
+  rtmPerPatient: { label: "RTM payment per patient each month", short: "per patient each month", min: 0, max: 300, step: 1, default: 100, format: formatDollars },
 } as const satisfies Record<string, InputSpec>;
 
 type RtmCode = { code: string; use: string; rate: number };

@@ -233,7 +233,6 @@ export default function PrivacyPage() {
   return (
     <main>
       <TrustHero
-        eyebrow="Privacy"
         title="Privacy policy"
         lead="Landing Health runs this website and the Landing app for physical therapy clinics. This policy has three parts, and each one says what it covers."
         meta="Updated November 25, 2026"

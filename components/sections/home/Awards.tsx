@@ -30,7 +30,7 @@ function logoSize(aspectRatio: number) {
 export default function Awards() {
   return (
     <div>
-      <h2 className={`${type.label} text-center text-slate`}>Awarded by</h2>
+      <h2 className={`${type.h3} text-center`}>Awarded by</h2>
       <Marquee className="mt-7 [--gap:2rem] sm:[--gap:3rem]">
         {awards.map(({ name, src, aspectRatio }) => {
           const { width, height } = logoSize(aspectRatio);

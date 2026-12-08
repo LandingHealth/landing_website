@@ -1,10 +1,9 @@
 import ApplicationForm from "@/components/ApplicationForm";
 import ButtonLink from "@/components/ButtonLink";
 import DarkCard from "@/components/ui/DarkCard";
-import Eyebrow from "@/components/ui/Eyebrow";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
-import { container, focusRing } from "@/lib/site";
+import { container, focusRing, type } from "@/lib/site";
 
 type Role = {
   title: string;
@@ -62,7 +61,6 @@ export default function CareersSection() {
           <SectionHeading
             as="h1"
             align="center"
-            eyebrow="Careers"
             title="Help build the between‑visit layer for physical therapy"
           />
           <div className="mt-10 flex justify-center">
@@ -70,7 +68,7 @@ export default function CareersSection() {
           </div>
 
           <div className="mt-16 lg:mt-24">
-            <Eyebrow>Open roles</Eyebrow>
+            <h2 className={type.h3}>Open roles</h2>
             <ul className="mt-8 border-t border-hair">
               {roles.map((role) => (
                 <li key={role.title} className="border-b border-hair">
@@ -95,11 +93,11 @@ export default function CareersSection() {
       </section>
 
       <div className={`${container} pb-16 lg:pb-20`}>
-        <DarkCard eyebrow="Expectations" title="Remote, with hours that fit." items={expectations} />
+        <DarkCard title="Remote, with hours that fit." items={expectations} />
       </div>
 
       <Sheet tone="sky" round="top" id="apply">
-        <SectionHeading eyebrow="Application process" title="Apply" />
+        <SectionHeading title="Apply" />
         <div className="mx-auto mt-10 max-w-2xl rounded-3xl bg-white p-6 sm:p-10">
           <ApplicationForm />
         </div>

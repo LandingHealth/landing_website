@@ -120,7 +120,6 @@ export default function SecuritySection() {
         <SectionHeading
           as="h1"
           align="center"
-          eyebrow="Security"
           title="How Landing protects patient data"
           lead="What protects patient data in Landing today, listed so your security review can start from facts."
         />
@@ -172,7 +171,6 @@ export default function SecuritySection() {
 
       <Sheet round="top" id="reviews" className="flex flex-col items-center">
         <SectionHeading
-          eyebrow="Security reviews"
           title="Start your security review"
           lead="Our founders handle security questionnaires and reviews directly. Email us to start one, and send your questionnaire along."
         />

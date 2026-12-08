@@ -160,9 +160,8 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-roboto-serif), ui-serif, Georgia, serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-katagami), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --animate-marquee: marquee var(--duration) linear infinite;
 }
 
@@ -302,7 +301,8 @@
   appearance: none;
   display: block;
   width: 100%;
-  height: 1.5rem;
+  /* 36px, the site's smallest touch target. The track stays 4px. */
+  height: 2.25rem;
   margin: 0;
   background: transparent;
   cursor: pointer;

@@ -41,7 +41,7 @@ const readout = [
   { value: `${overCount} of ${progression.days.length}`, label: "days went over the limit", over: false },
 ];
 
-const axisText = "font-mono text-[11px] font-medium uppercase tracking-[0.04em]";
+const axisText = "text-xs font-medium tabular-nums";
 
 function niceTicks([min, max]: [number, number], target: number) {
   const raw = (max - min) / target;
@@ -200,7 +200,7 @@ export default function LoadingChart() {
               <path d={steps} fill="none" className="stroke-navy" strokeWidth={1.5} strokeDasharray="6 4" />
               {phases.map((p) => (
                 <text key={p.fromWeek} x={edge((p.fromWeek - 1) * 7) + 4} y={y(p.limit) - 7} className={`${axisText} fill-slate`}>
-                  {narrow ? `${p.limit}%` : `${p.limit}% · ${p.label}`}
+                  {narrow ? `${p.limit}%` : `${p.limit}%, ${p.label.toLowerCase()}`}
                 </text>
               ))}
 

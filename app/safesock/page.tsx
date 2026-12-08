@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import ButtonLink from "@/components/ButtonLink";
 import LoadingChart from "@/components/sections/safesock/LoadingChart";
-import DarkCard from "@/components/ui/DarkCard";
+import MeasuresCard from "@/components/sections/safesock/MeasuresCard";
 import NumberedRows from "@/components/ui/NumberedRows";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
@@ -45,25 +45,12 @@ export default function SafeSockPage() {
 
       <Sheet tone="sky" round="top">
         <SectionHeading align="center" title="The limit is set in the clinic. The loading happens at home." />
-        <div className="mx-auto mt-8 max-w-2xl space-y-4 text-center">
-          {safesock.problem.map((paragraph) => (
-            <p key={paragraph} className={`${type.body} mx-auto`}>{paragraph}</p>
-          ))}
-        </div>
-
-        <DarkCard
-          eyebrow="What it measures"
-          title="What SafeSock is designed to measure."
-          items={safesock.measures}
-          className="mt-20 lg:mt-28"
-        />
+        <p className={`${type.lead} mx-auto mt-6 max-w-2xl text-center text-pretty`}>{safesock.problem}</p>
+        <MeasuresCard className="mt-14 lg:mt-20" />
       </Sheet>
 
       <Sheet tone="white" round="top" id="workflow">
-        <SectionHeading
-          eyebrow="Proposed workflow"
-          title="How it would help you review loading."
-        />
+        <SectionHeading title="How it would help you review loading." />
         <div className="mt-12 lg:mt-16">
           <LoadingChart />
         </div>

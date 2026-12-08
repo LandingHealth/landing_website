@@ -2,7 +2,6 @@ import Image from "next/image";
 import { awards } from "@/components/sections/home/Awards";
 import ButtonLink from "@/components/ButtonLink";
 import DarkCard from "@/components/ui/DarkCard";
-import Eyebrow from "@/components/ui/Eyebrow";
 import IndexNumber from "@/components/ui/IndexNumber";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
@@ -52,14 +51,12 @@ function logoSize(aspectRatio: number) {
 
 const doors = [
   {
-    eyebrow: "Careers",
     title: "Help build it.",
     body: "We’re hiring for operations, sales, engineering and research. Every role is remote.",
     href: "/careers",
     action: "See open roles",
   },
   {
-    eyebrow: "Contact",
     title: "Talk to the team.",
     body: `Questions about Landing, a security review, or working with us. Write to ${contactEmail}.`,
     href: contactHref,
@@ -71,7 +68,6 @@ export default function CompanySection() {
   return (
     <>
       <section className={`${container} pt-16 pb-16 sm:pt-24 lg:pt-28 lg:pb-24`}>
-        <Eyebrow className="mb-6">Company</Eyebrow>
         <h1 className={`${type.h1} max-w-5xl`}>We’re building the between‑visit layer for physical therapy.</h1>
         <div className="mt-12 grid gap-8 border-t-2 border-navy pt-8 lg:mt-16 lg:grid-cols-4 lg:gap-x-10">
           <p className={`${type.lead} max-w-2xl text-pretty lg:col-span-2`}>
@@ -85,7 +81,7 @@ export default function CompanySection() {
       </section>
 
       <Sheet tone="sky" round="top">
-        <SectionHeading align="split" eyebrow="What we believe" title="Four ideas shape every part of Landing." />
+        <SectionHeading align="split" title="Four ideas shape every part of Landing." />
         <ol className="mt-12 grid border-t border-hair md:grid-cols-2 lg:mt-16">
           {principles.map(({ title, body }, index) => (
             <li
@@ -104,7 +100,6 @@ export default function CompanySection() {
       <div className="bg-sky-soft">
         <div className={`${container} pb-16 lg:pb-20`}>
           <DarkCard
-            eyebrow="What we’re building"
             title="Care that keeps going after the visit ends."
             body="Landing gathers what happens at home and handles the routine work. The PT makes the clinical calls."
             items={building}
@@ -114,7 +109,7 @@ export default function CompanySection() {
       </div>
 
       <Sheet tone="white" round="top">
-        <SectionHeading align="split" eyebrow="Recognition" title="Awarded by universities, programs and funders." />
+        <SectionHeading align="split" title="Awarded by universities, programs and funders." />
         <ul className="mt-12 grid grid-cols-2 border-t border-l border-hair sm:grid-cols-3 lg:mt-16 lg:grid-cols-7">
           {awards.map(({ name, src, aspectRatio }) => {
             const { width, height } = logoSize(aspectRatio);
@@ -129,9 +124,8 @@ export default function CompanySection() {
 
       <section className={`${container} pb-16 lg:pb-20`}>
         <ul className="grid gap-4 md:grid-cols-2 lg:gap-10">
-          {doors.map(({ eyebrow, title, body, href, action }) => (
-            <li key={eyebrow} className="flex flex-col items-start rounded-3xl bg-sky-soft p-8 max-sm:rounded-2xl sm:p-12">
-              <Eyebrow className="mb-4">{eyebrow}</Eyebrow>
+          {doors.map(({ title, body, href, action }) => (
+            <li key={href} className="flex flex-col items-start rounded-3xl bg-sky-soft p-8 max-sm:rounded-2xl sm:p-12">
               <h2 className={type.h2}>{title}</h2>
               <p className={`${type.body} mt-3 break-words`}>{body}</p>
               <ButtonLink href={href} variant="primary" className="mt-8">{action}</ButtonLink>

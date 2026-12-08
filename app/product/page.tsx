@@ -28,7 +28,6 @@ const features: readonly Feature[] = [
     id: "home-exercise",
     menuLabel: "Home exercise",
     title: "Home exercise patients can follow",
-    body: "You assign exercise sessions. Patients open each exercise in a phone or laptop browser, see exactly what to do, film their set, and tell you how it felt.",
     capabilities: [
       "Sets, reps, rest, and your cue on every exercise.",
       "How to do it, common mistakes, and how to film, on each exercise.",
@@ -41,12 +40,10 @@ const features: readonly Feature[] = [
     id: "pt-review",
     menuLabel: "PT review",
     title: "PT review that starts with the flags",
-    body: "Submitted videos arrive in your review queue. Landing flags moments with possible form issues. You decide whether each flag is right and what the patient hears.",
     capabilities: [
       "A queue sorted into flagged, unflagged, unassessable, and failed videos.",
       "Each flag jumps to its moment in the video and shows the measurement behind it.",
       "Mark each flag correct or incorrect, and add a flag Landing missed.",
-      "The patient’s pain and difficulty check-in sits beside the video.",
       "Write a comment and send it to the patient, or keep it private.",
     ],
     demo: <DemoVideo name="exerciseReview" caption="The Landing PT app, recorded with test data." />,
@@ -55,7 +52,6 @@ const features: readonly Feature[] = [
     id: "progress",
     menuLabel: "Progress and follow-up",
     title: "Progress and follow-up before the next visit",
-    body: "Each patient’s sessions sit in one history. Before a visit, Landing writes a brief from the patient’s history, recent sessions, and your notes.",
     capabilities: [
       "Session history grouped into upcoming, today, and past, with a status on each.",
       "A next visit brief for your review.",
@@ -78,9 +74,7 @@ export default function ProductPage() {
         <SectionHeading
           as="h1"
           align="center"
-          eyebrow="Product"
           title="From home exercise to the next visit"
-          lead="Patients submit home exercises, PTs review what needs attention, and the next visit starts with more context."
         />
         <div data-header-cta className="mt-10 flex flex-wrap justify-center gap-3">
           <ButtonLink href={demoHref} variant="primary">Book a demo</ButtonLink>
@@ -92,9 +86,7 @@ export default function ProductPage() {
       <Sheet tone="sky" round="top">
         <SectionHeading
           align="center"
-          eyebrow="How it works"
           title="One loop between visits"
-          lead="Three parts of Landing. The videos are the real apps, recorded with test data."
           className="mb-12 lg:mb-16"
         />
         <FeatureTour features={features} label="Product features" />
@@ -104,9 +96,7 @@ export default function ProductPage() {
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <h2 className={type.h2}>Documentation</h2>
           <p className={`${type.lead} mt-4 max-w-2xl text-pretty`}>
-            Landing exports a PDF evidence packet for each patient, ready to attach to the chart in your EHR. It covers
-            the prescribed home exercise program and adherence data from the patient’s sessions. Evaluations export as
-            their own PDF, with your clinic measurements next to the camera readings.
+            Landing exports a PDF evidence packet for each patient, ready to attach to the chart in your EHR.
           </p>
         </div>
       </Sheet>

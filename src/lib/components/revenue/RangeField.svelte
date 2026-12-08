@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { tick } from "svelte";
 	import { clampInput, parseInput, revenueInputs, type InputKey } from "@/lib/revenue";
-	import { type } from "@/lib/site";
+	import { rowNumber, smallLabel } from "./styles";
 
 	let { name, value = $bindable() }: { name: InputKey; value: number } = $props();
 
@@ -31,23 +31,25 @@
 	}
 </script>
 
-<div>
+<!-- The number, label and slider take three rows of the row's grid, so the sliders line up when one label wraps. -->
+<div class="row-span-3 grid min-w-0 grid-rows-subgrid">
 	<input
 		type="text"
 		inputmode="numeric"
 		autocomplete="off"
-		class="calc-number text-4xl font-semibold leading-none tracking-[-0.025em] tabular-nums"
+		class="calc-number {rowNumber}"
 		{id}
+		aria-label={spec.label}
 		value={focused ? text : spec.format(value)}
 		{onfocus}
 		{oninput}
 		onblur={commit}
 		onkeydown={(event) => event.key === "Enter" && event.currentTarget.blur()}
 	/>
-	<label for={id} class="{type.small} mt-[22px] block font-medium leading-snug">{spec.label}</label>
+	<label for={id} class="{smallLabel} mt-1.5 block">{spec.short}</label>
 	<input
 		type="range"
-		class="calc-range mt-4"
+		class="calc-range mt-1"
 		aria-label="{spec.label} slider"
 		min={spec.min}
 		max={spec.max}
@@ -55,8 +57,4 @@
 		aria-valuetext={spec.format(value)}
 		bind:value
 	/>
-	<div class="{type.caption} mt-2 flex justify-between leading-none text-mute">
-		<span>{spec.format(spec.min)}</span>
-		<span>{spec.format(spec.max)}</span>
-	</div>
 </div>

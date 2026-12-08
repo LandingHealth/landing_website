@@ -47,14 +47,13 @@ export default function ResourcesPage() {
         <SectionHeading
           as="h1"
           align="center"
-          eyebrow="Resources"
           title="Learn how Landing works and why we build it"
           lead="Practical guides for clinics that are evaluating Landing, and articles by our team on the product, our research, and the ideas behind it."
         />
       </Sheet>
 
       <Sheet tone="sky" round="top">
-        <SectionHeading eyebrow="Practical guides" title="Plan your clinic’s first steps." />
+        <SectionHeading title="Plan your clinic’s first steps." />
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {guides.map((guide) => (
             <li key={guide.title}>
@@ -78,7 +77,7 @@ export default function ResourcesPage() {
       </Sheet>
 
       <Sheet round="top">
-        <SectionHeading eyebrow="Articles" title="Product, research, and perspective." />
+        <SectionHeading title="Product, research, and perspective." />
         <ul className="mt-10 grid gap-x-10 gap-y-[30px] sm:grid-cols-2 sm:gap-y-12 lg:grid-cols-3">
           {resources.map((resource) => (
             <li key={resource.slug} className="min-w-0">
