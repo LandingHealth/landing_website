@@ -64,7 +64,7 @@ function Sidenote({ n, side, children }: { n: number; side: keyof typeof sidenot
 }
 
 export function ArticleCard({ resource, rowOnPhones = false }: { resource: Resource; rowOnPhones?: boolean }) {
-  const { href, title, description, cover, published, author } = resource;
+  const { href, title, cover, published, author } = resource;
   const row = (phone: string) => (rowOnPhones ? phone : "");
   return (
     <Link
@@ -80,7 +80,6 @@ export function ArticleCard({ resource, rowOnPhones = false }: { resource: Resou
         className={`aspect-3/2 w-full rounded-2xl bg-sky-soft object-cover ring-1 ring-navy/5 transition-opacity duration-300 group-hover:opacity-90 motion-reduce:transition-none ${row("max-sm:hidden")}`}
       />
       <h3 className={`${type.h3} mt-5 text-balance underline-offset-4 group-hover:underline ${row("max-sm:mt-0 max-sm:truncate")}`}>{title}</h3>
-      <p className={`${type.body} mx-auto mt-3 ${row("max-sm:mx-0 max-sm:mt-2.5 max-sm:truncate")}`}>{description}</p>
       <p className={`mt-4 text-sm text-mute ${row("max-sm:mt-3 max-sm:text-base")}`}>
         {rowOnPhones && <span className="sm:hidden">{author.name} <span aria-hidden>•</span> </span>}
         <time dateTime={published}>{formatPublished(published)}</time>
