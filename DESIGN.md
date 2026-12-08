@@ -197,6 +197,7 @@ Rules for new motion:
 - Don't hardcode a color, radius, shadow, or font size that a token or the `type` table already names.
 - Don't put a second dark card or a second sky band on a page.
 - Don't put an all-caps kicker above a heading or a "Step 01" style label above a step title.
+- Don't stack text styles. Under a heading a block gets one line of text in one style and at most one button, as in the SafeSock hero. A status note joins that line instead of sitting under it in a smaller, lighter style.
 - Don't put a paragraph beside a visual that already shows the same thing. A section is either a visual with a few words or text, never both.
 - Don't restyle a HeroUI component until it stops looking like the rest of the site. Change the theme variables in `app/globals.css` so every component follows.
 - Don't install a component from another library when HeroUI has one. A VantaUI item is allowed only when HeroUI has no equivalent and the item follows this file.

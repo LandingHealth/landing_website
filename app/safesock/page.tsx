@@ -20,11 +20,11 @@ export default function SafeSockPage() {
       <section className={`${container} grid items-center gap-x-16 gap-y-12 pt-12 pb-16 lg:grid-cols-2 lg:pt-16 lg:pb-20`}>
         <div className="flex flex-col items-center text-center">
           <h1 className={type.h1}>SafeSock</h1>
-          <p className={`${type.lead} mt-6 max-w-xl text-pretty`}>{safesock.purpose}</p>
-          <p className={`${type.small} mt-4 max-w-xl leading-[1.45] text-mute text-pretty`}>{safesock.status}</p>
-          <div data-header-cta className="mt-8 flex flex-wrap justify-center gap-3">
+          <p className={`${type.lead} mt-6 max-w-xl text-pretty`}>
+            {safesock.purpose} {safesock.status}
+          </p>
+          <div data-header-cta className="mt-8 flex justify-center">
             <ButtonLink href={demoHref} variant="primary">Talk about SafeSock</ButtonLink>
-            <ButtonLink href="#workflow" variant="secondary">How it would work</ButtonLink>
           </div>
         </div>
         <figure className="relative overflow-hidden rounded-3xl bg-[#f1f1ee]">
