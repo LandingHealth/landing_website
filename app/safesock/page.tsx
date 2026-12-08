@@ -3,7 +3,6 @@ import Image from "next/image";
 import ButtonLink from "@/components/ButtonLink";
 import LoadingChart from "@/components/sections/safesock/LoadingChart";
 import DarkCard from "@/components/ui/DarkCard";
-import GradientFrame from "@/components/ui/GradientFrame";
 import NumberedRows from "@/components/ui/NumberedRows";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
@@ -65,9 +64,9 @@ export default function SafeSockPage() {
           eyebrow="Proposed workflow"
           title="How it would help you review loading."
         />
-        <GradientFrame className="mt-12 lg:mt-16">
+        <div className="mt-12 lg:mt-16">
           <LoadingChart />
-        </GradientFrame>
+        </div>
         <NumberedRows items={safesock.steps} reveal="fade" className="mt-12" />
       </Sheet>
     </main>

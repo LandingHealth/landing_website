@@ -35,6 +35,12 @@ const isOver = (day: number) => progression.days[day] > phaseOn(day).limit;
 const dayName = (day: number) => (day === today ? "Today" : `Week ${Math.floor(day / 7) + 1}, day ${(day % 7) + 1}`);
 const overCount = progression.days.filter((_, i) => isOver(i)).length;
 
+const readout = [
+  { value: `${phaseOn(today).limit}%`, label: "of body weight is the limit you set for this week", over: false },
+  { value: `${progression.days[today]}%`, label: "was the heaviest step today", over: isOver(today) },
+  { value: `${overCount} of ${progression.days.length}`, label: "days went over the limit", over: false },
+];
+
 const axisText = "font-mono text-[11px] font-medium uppercase tracking-[0.04em]";
 
 function niceTicks([min, max]: [number, number], target: number) {
@@ -111,7 +117,7 @@ export default function LoadingChart() {
   const narrow = plotWidthPx < 560;
   const ticks = niceTicks(domain, 5);
   const margin = { top: 22, right: 2, bottom: 28, left: 34 };
-  const plotHeight = narrow ? 170 : 210;
+  const plotHeight = narrow ? 190 : 320;
   const height = plotHeight + margin.top + margin.bottom;
   const plotWidth = plotWidthPx - margin.left - margin.right;
   const edge = (day: number) => margin.left + (day / totalDays) * plotWidth;
@@ -135,14 +141,19 @@ export default function LoadingChart() {
 
   return (
     <figure
-      className="w-full max-w-6xl"
+      className="w-full"
       aria-label={`Weight-bearing progression over ${weeks} weeks, sample patient data. ${overCount} of ${days.length} days so far peaked over the prescribed restriction.`}
     >
-      <div className="rounded-2xl bg-white p-5 shadow-preview sm:p-8">
-        <div ref={measureRef}>
-          <p className="text-base font-semibold text-navy">Weight-bearing progression</p>
-          <p className="mt-1 text-sm text-mute">Daily peak load against the prescribed restriction</p>
-          <p className={`${type.label} mt-4 text-mute sm:mt-5`}>% body weight</p>
+      <dl className="grid gap-x-10 gap-y-6 border-t border-hair pt-6 sm:grid-cols-3">
+          {readout.map(({ value, label, over }) => (
+            <div key={label}>
+              <dd className={`${type.h1} tabular-nums ${over ? "text-attention" : ""}`}>{value}</dd>
+              <dt className={`${type.body} mt-2`}>{label}</dt>
+            </div>
+          ))}
+        </dl>
+        <div ref={measureRef} className="mt-10">
+          <p className={`${type.label} text-mute`}>Heaviest step each day, as % of body weight</p>
           <div
             className="relative mt-1 rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-attention"
             tabIndex={0}
@@ -217,8 +228,8 @@ export default function LoadingChart() {
               <Tooltip
                 heading={dayName(active)}
                 rows={[
-                  { id: "peak", kind: "peak", value: `${days[active]}% BW`, label: isOver(active) ? "Daily peak, over" : "Daily peak" },
-                  { id: "limit", kind: "limit", value: `${phaseOn(active).limit}% BW`, label: `Restriction, ${phaseOn(active).label.toLowerCase()}` },
+                  { id: "peak", kind: "peak", value: `${days[active]}% BW`, label: isOver(active) ? "Heaviest step, over the limit" : "Heaviest step" },
+                  { id: "limit", kind: "limit", value: `${phaseOn(active).limit}% BW`, label: `Limit, ${phaseOn(active).label.toLowerCase()}` },
                 ]}
                 left={x(active)}
                 width={plotWidthPx}
@@ -231,13 +242,13 @@ export default function LoadingChart() {
             {active === null ? "" : `${dayName(active)}. Daily peak ${days[active]}% body weight, restriction ${phaseOn(active).limit}%.`}
           </p>
           <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-slate">
-            <LegendItem label="Daily peak load">
+            <LegendItem label="Heaviest step each day">
               <LineKey kind="peak" />
             </LegendItem>
-            <LegendItem label="Prescribed restriction">
+            <LegendItem label="The limit you set">
               <LineKey kind="limit" />
             </LegendItem>
-            <LegendItem label="Day over restriction">
+            <LegendItem label="Day over the limit">
               <span className="size-2.5 rounded-full bg-danger" />
             </LegendItem>
             <LegendItem label="Planned">
@@ -266,7 +277,6 @@ export default function LoadingChart() {
             </table>
           </div>
         </div>
-      </div>
     </figure>
   );
 }

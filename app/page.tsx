@@ -102,7 +102,7 @@ export default function Home() {
             <ExpandableMedia
               media={{
                 video: {
-                  src: "/workspace/exercise-review-app.mp4",
+                  src: "/workspace/exercise-review-app-zoom.mp4",
                   phoneSrc: "/workspace/exercise-review-app-phone.mp4",
                   poster: "/workspace/exercise-review-app.jpg",
                 },
