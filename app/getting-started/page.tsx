@@ -19,7 +19,7 @@ const ehrs = ["Jane", "WebPT", "Prompt", "Raintree"] as const;
 const alongside = [
   { title: "Evidence packet", body: "The prescribed home exercise program and adherence from the patient’s sessions." },
   { title: "Evaluation", body: "Your clinic measurements next to the camera readings." },
-  { title: "Nothing to install", body: "Landing runs in the browser next to your EHR." },
+  { title: "Runs in your browser", body: "Landing opens next to your EHR. Patients record in the patient app on their phone." },
   { title: "Your workflow stays put", body: "Notes, billing, and scheduling stay in your EHR." },
 ] as const;
 
