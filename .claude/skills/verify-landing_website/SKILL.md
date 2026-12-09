@@ -42,7 +42,7 @@ The doctor prints JSON with the worktree, HEAD, dirty flag, derived port, whethe
 
 ## Drive
 
-For each route, plus `/?hero=statement` (the second home hero version, which only the query reaches), at `desktop` (1440x900, DPR 1) and `mobile` (390x844, DPR 2, touch, mobile viewport), the script does the following:
+For each route, plus `/?hero=statement` and `/?hero=reveal` (the other home hero versions, which only the query reaches), at `desktop` (1440x900, DPR 1) and `mobile` (390x844, DPR 2, touch, mobile viewport), the script does the following:
 
 1. Loads the page and waits for `load`.
 2. Scrolls top to bottom in 60%-of-viewport steps. Each `[data-reveal]` element fades in through `components/Reveal.tsx` only after it intersects, and lazy images and videos load only when near the viewport.
@@ -61,7 +61,7 @@ For each route, plus `/?hero=statement` (the second home hero version, which onl
 | `unrevealed` | A `[data-reveal]` element still lacks `data-revealed` after the full scroll, so a visitor never sees it |
 | `retiredColors` | The removed `sun` (`#ffc53d`) or `peach` (`#ffe9dc`) color shows up: `--color-sun` or `--color-peach` is still defined, a class names one of them, or any element computes one of them as its text, background, border, outline, fill, stroke, underline or shadow color. The finding lists up to 10 elements |
 
-It then checks the site-wide claims once, at desktop size with reduced motion. Each one fails the run as a `site` finding.
+It then checks the site-wide claims once, at desktop size with reduced motion, except the reveal hero, which runs with motion on. Each one fails the run as a `site` finding.
 
 | Check | Fails when |
 | --- | --- |
@@ -70,6 +70,9 @@ It then checks the site-wide claims once, at desktop size with reduced motion. E
 | SafeSock page | `GET /safesock` answers anything other than 200 |
 | Hero figure | `[data-hero-figure]` on `/` does not read `$112,800` on load (100 patients), or does not read `$282,000` with the 250 radio checked after a click on its label |
 | Statement hero | On `/?hero=statement`, the H1 does not read "Turn home exercise into $112,800 a year" once the figure is inside it |
+| Reveal hero | `/?hero=reveal` does not have exactly one `role="slider"`, or 1.5 s after it swaps in, its canvas is blank or the mean colour of a band just left of the divider matches the band just right of it (no channel more than 4 apart) |
+| Product steps | On `/product`, the h3s in `#how-a-video-is-read ol` are not the six step titles in `READ_STEPS`, or the `dd` figures are not 5,952, 18,281 and 5,501 |
+| Sample export | On `/product`, `#documentation` does not show two page images each loaded with `naturalWidth` over 1000, or its PDF link does not answer 200 with `application/pdf` |
 | Closing card | `[data-closing]` is missing, doubled, or not the last child of `<main>` on `/`, `/product`, `/revenue` or `/getting-started`, or renders on `/company`, `/resources` or `/careers` |
 
 It then gathers every same-origin `<a href>` from all pages, drops the `#fragment`, and fetches each one once. It follows same-origin redirects. A link passes when its final status is below 400. A redirect off-site passes and is noted.

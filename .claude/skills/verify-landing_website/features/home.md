@@ -33,7 +33,7 @@ Preconditions:
 
 - `doctor: ready`.
 
-- **Load proof.** Run `MSYS_NO_PATHCONV=1 node .claude/skills/verify-landing_website/scripts/verify.mjs --routes /,/?hero=statement`. The summary shows both routes clean at desktop and mobile, and `home-desktop-full.png` shows the sections above in order.
+- **Load proof.** Run `MSYS_NO_PATHCONV=1 node .claude/skills/verify-landing_website/scripts/verify.mjs --routes /,/?hero=statement,/?hero=reveal`. The summary shows all three routes clean at desktop and mobile, and `home-desktop-full.png` shows the sections above in order.
 - **Hero figure.** `verify.mjs` already asserts `$112,800` on load, `$282,000` once 250 is chosen, and the statement h1 (the `site` check). To drive it by hand with a server held on `<port>`, run this.
 
   ```js

@@ -28,7 +28,18 @@ const CHECKS = {
 };
 
 // Pages that only a query string reaches. Each one gets the same per-page checks as a discovered route.
-const QUERY_ROUTES = ["/?hero=statement"];
+const QUERY_ROUTES = ["/?hero=statement", "/?hero=reveal"];
+
+// /product prints these as they stand in lib/reading.ts. Change both together.
+const READ_STEPS = [
+  "The video is checked first.",
+  "The body is tracked in 3D.",
+  "Movement becomes measurements.",
+  "Reps are counted.",
+  "A flag marks the moment.",
+  "People confirm it.",
+];
+const LIBRARY_FIGURES = ["5,952", "18,281", "5,501"];
 
 // The closing card renders last in <main> on the pages that sell, and nowhere else.
 const CLOSING_ROUTES = ["/", "/product", "/revenue", "/getting-started"];
@@ -315,6 +326,28 @@ async function checkSite(browser, baseUrl) {
     const statement = squash(await page.getByRole("heading", { level: 1 }).textContent());
     expect(statement === "Turn home exercise into $112,800 a year", `/?hero=statement H1 reads ${JSON.stringify(statement)}`);
 
+    // /product: the six steps of how a video is read, the three library figures, and the sample export.
+    await page.goto(baseUrl + "/product", { waitUntil: "load", timeout: 60_000 });
+    const steps = await page.locator("#how-a-video-is-read ol h3").evaluateAll((els) => els.map((el) => el.textContent.trim()));
+    expect(steps.join(" | ") === READ_STEPS.join(" | "), `/product steps read ${JSON.stringify(steps)}`);
+    const library = await page.locator("#how-a-video-is-read dl dd").evaluateAll((els) => els.map((el) => el.textContent.trim()));
+    expect(library.join(" | ") === LIBRARY_FIGURES.join(" | "), `/product library figures read ${JSON.stringify(library)}`);
+    await page.locator("#documentation figure").scrollIntoViewIfNeeded();
+    await page
+      .waitForFunction(() => [...document.querySelectorAll("#documentation img")].every((img) => img.complete && img.naturalWidth > 0), null, { timeout: 10_000 })
+      .catch(() => {});
+    const pages = await page.locator("#documentation img").evaluateAll((imgs) => imgs.map((img) => ({ alt: img.alt, width: img.naturalWidth })));
+    expect(pages.length === 2, `/product shows ${pages.length} sample export pages, not 2`);
+    for (const { alt, width } of pages) expect(width > 1000, `/product "${alt}" loaded at naturalWidth ${width}, not over 1000`);
+    const pdf = await page.locator('#documentation a[href$=".pdf"]').first().getAttribute("href").catch(() => null);
+    if (pdf) {
+      const response = await fetch(new URL(pdf, baseUrl));
+      const contentType = response.headers.get("content-type") ?? "";
+      expect(response.status === 200 && contentType.startsWith("application/pdf"), `${pdf} returned ${response.status} ${contentType}, not 200 application/pdf`);
+    } else {
+      expect(false, "/product has no link to the sample PDF");
+    }
+
     for (const route of [...CLOSING_ROUTES, ...NO_CLOSING_ROUTES]) {
       await page.goto(baseUrl + route, { waitUntil: "load", timeout: 60_000 });
       const closing = await page.evaluate(() => ({
@@ -332,6 +365,54 @@ async function checkSite(browser, baseUrl) {
   } finally {
     await context.close();
   }
+
+  // The reveal version needs motion on, so it gets its own context. 1.5 s after it swaps in, the canvas must
+  // show a picture on both sides of the divider, and the two sides must differ.
+  const motion = await browser.newContext(VIEWPORTS.desktop);
+  try {
+    const reveal = await motion.newPage();
+    await reveal.goto(baseUrl + "/?hero=reveal", { waitUntil: "load", timeout: 60_000 });
+    const slider = reveal.locator('main [data-hero-reveal] [role="slider"]');
+    await slider.first().waitFor({ timeout: 10_000 }).catch(() => {});
+    const sliders = await slider.count();
+    expect(sliders === 1, `/?hero=reveal has ${sliders} role="slider" elements, not 1`);
+    await reveal.waitForTimeout(1500);
+    const sides = await reveal.evaluate(() => {
+      const canvas = document.querySelector("main [data-hero-reveal] canvas");
+      const split = Number(document.querySelector('main [data-hero-reveal] [role="slider"]')?.getAttribute("aria-valuenow"));
+      if (!canvas?.width || !canvas.height) return { split, size: 0 };
+      const { width, height } = canvas;
+      const data = canvas.getContext("2d").getImageData(0, 0, width, height).data;
+      // Mean colour of a band of columns, over the middle half of the rows.
+      const mean = (from, to) => {
+        const sum = [0, 0, 0];
+        let n = 0;
+        for (let y = Math.floor(height / 4); y < (height * 3) / 4; y += 2) {
+          for (let x = Math.max(0, from); x < Math.min(width, to); x += 2) {
+            const i = (y * width + x) * 4;
+            sum[0] += data[i];
+            sum[1] += data[i + 1];
+            sum[2] += data[i + 2];
+            n++;
+          }
+        }
+        return n ? sum.map((v) => Math.round(v / n)) : null;
+      };
+      const at = Math.round((width * split) / 100);
+      const band = Math.round(width * 0.08);
+      let lit = 0;
+      for (let i = 0; i < data.length; i += 4 * 101) if (data[i + 3] > 0 && data[i] + data[i + 1] + data[i + 2] > 0) lit++;
+      return { split, size: width * height, lit, left: mean(at - band - 4, at - 4), right: mean(at + 4, at + band + 4) };
+    });
+    const differ = sides.left && sides.right && sides.left.some((v, i) => Math.abs(v - sides.right[i]) > 4);
+    expect(sides.size > 0 && sides.lit > 0, `/?hero=reveal canvas is blank 1.5 s after load: ${JSON.stringify(sides)}`);
+    expect(Boolean(differ), `/?hero=reveal canvas sides do not differ at split ${sides.split}: left ${JSON.stringify(sides.left)}, right ${JSON.stringify(sides.right)}`);
+  } catch (error) {
+    findings.push(`harness: reveal ${error.message.split("\n")[0]}`);
+  } finally {
+    await motion.close();
+  }
+
   const safesock = await fetch(baseUrl + "/safesock", { redirect: "manual" }).then(
     (response) => response.status,
     (error) => error.message,
