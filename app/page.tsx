@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Awards from "@/components/sections/home/Awards";
-import HeroArcs from "@/components/sections/home/HeroArcs";
-import HeroSwitch from "@/components/sections/home/HeroSwitch";
+import HeroReveal from "@/components/sections/home/HeroReveal";
 import Setup from "@/components/sections/home/Setup";
 import { DemoClip } from "@/components/sections/product/DemoVideo";
 import CtaSheet from "@/components/ui/CtaSheet";
@@ -26,10 +25,9 @@ const sessionRows: readonly { title: string; figure?: Figure }[] = [
 export default function Home() {
   return (
     <main className="overflow-x-clip">
-      <section className="relative pt-12 pb-16 sm:pt-16 lg:pb-20">
-        <HeroArcs />
-        <div className={`${container} relative`}>
-          <HeroSwitch />
+      <section className="pt-12 pb-16 sm:pt-16 lg:pb-20">
+        <div className={container}>
+          <HeroReveal />
         </div>
       </section>
 

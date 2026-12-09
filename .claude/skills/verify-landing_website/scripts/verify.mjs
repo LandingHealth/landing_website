@@ -27,9 +27,6 @@ const CHECKS = {
   retiredColors: (p) => p.retiredColors,
 };
 
-// Pages that only a query string reaches. Each one gets the same per-page checks as a discovered route.
-const QUERY_ROUTES = ["/?hero=statement", "/?hero=reveal"];
-
 // /product prints these as they stand in lib/reading.ts. Change both together.
 const READ_STEPS = [
   "The video is checked first.",
@@ -292,7 +289,7 @@ async function checkLinks(urls, origin) {
   return results;
 }
 
-// Site-wide claims that a per-page check cannot see: header and footer links, the SafeSock page, the home hero versions, and
+// Site-wide claims that a per-page check cannot see: header and footer links, the SafeSock page, the home hero, and
 // which pages end on the closing card.
 async function checkSite(browser, baseUrl) {
   const findings = [];
@@ -313,21 +310,17 @@ async function checkSite(browser, baseUrl) {
       expect((await page.locator(`footer a[href="${href}"]`).count()) > 0, `footer has no link to ${href}`);
     }
 
-    // The month version: 100 patients on load, and choosing 250 the way a visitor would, by its label.
-    const figure = page.locator("main [data-hero-figure]");
+    // The home hero: the figure for 100 patients, and the line under it as plain text, with no radio and no text input.
+    const hero = page.locator("main [data-hero-reveal]");
+    const figure = hero.locator("[data-hero-figure]");
     const initial = squash(await figure.textContent());
     expect(initial === "$112,800", `hero figure reads ${JSON.stringify(initial)} on load, not $112,800`);
-    await page.locator("main [role=radiogroup]").getByText("250", { exact: true }).click();
-    await page.waitForFunction((el) => el.textContent.trim() === "$282,000", await figure.elementHandle(), { timeout: 3000 }).catch(() => {});
-    const chosen = await page.getByRole("radio", { name: "250" }).isChecked();
-    const moved = squash(await figure.textContent());
-    expect(chosen && moved === "$282,000", `hero figure reads ${JSON.stringify(moved)} with 250 ${chosen ? "" : "not "}checked, not $282,000`);
-
-    // The statement version swaps in after hydration, and its H1 carries the figure.
-    await page.goto(baseUrl + "/?hero=statement", { waitUntil: "load", timeout: 60_000 });
-    await page.locator("h1 [data-hero-figure]").waitFor({ timeout: 10_000 }).catch(() => {});
-    const statement = squash(await page.getByRole("heading", { level: 1 }).textContent());
-    expect(statement === "Turn home exercise into $112,800 a year", `/?hero=statement H1 reads ${JSON.stringify(statement)}`);
+    const line = await hero.getByText("from 100 patients reviewed at home", { exact: true }).count();
+    expect(line === 1, `the hero on / shows "from 100 patients reviewed at home" ${line} times, not once`);
+    const radios = await hero.locator('[role="radio"], [role="radiogroup"], input[type="radio"]').count();
+    expect(radios === 0, `the hero on / holds ${radios} radio element(s), not 0`);
+    const textInputs = await hero.locator('input:not([type="hidden"]), textarea, [role="textbox"], [role="spinbutton"]').count();
+    expect(textInputs === 0, `the hero on / holds ${textInputs} text input(s), not 0`);
 
     // Home and /product play the sharp desktop review cut, not the phone cut or an older 1x file.
     for (const route of ["/", "/product"]) {
@@ -382,16 +375,16 @@ async function checkSite(browser, baseUrl) {
     await context.close();
   }
 
-  // The reveal version needs motion on, so it gets its own context. 1.5 s after it swaps in, the canvas must
+  // The reveal panel needs motion on, so it gets its own context. 1.5 s after load, the canvas must
   // show a picture on both sides of the divider, and the two sides must differ.
   const motion = await browser.newContext(VIEWPORTS.desktop);
   try {
     const reveal = await motion.newPage();
-    await reveal.goto(baseUrl + "/?hero=reveal", { waitUntil: "load", timeout: 60_000 });
+    await reveal.goto(baseUrl + "/", { waitUntil: "load", timeout: 60_000 });
     const slider = reveal.locator('main [data-hero-reveal] [role="slider"]');
     await slider.first().waitFor({ timeout: 10_000 }).catch(() => {});
     const sliders = await slider.count();
-    expect(sliders === 1, `/?hero=reveal has ${sliders} role="slider" elements, not 1`);
+    expect(sliders === 1, `/ has ${sliders} role="slider" elements in the hero, not 1`);
     await reveal.waitForTimeout(1500);
     const sides = await reveal.evaluate(() => {
       const canvas = document.querySelector("main [data-hero-reveal] canvas");
@@ -421,8 +414,8 @@ async function checkSite(browser, baseUrl) {
       return { split, size: width * height, lit, left: mean(at - band - 4, at - 4), right: mean(at + 4, at + band + 4) };
     });
     const differ = sides.left && sides.right && sides.left.some((v, i) => Math.abs(v - sides.right[i]) > 4);
-    expect(sides.size > 0 && sides.lit > 0, `/?hero=reveal canvas is blank 1.5 s after load: ${JSON.stringify(sides)}`);
-    expect(Boolean(differ), `/?hero=reveal canvas sides do not differ at split ${sides.split}: left ${JSON.stringify(sides.left)}, right ${JSON.stringify(sides.right)}`);
+    expect(sides.size > 0 && sides.lit > 0, `/ reveal canvas is blank 1.5 s after load: ${JSON.stringify(sides)}`);
+    expect(Boolean(differ), `/ reveal canvas sides do not differ at split ${sides.split}: left ${JSON.stringify(sides.left)}, right ${JSON.stringify(sides.right)}`);
   } catch (error) {
     findings.push(`harness: reveal ${error.message.split("\n")[0]}`);
   } finally {
@@ -463,7 +456,7 @@ function printSummary(pages, links, site, outDir) {
   const brokenLinks = links.filter((l) => !l.ok);
   console.log(`\nlinks: ${links.length} same-origin checked, ${brokenLinks.length} broken`);
   for (const l of brokenLinks) console.log(`  ${l.status} ${l.url}${l.final !== l.url ? ` -> ${l.final}` : ""} (from ${l.from.join(", ")})`);
-  console.log(`site: ${site.length} finding(s) across header nav, footer links, /safesock, the home hero versions and the closing card`);
+  console.log(`site: ${site.length} finding(s) across header nav, footer links, /safesock, the home hero and the closing card`);
   for (const finding of site) console.log(`  FAIL site: ${finding.slice(0, 220)}`);
   for (const p of pages) {
     for (const n of names) {
@@ -515,7 +508,7 @@ async function main() {
   const outDir = args.out ?? path.join(path.dirname(root), ".verify-evidence", worktreeName, stamp);
   fs.mkdirSync(outDir, { recursive: true });
   const discovered = discoverRoutes();
-  const routes = args.routes ?? [...discovered.routes, ...QUERY_ROUTES];
+  const routes = args.routes ?? discovered.routes;
   const baseUrl = `http://127.0.0.1:${port}`;
   console.log(`worktree ${root}\nport ${port}\nroutes ${routes.length}\nevidence ${outDir}`);
 

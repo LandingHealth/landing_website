@@ -47,7 +47,7 @@ Every page shares the announcement bar, header and footer from `app/layout.tsx`.
 
 ## Features
 
-- [Home](./home.md) covers `/`, the two hero versions and their preview pill, the session drawing, the PT review row, setup, the SafeSock row, the award marquee, and the phone menu.
+- [Home](./home.md) covers `/`, the hero, the session section, the PT review row, setup, the SafeSock row, the award marquee, and the phone menu.
 - [Product](./product.md) covers `/product` and the FeatureTour sticky menu (`#home-exercise`, `#pt-review`, `#progress`).
 - [SafeSock](./safesock.md) covers `/safesock`.
 - [Getting started](./getting-started.md) covers `/getting-started` and the three setup steps.

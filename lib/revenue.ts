@@ -50,8 +50,8 @@ export const rtmCodeGroups = [
 const rtmRate = (code: string) => rtmCodeGroups.flatMap((group): ReadonlyArray<RtmCode> => group.codes).find((row) => row.code === code)!.rate;
 
 // A month with 16+ days of data and 20 minutes of PT review: 98977 + 98980.
-export const rtmSessionsMonth = rtmRate("98977");
-export const rtmReviewMonth = rtmRate("98980");
+const rtmSessionsMonth = rtmRate("98977");
+const rtmReviewMonth = rtmRate("98980");
 export const typicalRtmMonth = rtmSessionsMonth + rtmReviewMonth;
 
 // The home hero's yearly figure: a typical RTM month for each patient, for twelve months.
