@@ -5,11 +5,10 @@ import Icon from "@/components/Icon";
 import { formatDollars, typicalRtmMonth } from "@/lib/revenue";
 import { focusRing, type } from "@/lib/site";
 
-// One staff take packed side by side: raw footage in the left 1280 px, the same frames with the tracked body in the right 1280 px.
+// One staff take packed side by side: raw footage in the left 1200 px, the same frames with the tracked body in the right 1200 px.
 const video = { src: "/workspace/mesh-reveal.mp4", poster: "/workspace/mesh-reveal-poster.jpg" };
-const half = 1280;
-// The panel is 4:3, so each half shows its centered 960 × 720. The body stays inside x 160 to 1120. This pack carries no angle tags, because the divider would cut them.
-const crop = { x: 160, width: 960, height: 720 };
+// Each half is 1200 × 900, the panel's own 4:3, so a half draws whole. This pack carries no angle tags, because the divider would cut them.
+const half = { width: 1200, height: 900 };
 
 const restAt = 85;
 const settleAt = 40;
@@ -48,13 +47,13 @@ export default function RevealPanel() {
     if (!source) return;
     const { width, height } = canvas;
     const divider = Math.round((width * splitRef.current) / 100);
-    context.drawImage(source, crop.x, 0, crop.width, crop.height, 0, 0, width, height);
+    context.drawImage(source, 0, 0, half.width, half.height, 0, 0, width, height);
     if (divider >= width) return;
     context.save();
     context.beginPath();
     context.rect(divider, 0, width - divider, height);
     context.clip();
-    context.drawImage(source, half + crop.x, 0, crop.width, crop.height, 0, 0, width, height);
+    context.drawImage(source, half.width, 0, half.width, half.height, 0, 0, width, height);
     context.restore();
   }, []);
 

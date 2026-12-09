@@ -4,7 +4,7 @@
 export type Figure = { value: string; unit: string };
 
 // One rep of a donkey kick by a Landing staff member, with the tracked body drawn in. 114 frames at 30 fps, looping.
-export const meshLoop = { src: "/workspace/mesh-loop.mp4", poster: "/workspace/mesh-loop-poster.jpg", width: 1280, height: 720 } as const;
+export const meshLoop = { src: "/workspace/mesh-loop.mp4", poster: "/workspace/mesh-loop-poster.jpg", width: 1920, height: 1080 } as const;
 
 export const bodySurface: Figure = { value: "18,439", unit: "points on the body surface" };
 export const bodyMeasures: Figure = { value: "43", unit: "body measures" };
