@@ -8,7 +8,7 @@ import { focusRing, type } from "@/lib/site";
 // One staff take packed side by side: raw footage in the left 1280 px, the same frames with the tracked body in the right 1280 px.
 const video = { src: "/workspace/mesh-reveal.mp4", poster: "/workspace/mesh-reveal-poster.jpg" };
 const half = 1280;
-// The panel is 4:3, so each half shows its centered 960 × 720. The body and its angle tags stay inside x 160 to 1120.
+// The panel is 4:3, so each half shows its centered 960 × 720. The body stays inside x 160 to 1120. This pack carries no angle tags, because the divider would cut them.
 const crop = { x: 160, width: 960, height: 720 };
 
 const restAt = 85;
@@ -89,7 +89,7 @@ export default function RevealPanel() {
     poster.src = video.poster;
     posterRef.current = poster;
 
-    // The canvas draws at the device pixel ratio so the footage and the tags stay sharp.
+    // The canvas draws at the device pixel ratio so the footage and the mesh lines stay sharp.
     const resize = new ResizeObserver(() => {
       const ratio = window.devicePixelRatio || 1;
       canvas.width = Math.round(canvas.clientWidth * ratio);
