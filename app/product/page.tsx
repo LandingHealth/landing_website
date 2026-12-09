@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ButtonLink from "@/components/ButtonLink";
 import { ProgressPreview } from "@/components/DashboardPreview";
 import DemoVideo from "@/components/sections/product/DemoVideo";
+import HowAVideoIsRead from "@/components/sections/product/HowAVideoIsRead";
 import MovedSections from "@/components/sections/product/MovedSections";
 import CtaSheet from "@/components/ui/CtaSheet";
 import FeatureTour, { type Feature } from "@/components/ui/FeatureTour";
@@ -69,6 +70,8 @@ export default function ProductPage() {
         />
         <FeatureTour features={features} label="Product features" />
       </Sheet>
+
+      <HowAVideoIsRead />
 
       <Sheet round="top">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">

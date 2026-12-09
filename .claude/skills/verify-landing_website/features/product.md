@@ -1,6 +1,6 @@
 # Product
 
-`/product` (title `Product | Landing`) explains the Landing loop between visits. It has the h1 "From home exercise to the next visit", a three-step workflow list, the FeatureTour ("One loop between visits") with a sticky menu and three features, a "Planned" Documentation block, then the closing card (see the README).
+`/product` (title `Product | Landing`) explains the Landing loop between visits. It has the h1 "From home exercise to the next visit", a three-step workflow list, the FeatureTour ("One loop between visits") with a sticky menu and three features, "What happens to a video after the patient sends it" with six steps, the Documentation block, then the closing card (see the README).
 
 ## Sub-features
 
@@ -9,6 +9,7 @@
 - `product-tour-active` marks the feature the visitor is reading. An `IntersectionObserver` with a thin band just above the viewport middle sets the active id. The matching nav link gets `aria-current="location"`. At 1024px and wider the inactive articles dim to `opacity-30`.
 - `product-tour-sticky` keeps the menu pinned while the tour scrolls. At 1024px and wider it is a left column that pins at `top-24`. Below that it is a horizontal pill row that pins at `top-16` under the header and scrolls sideways to keep the active pill in view.
 - `product-demos` shows an expandable looping video in `home-exercise` (`Expand Patient app exercise recording video`) and `pt-review` (`Expand PT app exercise review video`). The `progress` feature shows the static `ProgressPreview` (`components/DashboardPreview.tsx`) instead.
+- `product-how-read` is the white sheet `#how-a-video-is-read` (`components/sections/product/HowAVideoIsRead.tsx`, copy in `lib/reading.ts`) with the h2 "What happens to a video after the patient sends it". From 1024px the mesh loop (`/workspace/mesh-loop.mp4`) sits on a navy card in a sticky left column with the caption "The tracked body from one home video. Staff demonstration.", and the right column lists six numbered steps: "The video is checked first.", "The body is tracked in 3D.", "Movement becomes measurements.", "Reps are counted.", "A flag marks the moment." and "People confirm it.". Steps 2 to 4 show 18,439, 43 and 30° at the right edge. Under both columns "The PT knowledge behind the checks." sits over 5,952 exercises in the library, 18,281 known movement mistakes and 5,501 research citations. Below 1024px the clip comes first and does not stick.
 - `product-planned` renders the "Documentation" block under the eyebrow "Planned". It states that documentation support is not built.
 
 ## How to get to it (user POV)

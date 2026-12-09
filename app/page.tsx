@@ -2,18 +2,26 @@ import Image from "next/image";
 import Awards from "@/components/sections/home/Awards";
 import HeroArcs from "@/components/sections/home/HeroArcs";
 import HeroSwitch from "@/components/sections/home/HeroSwitch";
-import SessionDrawing from "@/components/sections/home/SessionDrawing";
 import Setup from "@/components/sections/home/Setup";
 import { DemoClip } from "@/components/sections/product/DemoVideo";
 import CtaSheet from "@/components/ui/CtaSheet";
+import LoopVideo from "@/components/ui/LoopVideo";
+import RowFigure from "@/components/ui/RowFigure";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
+import { type Figure, bodyMeasures, bodySurface, meshLoop } from "@/lib/reading";
 import { safesock } from "@/lib/safesock";
 import { container, focusRing, type } from "@/lib/site";
 
 // The review and SafeSock rows copy the step rows on /getting-started: a heading in the first quarter, the visual across the other three.
 const row = "grid items-center gap-6 lg:grid-cols-4 lg:gap-x-10";
 const textLink = `rounded-sm font-medium text-navy underline-offset-4 hover:underline ${focusRing}`;
+
+const sessionRows: readonly { title: string; figure?: Figure }[] = [
+  { title: "Finds the body in each video", figure: bodySurface },
+  { title: "Counts the reps and measures the joints", figure: bodyMeasures },
+  { title: "Flags the moment for your review" },
+];
 
 export default function Home() {
   return (
@@ -27,12 +35,27 @@ export default function Home() {
 
       <Sheet tone="sky" round="top">
         <SectionHeading align="center" title="How Landing reads a home session." />
-        <SessionDrawing />
-        <p className="mt-8 text-center">
-          <a href="/product" className={textLink}>
-            See the product <span aria-hidden>→</span>
-          </a>
-        </p>
+        <div className="mt-12 grid items-center gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-x-12">
+          <figure className="lg:col-span-7">
+            <LoopVideo {...meshLoop} className="block aspect-video h-auto w-full rounded-xl bg-navy" />
+            <figcaption className={`${type.caption} mt-3 text-slate`}>A test recording by Landing staff, not a patient.</figcaption>
+          </figure>
+          <div className="lg:col-span-5">
+            <ul className="divide-y divide-hair">
+              {sessionRows.map(({ title, figure }) => (
+                <li key={title} className="flex items-end justify-between gap-6 py-7 first:pt-0">
+                  <h3 className={`${type.h3} max-w-64 text-pretty`}>{title}</h3>
+                  {figure && <RowFigure figure={figure} className="shrink-0 text-right" />}
+                </li>
+              ))}
+            </ul>
+            <p className="border-t border-hair pt-6">
+              <a href="/product#how-a-video-is-read" className={textLink}>
+                See every step <span aria-hidden>→</span>
+              </a>
+            </p>
+          </div>
+        </div>
       </Sheet>
 
       <Sheet tone="white" round="top">
