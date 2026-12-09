@@ -30,11 +30,12 @@ export default function Sheet({
   className?: string;
   children: ReactNode;
 }) {
+  // scroll-mt matches the sticky header (h-16 and its 1px border), so an anchored sheet lands just under it.
   const section = (
     <section
       id={id}
       aria-label={label}
-      className={`scroll-mt-24 ${tones[tone].sheet} ${round ? corners[round] : ""} ${bleed ? className : sectionPad}`}
+      className={`scroll-mt-[65px] ${tones[tone].sheet} ${round ? corners[round] : ""} ${bleed ? className : sectionPad}`}
     >
       {bleed ? children : <div className={`${container} ${className}`}>{children}</div>}
     </section>

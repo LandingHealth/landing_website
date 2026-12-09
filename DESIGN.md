@@ -114,7 +114,7 @@ The spacing base is 4px through Tailwind spacing utilities.
 
 - `container` in `lib/site.ts` gives a 1280px content width with 80px gutters at 1440, 40px on tablets, and 16px on phones. `gutter` is the same padding without the max width.
 - `sectionPad` is 80px top and bottom on desktop, 64px on phones.
-- Use `components/ui/Sheet.tsx` for a white or `sky-soft` section (`tone="sky"`). It already applies `container` and `sectionPad`. Pass `bleed` when the content must run edge to edge, such as the SafeSock scroll stage.
+- Use `components/ui/Sheet.tsx` for a white or `sky-soft` section (`tone="sky"`). It already applies `container` and `sectionPad`. Its 65px scroll margin is the sticky header's height, so a link to a sheet's `id`, such as `/revenue#calculator`, lands just under the header. Pass `bleed` when the content must run edge to edge, such as the SafeSock scroll stage.
 - Wide layouts use a four-column grid with 40px gaps. The feature tour puts its menu in column one. Each feature's title sits above its demo, and both span columns two to four. `SectionHeading align="split"` uses the same grid.
 - Never crop a product video to fit a frame. Fit the frame to the video.
 - The header must fit one row at 320px wide. Below `lg` the navigation links live in the menu.
