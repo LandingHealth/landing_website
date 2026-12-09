@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import RevenueSection from "@/components/sections/Revenue";
+import RevenueTimeline from "@/components/sections/RevenueTimeline";
 import CtaSheet from "@/components/ui/CtaSheet";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
@@ -7,7 +8,7 @@ import Sheet from "@/components/ui/Sheet";
 export const metadata: Metadata = {
   title: "Revenue | Landing",
   description:
-    "Two ways Landing adds revenue to a clinic. Estimate monthly remote therapeutic monitoring revenue in recovery and a paid home exercise program after discharge, from numbers you enter.",
+    "How Landing adds revenue to a clinic. Estimate monthly remote therapeutic monitoring revenue in recovery and a paid home exercise program after discharge, from numbers you enter.",
 };
 
 export default function RevenuePage() {
@@ -17,9 +18,12 @@ export default function RevenuePage() {
         <SectionHeading
           as="h1"
           align="center"
-          title="Two ways Landing adds revenue to your clinic"
+          title="How Landing adds revenue to your clinic"
           lead="Monitoring patients in recovery, and a paid program after discharge."
         />
+        <div className="mt-14 w-full lg:mt-20">
+          <RevenueTimeline />
+        </div>
       </Sheet>
       <RevenueSection />
       <CtaSheet />

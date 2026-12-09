@@ -17,10 +17,36 @@
 	const result = $derived(revenueStreams(inputs));
 
 	const streams = [
-		{ id: "recovery", name: "In recovery", line: "Bill the PT’s review of home exercise.", a: "recoveryPatients", b: "monitoringPerPatient", result: "recovery" },
-		{ id: "after-discharge", name: "After discharge", line: "Keep patients on a paid monthly program.", a: "programPatients", b: "programFee", result: "afterDischarge" },
-		{ id: "home-monitoring", name: "Home monitoring", line: "", a: "homePatients", b: "rtmPerPatient", result: "homeMonitoring" },
+		{ id: "recovery", name: "In recovery", line: "Get paid for your review of home exercise.", dot: "bg-blue", a: "recoveryPatients", b: "monitoringPerPatient", result: "recovery" },
+		{ id: "after-discharge", name: "After discharge", line: "Keep patients on a paid monthly program.", dot: "bg-orange", a: "programPatients", b: "programFee", result: "afterDischarge" },
+		{ id: "home-monitoring", name: "Home monitoring", line: "RTM pay for patients you monitor at home.", dot: "ring-2 ring-inset ring-blue", a: "homePatients", b: "rtmPerPatient", result: "homeMonitoring" },
 	] as const;
+
+	// The timeline above the calculator links its RTM figure to #rtm-rates. A click on that link, a hash change, or a load with the
+	// hash opens the rate table. The island mounts after the page loads, so a load with the hash also scrolls to it.
+	const ratesId = "rtm-rates";
+	let ratesOpen = $state(false);
+	let rates: HTMLDetailsElement | undefined = $state();
+
+	$effect(() => {
+		const targeted = () => window.location.hash === `#${ratesId}`;
+		if (targeted()) {
+			ratesOpen = true;
+			requestAnimationFrame(() => rates?.scrollIntoView({ block: "start" }));
+		}
+		const onHash = () => {
+			if (targeted()) ratesOpen = true;
+		};
+		const onClick = (event: MouseEvent) => {
+			if (event.target instanceof Element && event.target.closest(`a[href="#${ratesId}"]`)) ratesOpen = true;
+		};
+		window.addEventListener("hashchange", onHash);
+		document.addEventListener("click", onClick);
+		return () => {
+			window.removeEventListener("hashchange", onHash);
+			document.removeEventListener("click", onClick);
+		};
+	});
 </script>
 
 <div class="flex flex-wrap items-end gap-x-12 gap-y-6">
@@ -39,8 +65,10 @@
 	{#each streams as stream (stream.id)}
 		<section aria-labelledby="stream-{stream.id}" class="grid gap-y-4 py-6 xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-x-10">
 			<div>
-				<h2 id="stream-{stream.id}" class="{type.small} font-semibold leading-snug">{stream.name}</h2>
-				{#if stream.line}<p class={smallLabel}>{stream.line}</p>{/if}
+				<h2 id="stream-{stream.id}" class="{type.small} flex items-center gap-2 font-semibold leading-snug">
+					<span aria-hidden="true" class="size-2.5 shrink-0 rounded-full {stream.dot}"></span>{stream.name}
+				</h2>
+				<p class="{smallLabel} pl-4.5">{stream.line}</p>
 			</div>
 			<div class={equation}>
 				<RangeField name={stream.a} bind:value={inputs[stream.a]} />
@@ -65,7 +93,7 @@
 	Landing’s pricing.
 </p>
 
-<details class="mt-6">
+<details id={ratesId} bind:open={ratesOpen} bind:this={rates} class="mt-6 scroll-mt-24">
 	<summary class="{type.small} {focusRing} w-fit cursor-pointer font-medium text-navy underline underline-offset-4">What RTM pays per patient</summary>
 	<p class="{smallLabel} mt-4">Musculoskeletal codes, 2026 Medicare national average. Your payer and locality set the exact rate.</p>
 	<div class="mt-6 grid gap-8 sm:grid-cols-3">
