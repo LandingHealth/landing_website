@@ -13,7 +13,7 @@ export default function HeroPreviewPill({ versions, current, changeEvent }: { ve
   };
 
   return (
-    <div role="group" aria-label="Hero version preview" className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center rounded-full border border-hair bg-white px-2 py-1">
+    <div role="group" aria-label="Hero version preview" className="fixed right-4 bottom-4 z-50 flex items-center rounded-full border border-hair bg-white px-2 py-1">
       {versions.map((version) => (
         <button
           key={version}
