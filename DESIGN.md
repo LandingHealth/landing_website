@@ -49,7 +49,7 @@ The Landing palette sits beside the semantic tokens as plain Tailwind colors.
 
 | Utility stem | Value | Use |
 | --- | --- | --- |
-| `navy` | `#0c0e32` | Headings and primary text, the dark card, the CTA sheet, the footer, the active feature menu item |
+| `navy` | `#0c0e32` | Headings and primary text, the dark card, the button on the CTA sheet, the footer, the active feature menu item |
 | `sky` | `#dcebf4` | The announcement bar, the secondary button, chips |
 | `sky-soft` | `#eef5f9` | Alternate section background, quiet cards |
 | `sky-hover` | sky mixed with 8% black | Hover on a sky fill |
@@ -143,7 +143,7 @@ Page chrome is rendered by `app/layout.tsx`: `AnnouncementBar`, `Header`, then t
 - **Announcement bar.** `components/AnnouncementBar.tsx` reads the single `announcement` entry in `lib/site.ts`. Set it to `null` to hide the bar.
 - **Header.** The logo is the orange mark alone, 28px tall with no tile or background, beside the navy wordmark. Logo left, `navigation` centered, a secondary Contact button and a primary Book a demo button on the right. Below `lg`, the links move into the HeroUI Popover menu from `sm`, and into the phone menu below `sm`.
 - **Phone menu.** Below `sm` the menu is a HeroUI `Drawer` (placement top) that starts at the header's top edge, so the announcement bar stays visible while it is on screen, and fills the rest of the screen, following vitalize.care. Its first row repeats the closed header with a close icon in place of the menu icon. Below it a 20px-padded column holds the links (8px padding, 4px apart, so the labels sit 39px apart and start 28px from the edge) and, pinned to the bottom with 8px padding and 12px between them, full-width 39px Contact and Book a demo buttons. The drawer keeps focus inside, closes on Escape and returns focus to the trigger, locks page scroll, and the trigger carries `aria-expanded`.
-- **CTA sheet.** `components/ui/CtaSheet.tsx`. A full-bleed, square-cornered `sun` section with a centered navy H2 and one `navy` Book a demo button. The orange primary button is 2.1:1 against `sun`, so the sheet uses the navy variant. It takes no props: the heading comes from `demo` in `lib/site.ts`, so every page closes on the same text.
+- **CTA sheet.** `components/ui/CtaSheet.tsx`. A full-bleed, square-cornered `sun` section with a centered navy H2 and one `navy` Book a demo button. The orange primary button is 2.1:1 against `sun`, so the sheet uses the navy variant. Its padding is 80px top and bottom on phones and 100px from `lg`, so the sheet is about 360px tall at 1280 for one heading and one button. It takes no props: the heading comes from `demo` in `lib/site.ts`, so every page closes on the same text.
 - **Footer.** Solid `navy` under the `CtaSheet`, split from it by a faint hairline. Copyright on the left, then the two untitled `footerColumns` from `lib/site.ts` (site pages, then Contact and LinkedIn). Edge-to-edge padding like the header.
 - **Section primitives.** `components/ui/` holds `SectionHeading`, `Sheet`, `DarkCard`, `FeatureTour`, `NumberedRows`, `IndexNumber`, and `BackLink`. Build page sections from these before you write new layout.
 - **Numbered rows.** `NumberedRows` is the ruled three-column list with a number, an H3, and an optional short body. `IndexNumber` is that plain slate numeral (`1`, not `01`) on its own, with `onDark` for the navy card. Number a list only when its order matters.
