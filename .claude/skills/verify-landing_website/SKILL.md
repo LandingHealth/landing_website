@@ -72,6 +72,7 @@ It then checks the site-wide claims once, at desktop size with reduced motion, e
 | Statement hero | On `/?hero=statement`, the H1 does not read "Turn home exercise into $112,800 a year" once the figure is inside it |
 | Reveal hero | `/?hero=reveal` does not have exactly one `role="slider"`, or 1.5 s after it swaps in, its canvas is blank or the mean colour of a band just left of the divider matches the band just right of it (no channel more than 4 apart) |
 | Product steps | On `/product`, the h3s in `#how-a-video-is-read ol` are not the six step titles in `READ_STEPS`, or the `dd` figures are not 5,952, 18,281 and 5,501 |
+| Review video | The `PT app exercise review` video on `/` or `/product` does not report `videoWidth` 2236 once its metadata loads |
 | Sample export | On `/product`, `#documentation` does not show two page images each loaded with `naturalWidth` over 1000, or its PDF link does not answer 200 with `application/pdf` |
 | Closing card | `[data-closing]` is missing, doubled, or not the last child of `<main>` on `/`, `/product`, `/revenue` or `/getting-started`, or renders on `/company`, `/resources` or `/careers` |
 

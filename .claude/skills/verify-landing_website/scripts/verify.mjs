@@ -41,6 +41,9 @@ const READ_STEPS = [
 ];
 const LIBRARY_FIGURES = ["5,952", "18,281", "5,501"];
 
+// The desktop PT review cut is 2236 px wide, twice its largest display width at 1280.
+const REVIEW_VIDEO_WIDTH = 2236;
+
 // The closing card renders last in <main> on the pages that sell, and nowhere else.
 const CLOSING_ROUTES = ["/", "/product", "/revenue", "/getting-started"];
 const NO_CLOSING_ROUTES = ["/company", "/resources", "/careers"];
@@ -325,6 +328,19 @@ async function checkSite(browser, baseUrl) {
     await page.locator("h1 [data-hero-figure]").waitFor({ timeout: 10_000 }).catch(() => {});
     const statement = squash(await page.getByRole("heading", { level: 1 }).textContent());
     expect(statement === "Turn home exercise into $112,800 a year", `/?hero=statement H1 reads ${JSON.stringify(statement)}`);
+
+    // Home and /product play the sharp desktop review cut, not the phone cut or an older 1x file.
+    for (const route of ["/", "/product"]) {
+      await page.goto(baseUrl + route, { waitUntil: "load", timeout: 60_000 });
+      const review = page.getByRole("button", { name: "Expand PT app exercise review video" }).locator("video");
+      await review.scrollIntoViewIfNeeded().catch(() => {});
+      await review.evaluate((video) => video.readyState >= 1 || new Promise((resolve) => {
+        video.addEventListener("loadedmetadata", resolve, { once: true });
+        setTimeout(resolve, 10_000);
+      }));
+      const videoWidth = await review.evaluate((video) => video.videoWidth);
+      expect(videoWidth === REVIEW_VIDEO_WIDTH, `${route} review video reports videoWidth ${videoWidth}, not ${REVIEW_VIDEO_WIDTH}`);
+    }
 
     // /product: the six steps of how a video is read, the three library figures, and the sample export.
     await page.goto(baseUrl + "/product", { waitUntil: "load", timeout: 60_000 });
