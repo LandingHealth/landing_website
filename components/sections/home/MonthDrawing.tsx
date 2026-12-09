@@ -28,8 +28,9 @@ const totalCountMs = 600;
 const delay = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
 const row = "col-span-3 grid grid-cols-subgrid items-center";
 
-// Before the drawing enters view its marks wait hidden, then each plays its entrance once. Reduced motion shows the end state.
-const waiting = "motion-safe:group-data-[phase=wait]/month:opacity-0";
+// The marks show by default. Only with scripting on, which can start the entrance, do they wait hidden until the drawing
+// enters view; then each plays its entrance once. Without JavaScript, and under reduced motion, the end state shows.
+const waiting = "not-noscript:motion-safe:group-data-[phase=wait]/month:opacity-0";
 const pop = `${waiting} motion-safe:group-data-[phase=play]/month:animate-pop`;
 const grow = `${waiting} motion-safe:group-data-[phase=play]/month:animate-grow`;
 const fade = `${waiting} motion-safe:group-data-[phase=play]/month:animate-fade`;
