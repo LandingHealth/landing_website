@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import HeroMonth from "./HeroMonth";
+import HeroPreviewPill from "./HeroPreviewPill";
 import HeroStatement from "./HeroStatement";
 
 // The home hero comes in versions picked by ?hero=. The server and a link without the query render "month".
@@ -30,5 +31,10 @@ function readVersion(): HeroVersion {
 export default function HeroSwitch() {
   const version = useSyncExternalStore(subscribe, readVersion, (): HeroVersion => "month");
   const Hero = heroVersions[version];
-  return <Hero />;
+  return (
+    <>
+      <Hero />
+      <HeroPreviewPill versions={Object.keys(heroVersions)} current={version} changeEvent={heroChangeEvent} />
+    </>
+  );
 }
