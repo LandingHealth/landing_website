@@ -67,6 +67,9 @@
   --animate-feed-row: feed-row 300ms ease-out both;
   --animate-feed-card: feed-card 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
   --animate-draw: draw 1.4s var(--ease-out-soft) both;
+  --animate-pop: pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-grow: grow 450ms var(--ease-out-soft) both;
+  --animate-fade: fade 500ms var(--ease-out-soft) both;
 }
 
 @keyframes loading-dot {
@@ -122,6 +125,26 @@
 @keyframes draw {
   from {
     stroke-dashoffset: 1;
+  }
+}
+
+/* The month drawing in the home hero: session dots pop, the review mark grows up from its floor, labels fade. */
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
   }
 }
 
@@ -375,62 +398,5 @@
 }
 
 .calc-range:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 3px white, 0 0 0 5px var(--focus);
-}
-
-/* The home hero slider. HeroRevenue draws its 8px track and orange fill behind it, so the native track is clear. */
-.hero-range {
-  appearance: none;
-  display: block;
-  width: 100%;
-  height: 2.25rem;
-  margin: 0;
-  background: transparent;
-  cursor: grab;
-}
-
-.hero-range:active {
-  cursor: grabbing;
-}
-
-.hero-range::-webkit-slider-runnable-track {
-  height: 0.5rem;
-  background: transparent;
-}
-
-.hero-range::-moz-range-track {
-  height: 0.5rem;
-  background: transparent;
-}
-
-.hero-range::-webkit-slider-thumb {
-  appearance: none;
-  width: 1.75rem;
-  height: 1.75rem;
-  margin-top: -10px;
-  border: 0;
-  border-radius: 9999px;
-  background: var(--color-navy);
-  box-shadow: 0 0 0 3px white;
-}
-
-.hero-range::-moz-range-thumb {
-  width: 1.75rem;
-  height: 1.75rem;
-  border: 0;
-  border-radius: 9999px;
-  background: var(--color-navy);
-  box-shadow: 0 0 0 3px white;
-}
-
-.hero-range:focus-visible {
-  outline: none;
-}
-
-.hero-range:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 3px white, 0 0 0 5px var(--focus);
-}
-
-.hero-range:focus-visible::-moz-range-thumb {
   box-shadow: 0 0 0 3px white, 0 0 0 5px var(--focus);
 }
