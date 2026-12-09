@@ -99,10 +99,11 @@ export function HeroActions({ className = "", style }: { className?: string; sty
   );
 }
 
-export function HeroFinePrint({ className = "", style }: { className?: string; style?: CSSProperties }) {
+// The source of the figure. A version that shows footage puts a note about it first.
+export function HeroFinePrint({ className = "", style, note }: { className?: string; style?: CSSProperties; note?: string }) {
   return (
     <p style={style} className={`${type.caption} max-w-3xl text-pretty text-mute ${className}`}>
-      2026 Medicare national average for remote therapeutic monitoring, codes 98977 and 98980. Before any costs. Your payer sets the rate.{" "}
+      {note ? `${note} ` : null}2026 Medicare national average for remote therapeutic monitoring, codes 98977 and 98980. Before any costs. Your payer sets the rate.{" "}
       <Link href="/revenue#calculator" className={`rounded-sm font-medium whitespace-nowrap text-navy underline underline-offset-2 ${focusRing}`}>
         Use your own numbers
       </Link>

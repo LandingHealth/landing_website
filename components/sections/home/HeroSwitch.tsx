@@ -3,10 +3,11 @@
 import { useSyncExternalStore } from "react";
 import HeroMonth from "./HeroMonth";
 import HeroPreviewPill from "./HeroPreviewPill";
+import HeroReveal from "./HeroReveal";
 import HeroStatement from "./HeroStatement";
 
 // The home hero comes in versions picked by ?hero=. The server and a link without the query render "month".
-export const heroVersions = { month: HeroMonth, statement: HeroStatement } as const;
+export const heroVersions = { month: HeroMonth, statement: HeroStatement, reveal: HeroReveal } as const;
 export type HeroVersion = keyof typeof heroVersions;
 
 // Fired after the query string changes without a navigation, so the switch reads it again.

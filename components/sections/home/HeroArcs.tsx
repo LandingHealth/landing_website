@@ -66,7 +66,8 @@ export function CornerArcs({ id, band = true, drawIn = false, className }: { id:
 
 export default function HeroArcs() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 hidden overflow-hidden xl:block">
+    // The reveal hero's left-aligned headline and its panel sit where the arcs draw, so the arcs stay out of that version.
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 hidden overflow-hidden xl:block [section:has([data-hero-reveal])_&]:hidden">
       <div className="relative mx-auto h-72 max-w-[1440px]">
         <CornerArcs id="hero-arc-left" drawIn className="absolute top-0 left-0 size-72" />
         <CornerArcs id="hero-arc-right" drawIn className="absolute top-0 right-0 size-72 -scale-x-100" />
