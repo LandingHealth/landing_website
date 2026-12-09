@@ -13,9 +13,9 @@ export default function HowAVideoIsRead() {
     <Sheet round="top" id="how-a-video-is-read">
       <SectionHeading align="center" title="What happens to a video after the patient sends it" className="mb-12 lg:mb-16" />
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-x-16">
-        <figure className="rounded-3xl bg-navy p-4 max-sm:rounded-2xl sm:p-6 lg:sticky lg:top-24 lg:self-start">
-          <LoopVideo {...meshLoop} className="block aspect-video h-auto w-full rounded-xl" />
-          <figcaption className={`${type.caption} mt-4 text-white/80`}>The tracked body from one home video. Staff demonstration.</figcaption>
+        <figure className="lg:sticky lg:top-24 lg:self-start">
+          <LoopVideo {...meshLoop} className="block aspect-video h-auto w-full rounded-xl bg-navy" />
+          <figcaption className={`${type.caption} mt-3 text-slate`}>The tracked body from one home video. Staff demonstration.</figcaption>
         </figure>
         <div>
           <ol className="divide-y divide-hair">
