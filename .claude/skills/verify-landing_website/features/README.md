@@ -61,7 +61,7 @@ Every page shares the announcement bar, header and footer from `app/layout.tsx`.
 
 ## Redirects
 
-`next.config.mjs` redirects `/apply` to `/careers#apply` (307), `/schedule` to Calendly (307), and, permanently (308), `/revenue` to `/resources/clinic-planning`, `/devices` to `/safesock`, `/integration` to `/getting-started`, `/about` to `/company`, and `/team` to `/careers`. `verify.mjs` checks only links that pages render. After you touch the redirects, run `curl -sI http://127.0.0.1:<port>/about` for each one and read the status and `location` header.
+`next.config.mjs` redirects `/apply` to `/careers#apply` (307), `/schedule` to Calendly (307), and, permanently (308), `/resources/clinic-planning` to `/revenue`, `/devices` to `/safesock`, `/integration` to `/getting-started`, `/about` to `/company`, and `/team` to `/careers`. `verify.mjs` checks only links that pages render. After you touch the redirects, run `curl -sI http://127.0.0.1:<port>/about` for each one and read the status and `location` header.
 
 ## Scripts
 
