@@ -49,10 +49,8 @@
   --color-orange-hover: #f07a45;
   --color-attention: #a4471e;
   --color-ready: #157a46;
-  /* Three bright colors for the marketing site only. They fill, stroke and back surfaces and never color text. */
+  /* One bright color for the marketing site only. It fills and strokes and never colors text. */
   --color-blue: #2f80ed;
-  --color-sun: #ffc53d;
-  --color-peach: #ffe9dc;
   /* The apps write secondary text and rules as navy at an opacity. These name the three steps the site uses. */
   --color-slate: color-mix(in oklab, var(--color-navy) 75%, transparent);
   --color-mute: color-mix(in oklab, var(--color-navy) 60%, transparent);

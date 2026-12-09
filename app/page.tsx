@@ -68,7 +68,7 @@ export default function Home() {
 
       <Setup />
 
-      <Sheet tone="white" round="top" under="peach">
+      <Sheet tone="white" round="top">
         <Awards />
       </Sheet>
 

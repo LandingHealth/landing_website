@@ -7,7 +7,7 @@ const steps = ["We set up your clinic", "You add your patients", "You start revi
 // From sm the steps sit at equal thirds on one blue line that runs the full content width. On phones the line turns vertical, because three columns do not fit the step names.
 export default function Setup() {
   return (
-    <Sheet tone="peach" round="top">
+    <Sheet tone="sky" round="top">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-10">
         <SectionHeading align="left" title="Setting up your clinic." />
         <p className="flex shrink-0 items-baseline gap-3">
