@@ -60,6 +60,15 @@ For each route at `desktop` (1440x900, DPR 1) and `mobile` (390x844, DPR 2, touc
 | `overflow` | `documentElement.scrollWidth > clientWidth`. The finding names the five widest elements past the edge |
 | `unrevealed` | A `[data-reveal]` element still lacks `data-revealed` after the full scroll, so a visitor never sees it |
 
+It then checks the site-wide claims once, at desktop size with reduced motion. Each one fails the run as a `site` finding.
+
+| Check | Fails when |
+| --- | --- |
+| Header nav | The header links `/safesock`, or the second `Primary navigation` link is not Revenue at `/revenue` |
+| Footer links | The footer has no link to `/safesock` or to `/revenue` |
+| SafeSock page | `GET /safesock` answers anything other than 200 |
+| Hero figure | `[data-hero-figure]` on `/` does not read `$48,000` on load, or does not read `$96,000` after ArrowRight takes the hero slider to 80 |
+
 It then gathers every same-origin `<a href>` from all pages, drops the `#fragment`, and fetches each one once. It follows same-origin redirects. A link passes when its final status is below 400. A redirect off-site passes and is noted.
 
 For interaction beyond page load (the phone menu, video expand, the product feature menu, the SafeSock scrub, the application form, the clinic planning calculators), use the recipes in [features/](features/README.md). Each recipe is a short Playwright snippet run against the same port while you hold a server up with `pnpm start -p <port>`.

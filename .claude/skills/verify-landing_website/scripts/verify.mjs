@@ -242,6 +242,53 @@ async function checkLinks(urls, origin) {
   return results;
 }
 
+// Site-wide claims that a per-page check cannot see: header and footer links, the SafeSock page, and the home hero figure.
+async function checkSite(browser, baseUrl) {
+  const findings = [];
+  const expect = (ok, message) => {
+    if (!ok) findings.push(message);
+  };
+  const context = await browser.newContext({ ...VIEWPORTS.desktop, reducedMotion: "reduce" });
+  const page = await context.newPage();
+  try {
+    await page.goto(baseUrl + "/", { waitUntil: "load", timeout: 60_000 });
+    const nav = await page
+      .locator('header nav[aria-label="Primary navigation"] a')
+      .evaluateAll((links) => links.map((a) => ({ text: a.textContent.trim(), href: a.getAttribute("href") })));
+    const headerSafesock = await page.locator('header a[href="/safesock"]').count();
+    expect(headerSafesock === 0, `header links /safesock ${headerSafesock} time(s)`);
+    expect(
+      nav[1]?.href === "/revenue" && nav[1]?.text === "Revenue",
+      `header nav lists Revenue at position ${nav.findIndex((l) => l.href === "/revenue") + 1}, not 2: ${nav.map((l) => l.text).join(", ")}`,
+    );
+    for (const href of ["/safesock", "/revenue"]) {
+      expect((await page.locator(`footer a[href="${href}"]`).count()) > 0, `footer has no link to ${href}`);
+    }
+
+    const figure = page.locator("[data-hero-figure]");
+    const initial = (await figure.textContent())?.trim();
+    expect(initial === "$48,000", `hero figure reads ${JSON.stringify(initial)} on load, not $48,000`);
+    // Keyboard steps fire the slider's input events the way a visitor's would.
+    const slider = page.locator('main input[type="range"]').first();
+    await slider.focus();
+    for (let value = Number(await slider.inputValue()); value < 80; value++) await page.keyboard.press("ArrowRight");
+    await page.waitForFunction((el) => el.textContent.trim() === "$96,000", await figure.elementHandle(), { timeout: 3000 }).catch(() => {});
+    const value = await slider.inputValue();
+    const moved = (await figure.textContent())?.trim();
+    expect(value === "80" && moved === "$96,000", `hero slider at ${value} shows ${JSON.stringify(moved)}, not $96,000 at 80`);
+  } catch (error) {
+    findings.push(`harness: ${error.message.split("\n")[0]}`);
+  } finally {
+    await context.close();
+  }
+  const safesock = await fetch(baseUrl + "/safesock", { redirect: "manual" }).then(
+    (response) => response.status,
+    (error) => error.message,
+  );
+  expect(safesock === 200, `/safesock returned ${safesock}, not 200`);
+  return findings;
+}
+
 async function pool(items, size, worker) {
   const results = new Array(items.length);
   let next = 0;
@@ -256,7 +303,7 @@ async function pool(items, size, worker) {
   return results;
 }
 
-function printSummary(pages, links, outDir) {
+function printSummary(pages, links, site, outDir) {
   const names = Object.keys(CHECKS);
   const rows = pages.map((p) => [p.route, p.viewport, ...names.map((n) => (n === "status" ? String(p.status) : String(CHECKS[n](p).length)))]);
   const header = ["route", "viewport", ...names];
@@ -268,6 +315,8 @@ function printSummary(pages, links, outDir) {
   const brokenLinks = links.filter((l) => !l.ok);
   console.log(`\nlinks: ${links.length} same-origin checked, ${brokenLinks.length} broken`);
   for (const l of brokenLinks) console.log(`  ${l.status} ${l.url}${l.final !== l.url ? ` -> ${l.final}` : ""} (from ${l.from.join(", ")})`);
+  console.log(`site: ${site.length} finding(s) across header nav, footer links, /safesock and the home hero figure`);
+  for (const finding of site) console.log(`  FAIL site: ${finding.slice(0, 220)}`);
   for (const p of pages) {
     for (const n of names) {
       for (const finding of CHECKS[n](p)) console.log(`  FAIL ${p.route} [${p.viewport}] ${n}: ${finding.split("\n")[0].slice(0, 220)}`);
@@ -367,7 +416,9 @@ async function main() {
     }
     const links = (await checkLinks([...linkSources.keys()].sort(), origin)).map((l) => ({ ...l, from: [...linkSources.get(l.url)] }));
 
-    const failures = pages.reduce((sum, p) => sum + Object.values(CHECKS).reduce((s, check) => s + check(p).length, 0), 0) + links.filter((l) => !l.ok).length;
+    const site = await checkSite(browser, baseUrl);
+    const failures =
+      pages.reduce((sum, p) => sum + Object.values(CHECKS).reduce((s, check) => s + check(p).length, 0), 0) + links.filter((l) => !l.ok).length + site.length;
     const report = {
       startedAt: stamp,
       worktree: root,
@@ -381,9 +432,10 @@ async function main() {
       ok: failures === 0,
       pages: pages.map((p) => ({ ...p, links: undefined })),
       links,
+      site,
     };
     fs.writeFileSync(path.join(outDir, "report.json"), JSON.stringify(report, null, 2));
-    printSummary(pages, links, outDir);
+    printSummary(pages, links, site, outDir);
     console.log(failures === 0 ? "PASS" : `FAIL: ${failures} finding(s)`);
     process.exitCode = failures === 0 ? 0 : 1;
   } catch (error) {
