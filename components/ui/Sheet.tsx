@@ -4,7 +4,10 @@ import { container, sectionPad } from "@/lib/site";
 const tones = {
   white: { sheet: "bg-white", under: "bg-sky-soft" },
   sky: { sheet: "bg-sky-soft [--reveal-mask:var(--color-sky-soft)]", under: "bg-white" },
+  peach: { sheet: "bg-peach [--reveal-mask:var(--color-peach)]", under: "bg-sky-soft" },
 } as const;
+
+const surfaces = { white: "bg-white", sky: "bg-sky-soft", peach: "bg-peach" } as const satisfies Record<keyof typeof tones, string>;
 
 const corners = {
   top: "rounded-t-3xl sm:rounded-t-[2.5rem]",
@@ -13,9 +16,11 @@ const corners = {
 } as const;
 
 // The rounded corners reveal the other tone, which reads as this sheet overlapping its neighbor without negative margins.
+// Pass under when the sheet above is not the tone's usual neighbor.
 export default function Sheet({
   tone = "white",
   round,
+  under,
   id,
   label,
   bleed = false,
@@ -24,6 +29,7 @@ export default function Sheet({
 }: {
   tone?: keyof typeof tones;
   round?: keyof typeof corners;
+  under?: keyof typeof tones;
   id?: string;
   label?: string;
   bleed?: boolean;
@@ -40,5 +46,5 @@ export default function Sheet({
       {bleed ? children : <div className={`${container} ${className}`}>{children}</div>}
     </section>
   );
-  return round ? <div className={tones[tone].under}>{section}</div> : section;
+  return round ? <div className={under ? surfaces[under] : tones[tone].under}>{section}</div> : section;
 }

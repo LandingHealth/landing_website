@@ -18,10 +18,10 @@ This file is the visual contract for the Landing Health marketing site. `app/glo
 - The site wears the palette of the Landing apps (the PT app, patient web and the native app): white and `sky-soft` sheets, `navy` text, and `orange` for the primary action. The apps' theme files are the reference: `landing_assistant/src/app/globals.css`, `landing_patient_facing_app/src/app/globals.css` and `landing_patient_mobile/src/ui/theme.ts`. The founders asked for a brighter, more upbeat site, so the site adds three colors the apps do not have: `blue`, `sun` and `peach`. Any other color that is not in those files does not belong on the site.
 - Text stays `navy`, or white on a navy fill. `orange`, `blue` and `sun` are fills, strokes and surfaces, never text. No gradients, and no hex value in a component.
 - The page layouts follow vitalize.care. Landing keeps its own copy, logo, photos, and videos. Never copy Vitalize's logos, imagery, text, or font files.
-- Sections alternate between white and `sky-soft`. A sheet can round its top or bottom corners by 40px so it reads as laid over its neighbor.
-- Orange fills the primary button. Its other uses are the over-limit marks in the line drawings on the navy SafeSock card and the ring on the knee over the navy-toned session video, where `attention` is too dark to see. It never colors text, and white text never sits on it, because both pairs fall under 4.5:1. Navy does the rest of the marking, as it does in the apps: links are navy and underlined, the active feature menu item is navy with a navy rule, and a title that is a link underlines on hover. Small labels and index numbers are `slate`. The announcement bar is the one full-width `sky` band.
-- Product videos, screens and charts sit straight on the sheet at the full width of their column. Nothing wraps them in a tinted panel, because a panel adds a margin and makes the visual smaller. A white recording gets 12px corners and a 1px `hair` border so its edge shows on a white sheet. The final call to action sits on the solid navy `CtaSheet`. No gradients, background images, or background video.
-- `navy` also fills the one dark card per page (`DarkCard`), such as setting up a clinic. It holds a title and a short list of H3 lines. A body line under an item and a number beside it are optional, and the number is only for a real sequence (`numbered`). Below `sm` it uses 16px corners and a `white/25` rule 24px under every item, the last included.
+- Sections alternate between white and `sky-soft`. The home setup section sits on `peach`. A sheet can round its top or bottom corners by 40px so it reads as laid over its neighbor.
+- Orange fills the primary button. Its other uses are the over-limit marks in the line drawings on the navy SafeSock card, the ring on the knee over the navy-toned session video, where `attention` is too dark to see, one of the home hero arcs, and the home hours in the home week grid. It never colors text, and white text never sits on it, because both pairs fall under 4.5:1. Navy does the rest of the marking, as it does in the apps: links are navy and underlined, the active feature menu item is navy with a navy rule, and a title that is a link underlines on hover. Small labels and index numbers are `slate`. The announcement bar is the one full-width `sky` band.
+- Product videos, screens and charts sit straight on the sheet at the full width of their column. Nothing wraps them in a tinted panel, because a panel adds a margin and makes the visual smaller. A white recording gets 12px corners and a 1px `hair` border so its edge shows on a white sheet. The final call to action sits on the solid `sun` `CtaSheet`. No gradients, background images, or background video.
+- `navy` also fills the one dark card per page (`DarkCard`), such as what a clinic needs on /getting-started. The home page has none, because its setup section sits on `peach`. It holds a title and a short list of H3 lines. A body line under an item and a number beside it are optional, and the number is only for a real sequence (`numbered`). Below `sm` it uses 16px corners and a `white/25` rule 24px under every item, the last included.
 - The site has one mode. Do not add dark mode, a `.dark` class, `data-theme="dark"`, or a `prefers-color-scheme` rule.
 - Build from HeroUI components before you write a custom control. Style them with the tokens below.
 
@@ -53,7 +53,7 @@ The Landing palette sits beside the semantic tokens as plain Tailwind colors.
 | `sky` | `#dcebf4` | The announcement bar, the secondary button, chips |
 | `sky-soft` | `#eef5f9` | Alternate section background, quiet cards |
 | `sky-hover` | sky mixed with 8% black | Hover on a sky fill |
-| `orange` | `#ea652b` | The primary button fill, the logo mark, the over-limit marks in the drawings on the navy SafeSock card, and the knee ring over the session video. Never text |
+| `orange` | `#ea652b` | The primary button fill, the logo mark, the over-limit marks in the drawings on the navy SafeSock card, the knee ring over the session video, a home hero arc, and the home hours in the week grid. Never text |
 | `orange-hover` | `#f07a45` | Hover on the primary button |
 | `attention` | `#a4471e` | Focus outlines, validation errors, the over-limit chart marks. The one orange that may color text |
 | `ready` | `#157a46` | A positive status dot |
@@ -93,6 +93,7 @@ Take every heading, lead, body, and label size from the `type` table in `lib/sit
 
 | Key | Size | Use |
 | --- | --- | --- |
+| `display` | 128px, 64px on phones, weight 500, line height 0.9, tabular numerals | One large figure: the home hero's yearly revenue and the 15 in the home setup section |
 | `h1` | 60px, 40px on phones, weight 500, line height 1 | One per page |
 | `h2` | 40px, 32px on phones, weight 500, line height 1.1 | Section headings |
 | `h3` | 24px, weight 500, line height 1.2 | Feature titles, card titles, the Awarded by line |
@@ -105,7 +106,7 @@ Take every heading, lead, body, and label size from the `type` table in `lib/sit
 
 - Headings carry no color of their own. They inherit navy from the body and white inside the navy card.
 - Headings use sentence case and `text-balance`.
-- Use tabular numbers for values that change, such as the revenue calculator totals, inputs and results.
+- Use tabular numbers for values that change, such as the home hero figure and the revenue calculator totals, inputs and results.
 - The revenue calculator's row numerals are 30px (`text-3xl`), the one size outside the table. It keeps the calculator to three sizes: the yearly total at `h1`, the row numerals, and `small` labels.
 
 ## Layout
@@ -114,7 +115,7 @@ The spacing base is 4px through Tailwind spacing utilities.
 
 - `container` in `lib/site.ts` gives a 1280px content width with 80px gutters at 1440, 40px on tablets, and 16px on phones. `gutter` is the same padding without the max width.
 - `sectionPad` is 80px top and bottom on desktop, 64px on phones.
-- Use `components/ui/Sheet.tsx` for a white or `sky-soft` section (`tone="sky"`). It already applies `container` and `sectionPad`. Its 65px scroll margin is the sticky header's height, so a link to a sheet's `id`, such as `/revenue#calculator`, lands just under the header. Pass `bleed` when the content must run edge to edge, such as the SafeSock scroll stage.
+- Use `components/ui/Sheet.tsx` for a white, `sky-soft` (`tone="sky"`) or `peach` (`tone="peach"`) section. It already applies `container` and `sectionPad`. A rounded sheet shows its usual neighbor's color in the corners. Pass `under` when the sheet above has another tone. Its 65px scroll margin is the sticky header's height, so a link to a sheet's `id`, such as `/revenue#calculator`, lands just under the header. Pass `bleed` when the content must run edge to edge, such as the SafeSock scroll stage.
 - Wide layouts use a four-column grid with 40px gaps. The feature tour puts its menu in column one. Each feature's title sits above its demo, and both span columns two to four. `SectionHeading align="split"` uses the same grid.
 - Never crop a product video to fit a frame. Fit the frame to the video.
 - The header must fit one row at 320px wide. Below `lg` the navigation links live in the menu.
@@ -153,6 +154,9 @@ Page chrome is rendered by `app/layout.tsx`: `AnnouncementBar`, `Header`, then t
 - **Feature tour.** `FeatureTour` is the sticky feature menu. It takes a list of features, each with a title and a `demo` node, and no bullet list. The feature crossing the middle of the viewport is active. Its menu item turns navy with a navy rule and carries `aria-current="location"`. On phones the menu is a sticky row of chips.
 - **Buttons.** A call to action that navigates is a link, so use `components/ButtonLink.tsx`, which carries the press ripple. Variants are `primary` (orange with navy text), `secondary` (sky), `navy` (white text, for the `sun` CTA sheet), and `onDark`. Use the HeroUI `Button` for an action inside a form or a control.
 - **Forms.** Use HeroUI `Form`, `TextField`, `Label`, `Description`, `Input`, `TextArea`, and `FieldError`. Labels sit above the field. Show a validation message under the field it belongs to. Show a pending state on the submit button while the request runs.
+- **Home hero figure.** `components/sections/home/HeroRevenue.tsx` replaces a lead under the home H1 with the yearly revenue at `display` size, "added a year", and one native range slider with the calculator's `.calc-range` style. The figure is patients × `revenueInputs.monitoringPerPatient.default` × 12, and the slider's range, step, default and label come from `revenueInputs.recoveryPatients` in `lib/revenue.ts`, so it shows the calculator's "In recovery" stream for a year. A `caption` line in `mute` under it states the math, says it is an estimate, and links to `/revenue#calculator`. At 1280 by 800 the H1, the figure, the slider and both buttons sit above the fold.
+- **Week grid.** `components/sections/home/WeekGrid.tsx` draws the 168 hours of a week as cells, a day to a row of 24 from `sm` and to two rows of 12 on phones. Two `navy` cells are the clinic hours and 166 `orange` cells are the home hours. The legend under it is the text alternative, so the grid is `aria-hidden`.
+- **Home setup.** `components/sections/home/Setup.tsx` is a `peach` sheet: the heading and its lead on the left, a `display` 15 with "minutes" on the right, then the three steps on one line, each a `blue` dot joined by a 2px `blue` connector. Below `sm` the steps stack and the connector runs down. The EHR names follow as plain text, from `ehrNames` in `lib/site.ts`, which /getting-started also reads.
 - **Revenue calculator.** `src/lib/components/revenue/RevenueCalculator.svelte` is a Svelte island. The yearly and monthly totals sit on top. Under them is one ruled panel with one equation row per stream: the stream name, two underlined number fields that each have a 36px slider, and that stream's monthly result. There are no cards and no box per input. The RTM code table sits in a closed native `<details>`, because the React accordion is not available inside Svelte.
 - **Disclosure.** Use HeroUI `Accordion` for stacked questions. Style it as a ruled list with `hair` rules and the `plus` icon that turns 45 degrees when open.
 - **Overlays.** Use HeroUI overlay components so focus, Escape, and outside press behave correctly. Do not build a menu or dialog from a `div`.
@@ -172,6 +176,9 @@ The user approved each animation below. Keep its timing, easing, and trigger. A 
 | Looping product videos | Product videos | `components/ExpandableMedia.tsx` |
 | Press scale | HeroUI buttons | HeroUI default |
 | Phone menu | Opening fades the white sheet in over the page in 200ms while the links show at once; closing fades the whole menu out in 200ms. Curve `--ease-framer`, `cubic-bezier(0.44, 0, 0.56, 1)` | `components/Header.tsx`, `.menu-backdrop` in `app/globals.css` |
+| Hero figure count | Home hero. Moving the slider counts the figure to its new value in 400ms on an ease-out cubic curve, with no overshoot. Under reduced motion the figure changes at once | `components/sections/home/HeroRevenue.tsx` |
+| Hero arcs draw-in | Home hero, from `xl`. On load each arc draws from the page edge to the header line in 1.4s on `--ease-out-soft`, 140ms apart. A mask path draws, so the dashed arc draws the same way. Under reduced motion the arcs are drawn from the start | `components/sections/home/HeroArcs.tsx`, `animate-draw` |
+| Week grid wave | Home week grid. When the grid scrolls into view, the home hours fill from `hair` to `orange` in a diagonal wave, each cell in 250ms and 18ms after its neighbor, about 1s in all. It rides the scroll reveal, so a grid already on screen at load, a visitor with reduced motion, and a page without JavaScript see it filled | `[data-reveal="week"]` in `app/globals.css` |
 | Logo marquee | Home, Awarded by. Under reduced motion it stops and stays one row the visitor swipes | `components/Marquee.tsx` |
 | Session drawing loop | Home, How Landing reads a home session. A 10 second loop that runs only while the drawing is on screen. The video is the clock: two lunges play, the video holds for 1.6 seconds on the flagged frame while the ring, the lead line and the flag card arrive, then it plays to the end and the Correct button fills. A Pause control sits under it. Under reduced motion it shows the flagged frame as a still with the flag in place | `components/sections/home/SessionDrawing.tsx` |
 
@@ -182,7 +189,7 @@ Rules for new motion:
 - Use `--ease-out-soft` for custom transitions, and keep them under 400ms for controls.
 - Every animation stops or shortens under `prefers-reduced-motion: reduce`. Use `motion-reduce:transition-none` on custom transitions.
 - HeroUI sets `view-transition-name: none` on the root. `app/globals.css` restores the default so the media expand transition keeps its cross-fade. Do not remove that rule.
-- The line reveal mask takes its color from `--reveal-mask`. A sky `Sheet` sets it, so rules on `sky-soft` reveal cleanly.
+- The line reveal mask takes its color from `--reveal-mask`. A sky or peach `Sheet` sets it, so rules on `sky-soft` and `peach` reveal cleanly.
 
 ## Interaction
 

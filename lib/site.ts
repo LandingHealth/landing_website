@@ -11,6 +11,8 @@ export const flyerHref = "/landing-clinic-flyer.pdf";
 
 export const demo = { heading: "Monitor home exercise and bill for it in one system" } as const;
 
+export const ehrNames = ["Jane", "WebPT", "Prompt", "Raintree"] as const;
+
 export const linkedinHref = "https://www.linkedin.com/company/landinghealth/posts/?feedView=all";
 export const contactEmail = "pragat@getlandinghealth.com";
 export const contactHref = `mailto:${contactEmail}`;
@@ -69,6 +71,7 @@ export const sectionPad = "py-16 lg:py-20";
 export const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-attention";
 
 export const type = {
+  display: "font-medium text-[clamp(4rem,2.4rem+6.5vw,8rem)] leading-[0.9] tracking-[-0.03em] tabular-nums",
   h1: "font-medium text-[clamp(2.5rem,1.6rem+3vw,3.75rem)] leading-[1] tracking-[-0.02em] text-balance",
   h2: "font-medium text-[clamp(2rem,1.5rem+1.6vw,2.5rem)] leading-[1.1] tracking-[-0.015em] text-balance",
   h3: "font-medium text-2xl leading-[1.2] tracking-[-0.01em]",

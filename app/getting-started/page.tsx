@@ -5,7 +5,7 @@ import DemoVideo, { DemoClip } from "@/components/sections/product/DemoVideo";
 import DarkCard from "@/components/ui/DarkCard";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
-import { container, demoHref, type } from "@/lib/site";
+import { container, demoHref, ehrNames, type } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Getting started | Landing",
@@ -13,8 +13,6 @@ export const metadata: Metadata = {
 };
 
 const before = [{ title: "Your PTs’ names and emails" }, { title: "Your patients’ details" }, { title: "A browser" }] as const;
-
-const ehrs = ["Jane", "WebPT", "Prompt", "Raintree"] as const;
 
 const alongside = [
   { title: "Evidence packet", body: "The prescribed home exercise program and adherence from the patient’s sessions." },
@@ -84,7 +82,7 @@ export default function GettingStartedPage() {
             align="left"
             onDark
             title="Landing works alongside your EHR"
-            lead={`Patient data moves seamlessly into the EHR you already use, so it stays your system of record. Works with ${ehrs.join(", ")} and more.`}
+            lead={`Patient data moves seamlessly into the EHR you already use, so it stays your system of record. Works with ${ehrNames.join(", ")} and more.`}
           />
           <ul className="divide-y divide-white/25">
             {alongside.map(({ title, body }) => (

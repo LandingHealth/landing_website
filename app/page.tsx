@@ -3,37 +3,44 @@ import ButtonLink from "@/components/ButtonLink";
 import ExpandableMedia from "@/components/ExpandableMedia";
 import Awards from "@/components/sections/home/Awards";
 import HeroArcs from "@/components/sections/home/HeroArcs";
+import HeroRevenue from "@/components/sections/home/HeroRevenue";
 import SessionDrawing from "@/components/sections/home/SessionDrawing";
-import DarkCard from "@/components/ui/DarkCard";
+import Setup from "@/components/sections/home/Setup";
+import WeekGrid from "@/components/sections/home/WeekGrid";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
 import { container, demoHref, focusRing, type } from "@/lib/site";
-
-const setupSteps = [{ title: "We set up your clinic" }, { title: "You add your patients" }, { title: "You start reviewing" }] as const;
 
 const delay = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
 
 export default function Home() {
   return (
     <main className="overflow-x-clip">
-      <section className="relative pt-16 pb-16 sm:pt-24 lg:pt-28 lg:pb-20">
+      <section className="relative pt-12 pb-16 sm:pt-16 lg:pb-20">
         <HeroArcs />
         <div className={`${container} relative flex flex-col items-center text-center`}>
           <h1 className={`${type.h1} max-w-4xl motion-safe:animate-rise`}>Turn home exercise into a new revenue stream</h1>
-          <p style={delay(120)} className={`${type.lead} mt-6 max-w-2xl text-pretty motion-safe:animate-rise`}>
-            Patients spend 98.8% of their week outside the clinic. Landing turns that time into reviewed home exercise
-            you can bill for, without adding hours to your week.
-          </p>
+          <div style={delay(120)} className="mt-8 w-full motion-safe:animate-rise">
+            <HeroRevenue />
+          </div>
           <div
             data-header-cta
             style={delay(240)}
-            className="mt-10 flex w-full max-w-sm flex-col gap-3 motion-safe:animate-rise sm:w-auto sm:max-w-none sm:flex-row"
+            className="mt-8 flex w-full max-w-sm flex-col gap-3 motion-safe:animate-rise sm:w-auto sm:max-w-none sm:flex-row"
           >
             <ButtonLink href={demoHref} variant="primary">Book a demo</ButtonLink>
             <ButtonLink href="/product" variant="secondary">See the product</ButtonLink>
           </div>
         </div>
-        <figure style={delay(380)} className={`${container} relative mt-14 motion-safe:animate-arrive max-sm:mt-10 sm:mt-18`}>
+      </section>
+
+      <section className={`${container} pb-16 lg:pb-20`}>
+        <SectionHeading align="center" title="Patients spend 98.8% of their week outside the clinic." />
+        <WeekGrid />
+        <p className={`${type.lead} mx-auto mt-8 max-w-2xl text-center text-pretty`}>
+          Landing turns that time into reviewed home exercise you can bill for, without adding hours to your week.
+        </p>
+        <figure className="mt-12 lg:mt-16">
           <ExpandableMedia
             media={{
               video: {
@@ -58,18 +65,11 @@ export default function Home() {
         </p>
       </Sheet>
 
-      <Sheet tone="white" round="top">
+      <Setup />
+
+      <Sheet tone="white" round="top" under="peach">
         <Awards />
       </Sheet>
-
-      <div className={`${container} pb-16 lg:pb-20`}>
-        <DarkCard
-          title="Setting up your clinic."
-          items={setupSteps}
-          numbered
-          action={{ label: "See how setup works", href: "/getting-started" }}
-        />
-      </div>
     </main>
   );
 }
