@@ -51,7 +51,7 @@ const buttonBase =
 export const button = {
   primary: `${buttonBase} bg-accent text-accent-foreground hover:bg-accent-hover focus-visible:outline-attention`,
   secondary: `${buttonBase} bg-sky text-navy hover:bg-sky-hover focus-visible:outline-attention`,
-  light: `${buttonBase} bg-white text-navy hover:bg-white/90 focus-visible:outline-white`,
+  navy: `${buttonBase} bg-navy text-white hover:bg-navy/85 focus-visible:outline-attention`,
   onDark: `${buttonBase} bg-white/10 text-white ring-1 ring-inset ring-white/25 hover:bg-white/20 focus-visible:outline-white`,
 } as const;
 

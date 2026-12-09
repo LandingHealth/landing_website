@@ -71,7 +71,7 @@
 }
 
 @utility bg-cta {
-  background-color: var(--color-navy);
+  background-color: var(--color-sun);
 }
 
 @keyframes loading-dot {
