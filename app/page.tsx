@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Awards from "@/components/sections/home/Awards";
-import HeroReveal from "@/components/sections/home/HeroReveal";
+import HeroFigurePreview from "@/components/sections/home/HeroFigurePreview";
 import Setup from "@/components/sections/home/Setup";
 import { DemoClip } from "@/components/sections/product/DemoVideo";
 import CtaSheet from "@/components/ui/CtaSheet";
@@ -27,7 +27,7 @@ export default function Home() {
     <main className="overflow-x-clip">
       <section className="pt-12 pb-16 sm:pt-16 lg:pb-20">
         <div className={container}>
-          <HeroReveal />
+          <HeroFigurePreview />
         </div>
       </section>
 

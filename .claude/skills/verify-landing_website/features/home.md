@@ -4,10 +4,11 @@ The home page (`/`, title `Landing Health`) opens with the reveal hero. It shows
 
 ## Sub-features
 
-- `home-hero` is `components/sections/home/HeroReveal.tsx`, which `app/page.tsx` renders directly. It keeps `[data-hero-reveal]`. It shares `components/sections/home/HeroFigure.tsx`:
+- `home-hero` is `components/sections/home/HeroReveal.tsx`, which `app/page.tsx` renders through the preview switch described below. It keeps `[data-hero-reveal]`. It shares `components/sections/home/HeroFigure.tsx`:
   - The figure is `[data-hero-figure]` and equals patients x $94 x 12, where $94 is the 2026 Medicare rate for codes 98977 and 98980 (`rtmYear` in `lib/revenue.ts`). The patient count is `defaultPatients`, 100, so the figure reads `$112,800`.
   - The line under the figure is plain `lead` text, "from 100 patients reviewed at home". The hero holds no radio and no text input.
   - A second version of the line, `TypedFigure`, shows when `HeroReveal` gets `figure="typed"`. It reads "from [100] patients reviewed at home", where the box is a HeroUI number field named "Patients reviewed at home" that takes whole numbers from 1 to 750 (`maxPatients`). The figure follows each valid keystroke and counts to the new value in 400ms, or jumps under reduced motion. The arrow keys move the count by 10. An empty or invalid entry keeps the last valid count. A polite live region reads out the figure once the count has rested for 1 second.
+  - Preview only: `app/page.tsx` renders the hero through `components/sections/home/HeroFigurePreview.tsx`, which picks the version from `?figure=fixed` or `?figure=typed`. The server and a link without the query render `fixed`, so a direct load of `/?figure=typed` shows `fixed` until the page hydrates. A pill fixed at the bottom right, the group "Hero figure preview" with the buttons `fixed` and `typed`, switches the query without a reload. Reverting the commit "chore: add a preview pill for the hero figure versions" removes all of it.
   - The fine print reads "2026 Medicare national average for remote therapeutic monitoring, codes 98977 and 98980. Before any costs. Your payer sets the rate." with a `Use your own numbers` link to `/revenue#calculator`.
   - The button row is `[data-header-cta]`, so the header's own button stays hidden while it is on screen.
 - `home-hero-reveal` (`HeroReveal.tsx`, `RevealPanel.tsx`) puts the text in a left-aligned column and a 4:3 panel on the right from 1024px. The h1 reads "Turn home exercise into a new revenue stream". The panel is a `<canvas>` that draws a hidden muted loop, `/workspace/mesh-reveal.mp4`: raw footage left of a white divider, the same frames with the tracked body right of it. The divider handle is a `role="slider"` named "Show what Landing measures" (0 to 100, arrow keys move 5). It rests at 85, then moves once to 40 in 1.4s. Captions in the bottom corners read "Home video $0 today" and "Measured and reviewed $94 a month". The fine print under the panel starts with "Staff demonstration.". The hero has no corner arcs.
@@ -42,6 +43,19 @@ Preconditions:
   ```
 
   The figure reads `$112,800`, the line sits under it, and the link lands on the calculator just under the header.
+- **Typed figure (preview only).** `verify.mjs` asserts that `/?figure=typed` holds one field named "Patients reviewed at home" in the hero and that typing 250 makes the figure read `$282,000` within 1.5s (the `site` check, with reduced motion). To drive it by hand with a server held on `<port>`, run this.
+
+  ```js
+  await page.goto(base + "/?figure=typed");
+  const hero = page.locator("main [data-hero-reveal]");
+  const field = hero.getByRole("textbox", { name: "Patients reviewed at home", exact: true });
+  await field.fill("250");
+  await hero.locator("[data-hero-figure]").filter({ hasText: "$282,000" }).waitFor({ timeout: 1500 });
+  await field.press("ArrowUp");
+  await hero.locator("[data-hero-figure]").filter({ hasText: "$293,280" }).waitFor({ timeout: 1500 });
+  ```
+
+  With motion on, the figure counts for 400ms before it settles. ArrowUp moves 250 to 260, $293,280.
 - **Video expand.** Click `Expand PT app exercise review video`, wait for `Close PT app exercise review video`, wait 800ms, then screenshot. Assert that the expanded video is playing. Press Escape and wait for `Expand PT app exercise review video`.
 - **Phone menu.** With a server held on `<port>`, run this snippet at mobile size.
 

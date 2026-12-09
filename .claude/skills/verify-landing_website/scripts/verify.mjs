@@ -322,6 +322,25 @@ async function checkSite(browser, baseUrl) {
     const textInputs = await hero.locator('input:not([type="hidden"]), textarea, [role="textbox"], [role="spinbutton"]').count();
     expect(textInputs === 0, `the hero on / holds ${textInputs} text input(s), not 0`);
 
+    // Preview only: /?figure=typed swaps in the typed patient count after hydration. It holds one number input, and
+    // typing 250 moves the figure to rtmYear(250), 250 x $94 x 12 = $282,000. The page context runs with reduced
+    // motion, so the figure jumps instead of counting.
+    await page.goto(baseUrl + "/?figure=typed", { waitUntil: "load", timeout: 60_000 });
+    const typedHero = page.locator("main [data-hero-reveal]");
+    const typedField = typedHero.getByRole("textbox", { name: "Patients reviewed at home", exact: true });
+    const typedReady = await typedField.first().waitFor({ timeout: 10_000 }).then(() => true, () => false);
+    expect(typedReady, "/?figure=typed shows no field named \"Patients reviewed at home\" in the hero within 10s");
+    if (typedReady) {
+      const named = await typedField.count();
+      expect(named === 1, `/?figure=typed holds ${named} field(s) named "Patients reviewed at home" in the hero, not 1`);
+      const typedInputs = await typedHero.locator('input:not([type="hidden"]), textarea, [role="textbox"], [role="spinbutton"]').count();
+      expect(typedInputs === 1, `/?figure=typed holds ${typedInputs} text input(s) in the hero, not 1`);
+      await typedField.fill("250");
+      const typedFigure = typedHero.locator("[data-hero-figure]");
+      const moved = await typedFigure.filter({ hasText: "$282,000" }).waitFor({ timeout: 1500 }).then(() => true, () => false);
+      expect(moved, `after typing 250 on /?figure=typed the figure reads ${JSON.stringify(squash(await typedFigure.textContent()))} at 1.5s, not $282,000`);
+    }
+
     // Home and /product play the sharp desktop review cut, not the phone cut or an older 1x file.
     for (const route of ["/", "/product"]) {
       await page.goto(baseUrl + route, { waitUntil: "load", timeout: 60_000 });

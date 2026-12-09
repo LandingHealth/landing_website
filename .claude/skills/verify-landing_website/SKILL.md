@@ -69,6 +69,7 @@ It then checks the site-wide claims once, at desktop size with reduced motion, e
 | Footer links | The footer has no link to `/safesock` or to `/revenue` |
 | SafeSock page | `GET /safesock` answers anything other than 200 |
 | Hero figure | `[data-hero-figure]` on `/` does not read `$112,800` on load (100 patients), the line "from 100 patients reviewed at home" is not there exactly once, or the hero holds a radio or a text input |
+| Typed hero figure (preview only) | On `/?figure=typed`, the hero shows no field named "Patients reviewed at home" within 10 s, holds more or fewer than one such field or one text input, or `[data-hero-figure]` does not read `$282,000` within 1.5 s of typing 250 |
 | Reveal hero | The hero on `/` does not have exactly one `role="slider"`, or 1.5 s after load, its canvas is blank or the mean colour of a band just left of the divider matches the band just right of it (no channel more than 4 apart) |
 | Product steps | On `/product`, the h3s in `#how-a-video-is-read ol` are not the six step titles in `READ_STEPS`, or the `dd` figures are not 5,952, 18,281 and 5,501 |
 | Review video | The `PT app exercise review` video on `/` or `/product` does not report `videoWidth` 2236 once its metadata loads |
