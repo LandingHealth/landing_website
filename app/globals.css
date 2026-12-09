@@ -215,8 +215,9 @@
     transition: none;
   }
 
-  /* The home week grid stays put and its home hours fill in as a diagonal wave. --hour-i is set per cell. */
-  [data-reveal="week"] [data-hour="home"] {
+  /* The home week grid stays put and its home hours fill in as a diagonal wave. --hour-i is set per cell.
+     home-phone and home-wide cells are home hours at one width and clinic hours at the other (40rem is sm). */
+  [data-reveal="week"] [data-hour^="home"] {
     transition: background-color 0.25s var(--ease-out-soft);
     transition-delay: calc(var(--hour-i, 0) * 18ms);
   }
@@ -224,6 +225,20 @@
   :root[data-motion="ready"] [data-reveal="week"]:not([data-revealed]) [data-hour="home"] {
     background-color: var(--color-hair);
     transition: none;
+  }
+
+  @media (width < 40rem) {
+    :root[data-motion="ready"] [data-reveal="week"]:not([data-revealed]) [data-hour="home-phone"] {
+      background-color: var(--color-hair);
+      transition: none;
+    }
+  }
+
+  @media (width >= 40rem) {
+    :root[data-motion="ready"] [data-reveal="week"]:not([data-revealed]) [data-hour="home-wide"] {
+      background-color: var(--color-hair);
+      transition: none;
+    }
   }
 }
 
