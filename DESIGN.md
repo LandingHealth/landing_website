@@ -187,7 +187,7 @@ The user approved each animation below. Keep its timing, easing, and trigger. A 
 | Reveal divider move | Home hero, `reveal`. Once, the first time half the panel is in view: the divider rests at 85 for 600ms, then moves to 40 in 1.4s on an ease-in-out cubic curve. Any drag, tap or key press on the divider stops it, and it never runs again. Under reduced motion the video does not play, the canvas shows the poster, and the divider sits at 50 with no move | `components/sections/home/RevealPanel.tsx` |
 | Statement bar draw-in | Home hero, `statement`. On load, 450ms after the H1 starts to rise, the bar under the figure draws in from the left in 900ms on `--ease-out-soft` (`animate-bar`, a clip-path reveal). It plays once and does not redraw when the figure changes. Under reduced motion it is drawn from the start | `components/sections/home/HeroStatement.tsx` |
 | Hero arcs draw-in | Home hero, from `xl`. On load each arc draws from the page edge to the header line in 1.4s on `--ease-out-soft`, 140ms apart. A mask path draws, so the dashed arc and its goniometer ticks draw the same way. Under reduced motion the arcs are drawn from the start | `components/sections/home/HeroArcs.tsx`, `animate-draw` |
-| Logo marquee | Home, Awarded by. Under reduced motion it stops and stays one row the visitor swipes | `components/Marquee.tsx` |
+| Logo marquee | Home, Awarded by. The logos keep their own colors. Under reduced motion it stops and stays one row the visitor swipes | `components/Marquee.tsx` |
 | Loop clips in view | The mesh clip in the home session section and on /product plays only while on screen and pauses off screen. Under reduced motion it shows the poster and never plays | `components/ui/LoopVideo.tsx` |
 
 Rules for new motion:

@@ -20,10 +20,10 @@ export const awards = [
 ] as const satisfies ReadonlyArray<{ name: string; src: string; aspectRatio: number }>;
 
 // Equal visual weight: a wide wordmark gets less height than a square seal.
-const logoWeight = 62;
+const logoWeight = 72;
 
 function logoSize(aspectRatio: number) {
-  const height = Math.min(52, Math.max(24, Math.round(logoWeight / Math.sqrt(aspectRatio))));
+  const height = Math.min(60, Math.max(24, Math.round(logoWeight / Math.sqrt(aspectRatio))));
   return { height, width: Math.round(height * aspectRatio) };
 }
 
@@ -36,7 +36,7 @@ export default function Awards() {
           const { width, height } = logoSize(aspectRatio);
           return (
             <li key={name} className="flex shrink-0 items-center">
-              <Image src={src} alt={name} width={width} height={height} loading="eager" className="grayscale" />
+              <Image src={src} alt={name} width={width} height={height} loading="eager" />
             </li>
           );
         })}
