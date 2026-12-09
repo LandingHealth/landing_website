@@ -1,10 +1,9 @@
 export const navigation: ReadonlyArray<{ label: string; href: string }> = [
   { label: "Product", href: "/product" },
-  { label: "SafeSock", href: "/safesock" },
+  { label: "Revenue", href: "/revenue" },
   { label: "Getting Started", href: "/getting-started" },
   { label: "Resources", href: "/resources" },
   { label: "Company", href: "/company" },
-  { label: "Revenue", href: "/revenue" },
 ];
 
 export const demoHref = "https://calendly.com/landinghealth";
@@ -30,14 +29,15 @@ type FooterLink = { label: string; href: string };
 export const footerColumns: ReadonlyArray<ReadonlyArray<FooterLink>> = [
   [
     { label: "Product", href: "/product" },
-    { label: "SafeSock", href: "/safesock" },
+    { label: "Revenue", href: "/revenue" },
     { label: "Getting Started", href: "/getting-started" },
+    { label: "Resources", href: "/resources" },
     { label: "Company", href: "/company" },
     { label: "Careers", href: "/careers" },
-    { label: "Resources", href: "/resources" },
     { label: "Referral", href: "/referral" },
     { label: "Security", href: "/security" },
     { label: "Privacy", href: "/privacy" },
+    { label: "SafeSock", href: "/safesock" },
   ],
   [
     { label: "Email", href: contactHref },

@@ -15,7 +15,7 @@ const katagami = localFont({
   display: "swap",
 });
 
-const description = "Clinic software and connected recovery devices that keep patient progress, home exercise, and your daily operations in one place.";
+const description = "Clinic software that turns home exercise into reviewed care you can bill for, without adding hours to your week.";
 
 export const metadata: Metadata = {
   title: "Landing Health",
