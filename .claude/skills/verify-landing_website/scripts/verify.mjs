@@ -24,7 +24,24 @@ const CHECKS = {
   images: (p) => p.images,
   overflow: (p) => (p.overflow ? [`scrollWidth ${p.overflow.scrollWidth} > clientWidth ${p.overflow.clientWidth}; widest: ${p.overflow.offenders.join(", ")}`] : []),
   unrevealed: (p) => p.unrevealed,
+  retiredColors: (p) => p.retiredColors,
 };
+
+// Pages that only a query string reaches. Each one gets the same per-page checks as a discovered route.
+const QUERY_ROUTES = ["/?hero=statement"];
+
+// The closing card renders last in <main> on the pages that sell, and nowhere else.
+const CLOSING_ROUTES = ["/", "/product", "/revenue", "/getting-started"];
+const NO_CLOSING_ROUTES = ["/company", "/resources", "/careers"];
+
+const NAVIGATION = [
+  ["Product", "/product"],
+  ["Revenue", "/revenue"],
+  ["Getting Started", "/getting-started"],
+  ["Resources", "/resources"],
+  ["Company", "/company"],
+  ["SafeSock", "/safesock"],
+];
 
 function parseArgs(argv) {
   const args = { build: true, doctor: false, routes: null, out: null, port: null, concurrency: 4 };
@@ -123,7 +140,9 @@ async function waitForReady(baseUrl, child, timeoutMs = 90_000) {
 }
 
 function slugFor(route) {
-  return route === "/" ? "home" : route.slice(1).replaceAll("/", "_");
+  const [pathname, query] = route.split("?");
+  const slug = pathname === "/" ? "home" : pathname.slice(1).replaceAll("/", "_");
+  return query ? `${slug}_${query.replace(/[^a-z0-9]+/gi, "-")}` : slug;
 }
 
 async function scrollThrough(page) {
@@ -173,7 +192,24 @@ async function inspect(page) {
           )
         : [];
     const links = [...document.querySelectorAll("a[href]")].map((a) => a.href);
-    return { overflow, images, unrevealed, links };
+    // The sun and peach colors were removed. A leftover shows as a theme variable, a utility class, or a computed color.
+    const retired = { sun: "255, 197, 61", peach: "255, 233, 220" };
+    const colorProps = ["color", "backgroundColor", "borderTopColor", "borderRightColor", "borderBottomColor", "borderLeftColor", "outlineColor", "fill", "stroke", "textDecorationColor", "boxShadow"];
+    const retiredColors = [];
+    const rootStyle = getComputedStyle(docEl);
+    for (const name of Object.keys(retired)) {
+      if (rootStyle.getPropertyValue(`--color-${name}`).trim()) retiredColors.push(`--color-${name} is still defined`);
+    }
+    for (const el of document.body.querySelectorAll("*")) {
+      const style = getComputedStyle(el);
+      const classes = typeof el.className === "string" ? el.className : (el.getAttribute("class") ?? "");
+      for (const [name, rgb] of Object.entries(retired)) {
+        const prop = colorProps.find((p) => style[p]?.includes(rgb));
+        const utility = new RegExp(`(^|[\\s:])[a-z-]+-${name}(/\\d+)?(?=\\s|$)`).test(classes);
+        if (prop || utility) retiredColors.push(`${describe(el)} uses ${name} ${prop ? `in ${prop}` : "in its classes"}`);
+      }
+    }
+    return { overflow, images, unrevealed, links, retiredColors: retiredColors.slice(0, 10) };
   });
 }
 
@@ -181,7 +217,7 @@ async function checkPage(browser, baseUrl, route, viewportName, outDir) {
   const context = await browser.newContext(VIEWPORTS[viewportName]);
   const page = await context.newPage();
   const origin = new URL(baseUrl).origin;
-  const result = { route, viewport: viewportName, status: 0, console: [], pageErrors: [], requests: [], images: [], overflow: null, unrevealed: [], links: [], shots: {} };
+  const result = { route, viewport: viewportName, status: 0, console: [], pageErrors: [], requests: [], images: [], overflow: null, unrevealed: [], retiredColors: [], links: [], shots: {} };
   page.on("console", (msg) => {
     if (msg.type() === "error") result.console.push(msg.text());
   });
@@ -242,7 +278,8 @@ async function checkLinks(urls, origin) {
   return results;
 }
 
-// Site-wide claims that a per-page check cannot see: header and footer links, the SafeSock page, and the home hero figure.
+// Site-wide claims that a per-page check cannot see: header and footer links, the SafeSock page, the home hero versions, and
+// which pages end on the closing card.
 async function checkSite(browser, baseUrl) {
   const findings = [];
   const expect = (ok, message) => {
@@ -250,32 +287,46 @@ async function checkSite(browser, baseUrl) {
   };
   const context = await browser.newContext({ ...VIEWPORTS.desktop, reducedMotion: "reduce" });
   const page = await context.newPage();
+  const squash = (text) => (text ?? "").replace(/\s+/g, " ").trim();
   try {
     await page.goto(baseUrl + "/", { waitUntil: "load", timeout: 60_000 });
     const nav = await page
       .locator('header nav[aria-label="Primary navigation"] a')
-      .evaluateAll((links) => links.map((a) => ({ text: a.textContent.trim(), href: a.getAttribute("href") })));
-    const headerSafesock = await page.locator('header a[href="/safesock"]').count();
-    expect(headerSafesock === 0, `header links /safesock ${headerSafesock} time(s)`);
-    expect(
-      nav[1]?.href === "/revenue" && nav[1]?.text === "Revenue",
-      `header nav lists Revenue at position ${nav.findIndex((l) => l.href === "/revenue") + 1}, not 2: ${nav.map((l) => l.text).join(", ")}`,
-    );
+      .evaluateAll((links) => links.map((a) => `${a.textContent.trim()} ${a.getAttribute("href")}`));
+    const expected = NAVIGATION.map(([text, href]) => `${text} ${href}`);
+    expect(nav.join(", ") === expected.join(", "), `header nav reads ${nav.join(", ")}, not ${expected.join(", ")}`);
     for (const href of ["/safesock", "/revenue"]) {
       expect((await page.locator(`footer a[href="${href}"]`).count()) > 0, `footer has no link to ${href}`);
     }
 
-    const figure = page.locator("[data-hero-figure]");
-    const initial = (await figure.textContent())?.trim();
-    expect(initial === "$48,000", `hero figure reads ${JSON.stringify(initial)} on load, not $48,000`);
-    // Keyboard steps fire the slider's input events the way a visitor's would.
-    const slider = page.locator('main input[type="range"]').first();
-    await slider.focus();
-    for (let value = Number(await slider.inputValue()); value < 80; value++) await page.keyboard.press("ArrowRight");
-    await page.waitForFunction((el) => el.textContent.trim() === "$96,000", await figure.elementHandle(), { timeout: 3000 }).catch(() => {});
-    const value = await slider.inputValue();
-    const moved = (await figure.textContent())?.trim();
-    expect(value === "80" && moved === "$96,000", `hero slider at ${value} shows ${JSON.stringify(moved)}, not $96,000 at 80`);
+    // The month version: 100 patients on load, and choosing 250 the way a visitor would, by its label.
+    const figure = page.locator("main [data-hero-figure]");
+    const initial = squash(await figure.textContent());
+    expect(initial === "$112,800", `hero figure reads ${JSON.stringify(initial)} on load, not $112,800`);
+    await page.locator("main [role=radiogroup]").getByText("250", { exact: true }).click();
+    await page.waitForFunction((el) => el.textContent.trim() === "$282,000", await figure.elementHandle(), { timeout: 3000 }).catch(() => {});
+    const chosen = await page.getByRole("radio", { name: "250" }).isChecked();
+    const moved = squash(await figure.textContent());
+    expect(chosen && moved === "$282,000", `hero figure reads ${JSON.stringify(moved)} with 250 ${chosen ? "" : "not "}checked, not $282,000`);
+
+    // The statement version swaps in after hydration, and its H1 carries the figure.
+    await page.goto(baseUrl + "/?hero=statement", { waitUntil: "load", timeout: 60_000 });
+    await page.locator("h1 [data-hero-figure]").waitFor({ timeout: 10_000 }).catch(() => {});
+    const statement = squash(await page.getByRole("heading", { level: 1 }).textContent());
+    expect(statement === "Turn home exercise into $112,800 a year", `/?hero=statement H1 reads ${JSON.stringify(statement)}`);
+
+    for (const route of [...CLOSING_ROUTES, ...NO_CLOSING_ROUTES]) {
+      await page.goto(baseUrl + route, { waitUntil: "load", timeout: 60_000 });
+      const closing = await page.evaluate(() => ({
+        count: document.querySelectorAll("[data-closing]").length,
+        last: Boolean(document.querySelector("main")?.lastElementChild?.matches("[data-closing]")),
+      }));
+      if (CLOSING_ROUTES.includes(route)) {
+        expect(closing.count === 1 && closing.last, `${route} has ${closing.count} closing card(s)${closing.last ? "" : ", not last in <main>"}`);
+      } else {
+        expect(closing.count === 0, `${route} renders the closing card`);
+      }
+    }
   } catch (error) {
     findings.push(`harness: ${error.message.split("\n")[0]}`);
   } finally {
@@ -315,7 +366,7 @@ function printSummary(pages, links, site, outDir) {
   const brokenLinks = links.filter((l) => !l.ok);
   console.log(`\nlinks: ${links.length} same-origin checked, ${brokenLinks.length} broken`);
   for (const l of brokenLinks) console.log(`  ${l.status} ${l.url}${l.final !== l.url ? ` -> ${l.final}` : ""} (from ${l.from.join(", ")})`);
-  console.log(`site: ${site.length} finding(s) across header nav, footer links, /safesock and the home hero figure`);
+  console.log(`site: ${site.length} finding(s) across header nav, footer links, /safesock, the home hero versions and the closing card`);
   for (const finding of site) console.log(`  FAIL site: ${finding.slice(0, 220)}`);
   for (const p of pages) {
     for (const n of names) {
@@ -367,7 +418,7 @@ async function main() {
   const outDir = args.out ?? path.join(path.dirname(root), ".verify-evidence", worktreeName, stamp);
   fs.mkdirSync(outDir, { recursive: true });
   const discovered = discoverRoutes();
-  const routes = args.routes ?? discovered.routes;
+  const routes = args.routes ?? [...discovered.routes, ...QUERY_ROUTES];
   const baseUrl = `http://127.0.0.1:${port}`;
   console.log(`worktree ${root}\nport ${port}\nroutes ${routes.length}\nevidence ${outDir}`);
 

@@ -42,12 +42,12 @@ The doctor prints JSON with the worktree, HEAD, dirty flag, derived port, whethe
 
 ## Drive
 
-For each route at `desktop` (1440x900, DPR 1) and `mobile` (390x844, DPR 2, touch, mobile viewport), the script does the following:
+For each route, plus `/?hero=statement` (the second home hero version, which only the query reaches), at `desktop` (1440x900, DPR 1) and `mobile` (390x844, DPR 2, touch, mobile viewport), the script does the following:
 
 1. Loads the page and waits for `load`.
 2. Scrolls top to bottom in 60%-of-viewport steps. Each `[data-reveal]` element fades in through `components/Reveal.tsx` only after it intersects, and lazy images and videos load only when near the viewport.
 3. Waits for network idle (8s cap) and every `img.complete` (10s cap), scrolls back to the top, and waits 1.5s for the staggered reveal transitions.
-4. Captures `<slug>-<viewport>-viewport.png` (the first screen a visitor sees) and `<slug>-<viewport>-full.png`, with CSS animations frozen so before and after shots compare. The slug is `home` for `/`, and `/resources/x` becomes `resources_x`.
+4. Captures `<slug>-<viewport>-viewport.png` (the first screen a visitor sees) and `<slug>-<viewport>-full.png`, with CSS animations frozen so before and after shots compare. The slug is `home` for `/`, `/resources/x` becomes `resources_x`, and a query joins with an underscore, so `/?hero=statement` becomes `home_hero-statement`.
 5. Records these findings. Each one fails the run.
 
 | Check | Fails when |
@@ -59,15 +59,18 @@ For each route at `desktop` (1440x900, DPR 1) and `mobile` (390x844, DPR 2, touc
 | `images` | An `<img>` has `complete && naturalWidth === 0` |
 | `overflow` | `documentElement.scrollWidth > clientWidth`. The finding names the five widest elements past the edge |
 | `unrevealed` | A `[data-reveal]` element still lacks `data-revealed` after the full scroll, so a visitor never sees it |
+| `retiredColors` | The removed `sun` (`#ffc53d`) or `peach` (`#ffe9dc`) color shows up: `--color-sun` or `--color-peach` is still defined, a class names one of them, or any element computes one of them as its text, background, border, outline, fill, stroke, underline or shadow color. The finding lists up to 10 elements |
 
 It then checks the site-wide claims once, at desktop size with reduced motion. Each one fails the run as a `site` finding.
 
 | Check | Fails when |
 | --- | --- |
-| Header nav | The header links `/safesock`, or the second `Primary navigation` link is not Revenue at `/revenue` |
+| Header nav | The `Primary navigation` links are not exactly Product, Revenue, Getting Started, Resources, Company and SafeSock, in that order and to their own routes |
 | Footer links | The footer has no link to `/safesock` or to `/revenue` |
 | SafeSock page | `GET /safesock` answers anything other than 200 |
-| Hero figure | `[data-hero-figure]` on `/` does not read `$48,000` on load, or does not read `$96,000` after ArrowRight takes the hero slider to 80 |
+| Hero figure | `[data-hero-figure]` on `/` does not read `$112,800` on load (100 patients), or does not read `$282,000` with the 250 radio checked after a click on its label |
+| Statement hero | On `/?hero=statement`, the H1 does not read "Turn home exercise into $112,800 a year" once the figure is inside it |
+| Closing card | `[data-closing]` is missing, doubled, or not the last child of `<main>` on `/`, `/product`, `/revenue` or `/getting-started`, or renders on `/company`, `/resources` or `/careers` |
 
 It then gathers every same-origin `<a href>` from all pages, drops the `#fragment`, and fetches each one once. It follows same-origin redirects. A link passes when its final status is below 400. A redirect off-site passes and is noted.
 

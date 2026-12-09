@@ -1,21 +1,30 @@
 # Home
 
-The home page (`/`, title `Landing Health`) opens with the h1 "Turn home exercise into a new revenue stream", a large dollar figure that reads `$48,000` with "added a year", a patients slider, and a `Book a demo` and a `See the product` button. Below it sit "Patients spend 98.8% of their week outside the clinic." with a 168-hour grid and the expandable PT review video, "How Landing reads a home session." on a sky sheet, the peach "Setting up your clinic." section, an "Awarded by" logo marquee, then the shared closing call-out on sun (see the README). The announcement bar and header sit above all of it (see the README's Shared chrome).
+The home page (`/`, title `Landing Health`) opens with one of two hero versions. Both show a large dollar figure for a year of remote therapeutic monitoring (RTM) pay at a clinic size the visitor chooses, a `Book a demo` and a `See the product` button, and a fine print line about the rate. Below the hero sit "How Landing reads a home session." on a sky sheet, the PT review row with its expandable video on white, "Setting up your clinic." on sky, the SafeSock row and the "Awarded by" logo marquee on one white sheet, then the closing card (see the README). The announcement bar and header sit above all of it (see the README's Shared chrome).
 
 ## Sub-features
 
-- `home-hero` renders the h1, the revenue figure (`components/sections/home/HeroRevenue.tsx`), the two buttons, and the `HeroArcs` backdrop. The figure is `[data-hero-figure]` and equals patients x $100 x 12. The slider is a native range (`.hero-range`) named `Patients using Landing in recovery`, 40 by default, so the figure reads `$48,000` on load and `$96,000` at 80. Two lines follow the slider: "{n} patients × $100 reimbursed per patient each month", then "Before any costs. An estimate, not a forecast." with a `Use your own numbers` link to `/revenue#calculator`. `HeroArcs` shows at 1280px and wider only.
-- `home-week` is the week grid (`components/sections/home/WeekGrid.tsx`) under the h2 "Patients spend 98.8% of their week outside the clinic.". It has 168 cells, 2 navy clinic hours and 166 orange home hours. From 640px each row is a day, labelled Mon to Sun, and the navy cells sit on Tue and Thu at 10. On phones the rows hold 12 cells with no labels, and the first two cells are navy. The grid is `aria-hidden`, and its legend reads "2 hours in your clinic" and "166 hours at home". The orange cells fill as a wave when the grid scrolls into view, and are static under reduced motion.
-- `home-video` is the week section's `ExpandableMedia` (`components/ExpandableMedia.tsx`) of `/workspace/exercise-review-app-zoom.mp4`, or `/workspace/exercise-review-app-phone.mp4` on phones. Its button is named `Expand PT review video`, and `Close PT review video` once open.
-- `home-session` is the sky sheet "How Landing reads a home session." (`components/sections/home/SessionDrawing.tsx`). A test recording plays with a knee line drawn over it, three step captions sit under it, and a `Pause` or `Play` button follows the caption when motion is allowed. A `See the product` link to `/product` closes the sheet.
-- `home-setup` is the peach "Setting up your clinic." section (`components/sections/home/Setup.tsx`): the h2 and a large "15 minutes" on one row, three h3 steps ("We set up your clinic", "You add your patients", "You start reviewing") on one blue line, "Landing works alongside your EHR" with Jane, WebPT, Prompt and Raintree, and a `See how setup works` link to `/getting-started`.
-- `home-awards` is the "Awarded by" marquee of 14 logos (`components/sections/home/Awards.tsx`, `components/Marquee.tsx`) on a white sheet. The list renders four times, and copies 2 to 4 are `aria-hidden`.
-- `home-cta` is the shared closing call-out on sun (see the README).
+- `home-hero` is `components/sections/home/HeroSwitch.tsx`. It renders the `month` version, unless the URL has `?hero=statement`, in which case it swaps in the `statement` version after hydration. A direct load of `/?hero=statement` therefore shows `month` for a moment first. Both versions share `components/sections/home/HeroFigure.tsx`:
+  - The figure is `[data-hero-figure]` and equals patients x $94 x 12, where $94 is the 2026 Medicare rate for codes 98977 and 98980 (`rtmYear` in `lib/revenue.ts`).
+  - The size choice is a HeroUI radio group of 50, 100, 250 and 500, labelled by "patients reviewed at home". 100 is checked on load, so the figure reads `$112,800`. Choosing 250 makes it count to `$282,000`.
+  - A visually hidden live region announces the settled figure once per choice, for example "250 patients reviewed at home: $282,000 a year".
+  - The fine print reads "2026 Medicare national average for remote therapeutic monitoring, codes 98977 and 98980. Before any costs. Your payer sets the rate." with a `Use your own numbers` link to `/revenue#calculator`.
+  - The button row is `[data-header-cta]`, so the header's own button stays hidden while it is on screen.
+- `home-hero-month` (`HeroMonth.tsx`) is the default. The h1 reads "Turn home exercise into a new revenue stream", the figure sits under it with "a year", then the size choice, the buttons, and the month drawing (`MonthDrawing.tsx`). The drawing is a strip of a month's home sessions with your review marked on it, summed as $40 for "16 days of home sessions" plus $54 for "20 minutes of your review" to $94 "per patient each month". At 1024px and wider the sums sit under the strip; below that they form a list under it. The drawing waits (`figure[data-phase="wait"]`) until half of it is on screen, then plays once. `HeroArcs` sits behind the hero at 1280px and wider.
+- `home-hero-statement` (`HeroStatement.tsx`) puts the figure inside the h1, which reads "Turn home exercise into $112,800 a year" on three lines. An orange bar draws in under the figure, and the size choice sits in the sentence "{choice} patients reviewed at home, at about $94 a patient each month".
+- `home-preview-pill` (`HeroPreviewPill.tsx`) is a fixed group named `Hero version preview` at the bottom center, with one button per version (`month`, `statement`). The active one has `aria-pressed="true"`. A click changes the query with `history.replaceState` and swaps the hero without a reload. It is for the owner's review only, and its commit is reverted before the pull request.
+- `home-session` is the sky sheet "How Landing reads a home session." (`components/sections/home/SessionDrawing.tsx`). A test recording plays with a knee line drawn over it, three step captions sit under it ("Finds the body in each video", "Counts the reps and measures the joints", "Flags the moment for your review"), and a `Pause` or `Play` button follows the caption when motion is allowed. A `See the product` link to `/product` closes the sheet.
+- `home-review` is the white row with the h2 "PT review that starts with the flags" and the `PT app exercise review` clip (`DemoClip name="exerciseReview"` from `components/sections/product/DemoVideo.tsx`), `/workspace/exercise-review-app-zoom.mp4`, or `/workspace/exercise-review-app-phone.mp4` on phones. Its button is named `Expand PT app exercise review video`, and `Close PT app exercise review video` once open.
+- `home-setup` is the sky "Setting up your clinic." section (`components/sections/home/Setup.tsx`): the h2 and a large "15 minutes" on one row, three h3 steps ("We set up your clinic", "You add your patients", "You start reviewing") on one blue line, "Landing works alongside your EHR" with Jane, WebPT, Prompt and Raintree, and a `See how setup works` link to `/getting-started`.
+- `home-safesock` is the first row of the last white sheet: the h2 "SafeSock", the purpose and status sentences from `lib/safesock.ts`, a `See SafeSock →` link to `/safesock`, and the `safesock.hero` render with a `Concept render` caption.
+- `home-awards` is the "Awarded by" marquee of 14 logos (`components/sections/home/Awards.tsx`, `components/Marquee.tsx`) under the SafeSock row. The list renders four times, and copies 2 to 4 are `aria-hidden`.
+- `home-cta` is the closing card, last in `<main>` (see the README).
 - `home-menu` is the phone menu popover below 1024px (the README's Shared chrome describes it).
 
 ## How to get to it (user POV)
 
 - Open the site root, or choose `Landing Health home` in the header or footer from any page.
+- Open `/?hero=statement` for the statement version, or use the preview pill.
 
 ## Driving it with verify.mjs
 
@@ -23,21 +32,23 @@ Preconditions:
 
 - `doctor: ready`.
 
-- **Load proof.** Run `MSYS_NO_PATHCONV=1 node .claude/skills/verify-landing_website/scripts/verify.mjs --routes /`. The summary shows `/` clean at desktop and mobile, and `home-desktop-full.png` shows the sections above in order.
-- **Hero slider.** `verify.mjs` already asserts `$48,000` on load and `$96,000` at 80 (the `site` check). To drive it by hand with a server held on `<port>`, run this.
+- **Load proof.** Run `MSYS_NO_PATHCONV=1 node .claude/skills/verify-landing_website/scripts/verify.mjs --routes /,/?hero=statement`. The summary shows both routes clean at desktop and mobile, and `home-desktop-full.png` shows the sections above in order.
+- **Hero figure.** `verify.mjs` already asserts `$112,800` on load, `$282,000` once 250 is chosen, and the statement h1 (the `site` check). To drive it by hand with a server held on `<port>`, run this.
 
   ```js
   await page.goto(base + "/");
-  const slider = page.getByRole("slider", { name: "Patients using Landing in recovery" });
-  await slider.focus();
-  for (let i = 0; i < 40; i++) await page.keyboard.press("ArrowRight");
-  await page.locator("[data-hero-figure]").filter({ hasText: "$96,000" }).waitFor();
+  const figure = page.locator("[data-hero-figure]");
+  await figure.filter({ hasText: "$112,800" }).waitFor();
+  await page.getByRole("radio", { name: "100" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await figure.filter({ hasText: "$282,000" }).waitFor();
   await page.getByRole("link", { name: "Use your own numbers" }).click();
   await page.waitForURL(base + "/revenue#calculator");
   ```
 
-  The figure reads `$96,000`, the first line under the slider starts with "80 patients", and the link lands on the calculator just under the header.
-- **Video expand.** Click `Expand PT review video`, wait for `Close PT review video`, wait 800ms, then screenshot. Assert `!document.querySelector("video").paused`. Press Escape and wait for `Expand PT review video`.
+  The figure counts to `$282,000`, the 250 radio is checked, and the link lands on the calculator just under the header.
+- **Preview pill.** Click the `statement` button in `Hero version preview`. The URL gains `?hero=statement` without a reload, the button has `aria-pressed="true"`, and the h1 reads "Turn home exercise into $112,800 a year".
+- **Video expand.** Click `Expand PT app exercise review video`, wait for `Close PT app exercise review video`, wait 800ms, then screenshot. Assert that the expanded video is playing. Press Escape and wait for `Expand PT app exercise review video`.
 - **Phone menu.** With a server held on `<port>`, run this snippet at mobile size.
 
   ```js
@@ -45,19 +56,21 @@ Preconditions:
   await page.getByRole("button", { name: "Menu" }).click();
   const nav = page.getByRole("navigation", { name: "Phone navigation" });
   await nav.waitFor();
-  for (const name of ["Product", "Revenue", "Getting Started", "Resources", "Company"]) await nav.getByRole("link", { name }).waitFor();
+  for (const name of ["Product", "Revenue", "Getting Started", "Resources", "Company", "SafeSock"]) await nav.getByRole("link", { name }).waitFor();
   await page.waitForTimeout(1000);
   await page.screenshot({ path: "<evidence>/home-menu-open.png" });
   await nav.getByRole("link", { name: "Product" }).click();
   await page.waitForURL(base + "/product");
   ```
 
-  The popover lists five links, and choosing Product lands on `/product`.
+  The popover lists six links, and choosing Product lands on `/product`.
 
 ## Gotchas
 
-- Nothing on the page says "Jump to", "NetworkFeed", or "The Workflow" any more. A recipe that looks for them is stale.
-- The marquee and the hero rise are CSS animations. `verify.mjs` freezes animations for screenshots, so a mid-motion frame never shows up in a diff. If you change motion, check it by eye in a headed browser, and keep it per the Motion section of `DESIGN.md`.
+- Nothing on the page has a patients slider, a week grid, or the words "added a year" any more. A recipe that looks for them is stale.
+- The figure counts up through every value on its way, so wait for the final text instead of reading it right after a choice.
+- The marquee, the hero rise, the statement bar and the month drawing are CSS animations or play once. `verify.mjs` freezes animations for screenshots, so a mid-motion frame never shows up in a diff. If you change motion, check it by eye, and keep it per the Motion section of `DESIGN.md`.
 - The marquee cuts logos at both edges by design. Under reduced motion it wraps into one centered list with the copies hidden.
 - The PT review video autoplays muted, except under reduced motion. A black frame before the poster loads is normal.
 - The menu popover fades in. A screenshot taken right after the links appear shows the hero text through a half-transparent panel. Wait 1s, and the panel is opaque.
+- The preview pill sits over the fine print at the bottom center of the first screen. It is preview-only.

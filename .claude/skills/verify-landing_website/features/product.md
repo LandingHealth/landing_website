@@ -1,6 +1,6 @@
 # Product
 
-`/product` (title `Product | Landing`) explains the Landing loop between visits. It has the h1 "From home exercise to the next visit", a three-step workflow list, the FeatureTour ("One loop between visits") with a sticky menu and three features, a "Planned" Documentation block, then the shared closing call-out (see the README).
+`/product` (title `Product | Landing`) explains the Landing loop between visits. It has the h1 "From home exercise to the next visit", a three-step workflow list, the FeatureTour ("One loop between visits") with a sticky menu and three features, a "Planned" Documentation block, then the closing card (see the README).
 
 ## Sub-features
 

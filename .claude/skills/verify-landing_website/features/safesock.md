@@ -9,7 +9,7 @@
 - `safesock-closeups` is "A closer look." with three figures (the sleeve, the fit, sensor placement), each with a `Concept render` label.
 - `safesock-why` has the problem paragraphs and three numbered measures under "What SafeSock is designed to measure."
 - `safesock-workflow` is the `#workflow` block. It holds the `LoadHistoryPreview` chart (a `Proposed` badge, "Sample patient, last 14 days", a dashed "Your limit" line) and three numbered steps.
-- `safesock-status` is the blue "In development." card with three items, then the shared closing call-out (see the README).
+- `safesock-status` is the blue "In development." card with three items, then the footer. The page has no closing card (see the README).
 
 ## How to get to it (user POV)
 

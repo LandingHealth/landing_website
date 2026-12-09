@@ -9,7 +9,7 @@
 - `company-building` is the blue card "What we're building" with three items: home exercise a PT can see, visits that start with context, and SafeSock (its purpose and status come from `lib/safesock.ts`). Its button links to the product page.
 - `company-awards` is "Recognition", a static grid of every logo in the `awards` list exported from `components/sections/home/Awards.tsx`.
 - `company-links` has two cards, `See open roles` to `/careers` and `Email the team` to the contact mailto.
-- `company-cta` is the shared closing call-out (see the README).
+- The page ends at its last section, then the footer. It has no closing card (see the README).
 
 ## How to get to it (user POV)
 
