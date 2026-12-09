@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ButtonLink from "@/components/ButtonLink";
 import { ProgressPreview } from "@/components/DashboardPreview";
 import DemoVideo from "@/components/sections/product/DemoVideo";
+import Documentation from "@/components/sections/product/Documentation";
 import HowAVideoIsRead from "@/components/sections/product/HowAVideoIsRead";
 import MovedSections from "@/components/sections/product/MovedSections";
 import CtaSheet from "@/components/ui/CtaSheet";
@@ -9,7 +10,7 @@ import FeatureTour, { type Feature } from "@/components/ui/FeatureTour";
 import NumberedRows from "@/components/ui/NumberedRows";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
-import { demoHref, type } from "@/lib/site";
+import { demoHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Product | Landing",
@@ -73,14 +74,7 @@ export default function ProductPage() {
 
       <HowAVideoIsRead />
 
-      <Sheet round="top">
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <h2 className={type.h2}>Documentation</h2>
-          <p className={`${type.lead} mt-4 max-w-2xl text-pretty`}>
-            Landing exports a PDF evidence packet for each patient, ready to attach to the chart in your EHR.
-          </p>
-        </div>
-      </Sheet>
+      <Documentation />
 
       <CtaSheet />
     </main>
