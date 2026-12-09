@@ -3,6 +3,7 @@ import ButtonLink from "@/components/ButtonLink";
 import { ProgressPreview } from "@/components/DashboardPreview";
 import DemoVideo from "@/components/sections/product/DemoVideo";
 import MovedSections from "@/components/sections/product/MovedSections";
+import CtaSheet from "@/components/ui/CtaSheet";
 import FeatureTour, { type Feature } from "@/components/ui/FeatureTour";
 import NumberedRows from "@/components/ui/NumberedRows";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -77,6 +78,8 @@ export default function ProductPage() {
           </p>
         </div>
       </Sheet>
+
+      <CtaSheet />
     </main>
   );
 }

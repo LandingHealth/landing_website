@@ -9,7 +9,6 @@ type Ripple = { key: number; x: number; y: number; size: number };
 const rippleColor = {
   primary: "bg-white/25",
   secondary: "bg-navy/12",
-  navy: "bg-white/25",
   onDark: "bg-white/25",
 } as const satisfies Record<ButtonVariant, string>;
 

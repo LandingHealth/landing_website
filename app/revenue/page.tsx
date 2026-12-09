@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import RevenueSection from "@/components/sections/Revenue";
+import CtaSheet from "@/components/ui/CtaSheet";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
 
@@ -21,6 +22,7 @@ export default function RevenuePage() {
         />
       </Sheet>
       <RevenueSection />
+      <CtaSheet />
     </main>
   );
 }

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Footer from "@/components/Footer";
-import CtaSheet from "@/components/ui/CtaSheet";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
 import "./globals.css";
@@ -32,7 +31,6 @@ export default function RootLayout({
         <AnnouncementBar />
         <Header />
         {children}
-        <CtaSheet />
         <Footer />
       </body>
     </html>

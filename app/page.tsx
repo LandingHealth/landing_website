@@ -7,6 +7,7 @@ import HeroRevenue from "@/components/sections/home/HeroRevenue";
 import SessionDrawing from "@/components/sections/home/SessionDrawing";
 import Setup from "@/components/sections/home/Setup";
 import WeekGrid from "@/components/sections/home/WeekGrid";
+import CtaSheet from "@/components/ui/CtaSheet";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
 import { container, demoHref, focusRing, type } from "@/lib/site";
@@ -70,6 +71,8 @@ export default function Home() {
       <Sheet tone="white" round="top" under="peach">
         <Awards />
       </Sheet>
+
+      <CtaSheet />
     </main>
   );
 }

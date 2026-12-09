@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import ButtonLink from "@/components/ButtonLink";
 import DemoVideo, { DemoClip } from "@/components/sections/product/DemoVideo";
+import CtaSheet from "@/components/ui/CtaSheet";
 import DarkCard from "@/components/ui/DarkCard";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
@@ -94,6 +95,8 @@ export default function GettingStartedPage() {
           </ul>
         </div>
       </Sheet>
+
+      <CtaSheet />
     </main>
   );
 }

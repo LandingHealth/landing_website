@@ -9,7 +9,7 @@ export const navigation: ReadonlyArray<{ label: string; href: string }> = [
 export const demoHref = "https://calendly.com/landinghealth";
 export const flyerHref = "/landing-clinic-flyer.pdf";
 
-export const demo = { heading: "Monitor home exercise and bill for it in one system" } as const;
+export const demo = { heading: "Monitor home exercise and get paid for it in one system" } as const;
 
 export const ehrNames = ["Jane", "WebPT", "Prompt", "Raintree"] as const;
 
@@ -53,7 +53,6 @@ const buttonBase =
 export const button = {
   primary: `${buttonBase} bg-accent text-accent-foreground hover:bg-accent-hover focus-visible:outline-attention`,
   secondary: `${buttonBase} bg-sky text-navy hover:bg-sky-hover focus-visible:outline-attention`,
-  navy: `${buttonBase} bg-navy text-white hover:bg-navy/85 focus-visible:outline-attention`,
   onDark: `${buttonBase} bg-white/10 text-white ring-1 ring-inset ring-white/25 hover:bg-white/20 focus-visible:outline-white`,
 } as const;
 
