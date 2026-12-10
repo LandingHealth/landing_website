@@ -1,10 +1,11 @@
 import LoopVideo from "@/components/ui/LoopVideo";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
-import { bodySurface, measuredRows, meshLoop } from "@/lib/reading";
+import { bodySurface, measuredFigures, meshLoop } from "@/lib/reading";
 import { type } from "@/lib/site";
 
-// The tracked body from one staff video beside what Landing measures in it: one large figure, then three short rows.
+// The tracked body from one staff video beside what Landing measures in it: one large figure over two smaller figures side by side.
+// Each smaller figure sits above its one-line label, so the two figures share a line and so do the two labels.
 // The section carries no steps and no rules. Home links to this id.
 export default function HowAVideoIsRead() {
   return (
@@ -20,11 +21,11 @@ export default function HowAVideoIsRead() {
             <span className={`${type.revealFigure} block`}>{bodySurface.value}</span>
             <span className={`${type.lead} mt-4 block`}>{bodySurface.unit}</span>
           </p>
-          <dl className="mt-12 grid gap-y-6">
-            {measuredRows.map(({ value, unit }) => (
-              <div key={unit} className="flex flex-col-reverse gap-y-1 sm:grid sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-6">
-                <dt className={`${type.body} text-pretty sm:col-start-2 sm:row-start-1`}>{unit}</dt>
-                <dd className={`${type.rowFigure} sm:col-start-1 sm:row-start-1`}>{value}</dd>
+          <dl className="mt-12 flex flex-wrap gap-x-10 gap-y-8">
+            {measuredFigures.map(({ value, unit }) => (
+              <div key={unit} className="flex flex-col-reverse gap-y-2">
+                <dt className={type.body}>{unit}</dt>
+                <dd className={type.rowFigure}>{value}</dd>
               </div>
             ))}
           </dl>

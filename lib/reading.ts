@@ -9,9 +9,6 @@ export const meshLoop = { src: "/workspace/mesh-loop.mp4", poster: "/workspace/m
 export const bodySurface: Figure = { value: "18,439", unit: "points on the body surface" };
 export const bodyMeasures: Figure = { value: "43", unit: "body measures" };
 
-// The rows under the 18,439 figure on /product: the measures, then the exercise library the checks come from.
-export const measuredRows: readonly Figure[] = [
-  { value: bodyMeasures.value, unit: "body measures, such as how far a knee drifts inward" },
-  { value: "5,952", unit: "exercises in Landing’s library" },
-  { value: "18,281", unit: "known movement mistakes" },
-];
+// The two figures under the 18,439 figure on /product: the measures, then the exercise library.
+// The clip beside them already draws two measures on the body, so the label gives no example.
+export const measuredFigures: readonly Figure[] = [bodyMeasures, { value: "5,952", unit: "exercises in Landing’s library" }];

@@ -27,9 +27,9 @@ const CHECKS = {
   retiredColors: (p) => p.retiredColors,
 };
 
-// /product prints these as they stand in lib/reading.ts: the body surface figure, then the three rows under it. Change both together.
+// /product prints these as they stand in lib/reading.ts: the body surface figure, then the two figures under it. Change both together.
 const SURFACE_FIGURE = "18,439";
-const MEASURED_FIGURES = ["43", "5,952", "18,281"];
+const MEASURED_FIGURES = ["43", "5,952"];
 
 // The desktop PT review cut is 2236 px wide, twice its largest display width at 1280.
 const REVIEW_VIDEO_WIDTH = 2236;
@@ -358,12 +358,19 @@ async function checkSite(browser, baseUrl) {
       expect(videoWidth === REVIEW_VIDEO_WIDTH, `${route} review video reports videoWidth ${videoWidth}, not ${REVIEW_VIDEO_WIDTH}`);
     }
 
-    // /product: the body surface figure, the three rows under it, no numbered steps, and the sample export.
+    // /product: the body surface figure, the two figures side by side under it, no numbered steps, and the sample export.
     await page.goto(baseUrl + "/product", { waitUntil: "load", timeout: 60_000 });
     const surface = squash(await page.locator("#how-a-video-is-read p span").first().textContent());
     expect(surface === SURFACE_FIGURE, `/product body surface figure reads ${JSON.stringify(surface)}, not ${SURFACE_FIGURE}`);
     const measured = await page.locator("#how-a-video-is-read dl dd").evaluateAll((els) => els.map((el) => el.textContent.trim()));
     expect(measured.join(" | ") === MEASURED_FIGURES.join(" | "), `/product measured figures read ${JSON.stringify(measured)}`);
+    for (const part of ["dd", "dt"]) {
+      const boxes = await page.locator(`#how-a-video-is-read dl ${part}`).evaluateAll((els) => els.map((el) => {
+        const { top, height } = el.getBoundingClientRect();
+        return `${Math.round(top)}+${Math.round(height)}`;
+      }));
+      expect(new Set(boxes).size === 1, `/product measured ${part} boxes are ${boxes.join(" and ")}, not on one line at one height`);
+    }
     const numbered = await page.locator("main ol").count();
     expect(numbered === 0, `/product holds ${numbered} ordered list(s), not 0`);
     await page.locator("#documentation figure").scrollIntoViewIfNeeded();
