@@ -43,7 +43,7 @@ Every page shares the announcement bar, header and footer from `app/layout.tsx`.
 - **Announcement bar** (`components/AnnouncementBar.tsx`) is a blue strip above the header, 40px tall, and not sticky. It reads "New article: <title>" with a `Read more →` link. The text and target come from `announcement` in `lib/site.ts`, which names the first entry of `resources` in `lib/resources.ts`. Setting `announcement` to `null` removes the bar.
 - **Header** (`components/Header.tsx`) is sticky with a bottom hairline. It has a home link named `Landing Health home` on the left, then on the right a `Primary navigation` nav at 1024px and wider (Product, Revenue, Getting Started, Resources, Company, SafeSock) and a `Book a demo` button that opens Calendly. On `/`, `/product`, `/getting-started` and `/safesock` the header button is hidden and inert while the hero's own button row (`data-header-cta`) is on screen, and slides in once you scroll past it. Below 1024px the nav collapses into an icon button named `Menu`. It opens a popover dialog named `Menu` that holds `Phone navigation` with the six links. The home feature file holds the menu recipe.
 - **Footer** (`components/Footer.tsx`) is graphite with a hairline on top: `© <year> Landing Health` on the left and a `Footer` nav of two untitled columns. The first has Product, Revenue, Getting Started, Resources, Company, Careers, Referral, Security, Privacy, and SafeSock; the second has Contact (mailto) and LinkedIn.
-- **Closing card** (`components/ui/CtaSheet.tsx`, `[data-closing]`) renders last in `<main>` on `/`, `/product`, `/revenue` and `/getting-started` only. Every other page ends at its own last section, then the footer. It is a navy rounded card inset on a white section, with the h2 "Monitor home exercise and get paid for it in one system" in white and one orange `Book a demo` button (to Calendly). From 640px, thin blue and orange arcs sit clipped inside its top left and bottom right corners. The `site` check in `verify.mjs` asserts where it renders.
+- **Closing card** (`components/ui/CtaSheet.tsx`, `[data-closing]`) renders last in `<main>` on `/`, `/product`, `/revenue` and `/getting-started` only. Every other page ends at its own last section, then the footer. It is a navy rounded card inset on a white section, with the h2 "Monitor home exercise and get paid for the monitoring in one system" in white and one orange `Book a demo` button (to Calendly). From 640px, thin blue and orange arcs sit clipped inside its top left and bottom right corners. The `site` check in `verify.mjs` asserts where it renders.
 
 ## Features
 
@@ -53,7 +53,7 @@ Every page shares the announcement bar, header and footer from `app/layout.tsx`.
 - [Getting started](./getting-started.md) covers `/getting-started` and the three setup steps.
 - [Clinic planning](./clinic-planning.md) covers `/resources/clinic-planning`, its two calculators, and the `/revenue` redirect.
 - [Resources and articles](./resources-articles.md) covers `/resources`, the flyer PDF, and the six article pages.
-- [Company](./company.md) covers `/company`: mission, principles, roadmap, awards, careers and contact.
+- [Company](./company.md) covers `/company`: mission, four ideas, awards, careers and contact.
 - [Security](./security.md) covers `/security`, its jump links, and the five topic lists.
 - [Careers](./careers.md) covers `/careers`, the open roles, and the application form at `#apply`.
 - [Privacy](./privacy.md) covers `/privacy` and its three jump links.

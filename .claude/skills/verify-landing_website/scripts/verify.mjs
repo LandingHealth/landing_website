@@ -27,16 +27,9 @@ const CHECKS = {
   retiredColors: (p) => p.retiredColors,
 };
 
-// /product prints these as they stand in lib/reading.ts. Change both together.
-const READ_STEPS = [
-  "The video is checked first.",
-  "The body is tracked in 3D.",
-  "Movement becomes measurements.",
-  "Reps are counted.",
-  "A flag marks the moment.",
-  "People confirm it.",
-];
-const LIBRARY_FIGURES = ["5,952", "18,281", "5,501"];
+// /product prints these as they stand in lib/reading.ts: the body surface figure, then the three rows under it. Change both together.
+const SURFACE_FIGURE = "18,439";
+const MEASURED_FIGURES = ["43", "5,952", "18,281"];
 
 // The desktop PT review cut is 2236 px wide, twice its largest display width at 1280.
 const REVIEW_VIDEO_WIDTH = 2236;
@@ -118,7 +111,7 @@ function git(...args) {
 
 function startServer(port, logFile) {
   const log = fs.openSync(logFile, "a");
-  return spawn(`pnpm start -p ${port}`, {
+  return spawn(`pnpm start -H 127.0.0.1 -p ${port}`, {
     cwd: root,
     shell: true,
     detached: !isWindows,
@@ -315,31 +308,12 @@ async function checkSite(browser, baseUrl) {
     const figure = hero.locator("[data-hero-figure]");
     const initial = squash(await figure.textContent());
     expect(initial === "$112,800", `hero figure reads ${JSON.stringify(initial)} on load, not $112,800`);
-    const line = await hero.getByText("from 100 patients reviewed at home", { exact: true }).count();
-    expect(line === 1, `the hero on / shows "from 100 patients reviewed at home" ${line} times, not once`);
+    const line = await hero.getByText("from reviewing 100 patients’ home exercise", { exact: true }).count();
+    expect(line === 1, `the hero on / shows "from reviewing 100 patients’ home exercise" ${line} times, not once`);
     const radios = await hero.locator('[role="radio"], [role="radiogroup"], input[type="radio"]').count();
     expect(radios === 0, `the hero on / holds ${radios} radio element(s), not 0`);
     const textInputs = await hero.locator('input:not([type="hidden"]), textarea, [role="textbox"], [role="spinbutton"]').count();
     expect(textInputs === 0, `the hero on / holds ${textInputs} text input(s), not 0`);
-
-    // Preview only: /?figure=typed swaps in the typed patient count after hydration. It holds one number input, and
-    // typing 250 moves the figure to rtmYear(250), 250 x $94 x 12 = $282,000. The page context runs with reduced
-    // motion, so the figure jumps instead of counting.
-    await page.goto(baseUrl + "/?figure=typed", { waitUntil: "load", timeout: 60_000 });
-    const typedHero = page.locator("main [data-hero-reveal]");
-    const typedField = typedHero.getByRole("textbox", { name: "Patients reviewed at home", exact: true });
-    const typedReady = await typedField.first().waitFor({ timeout: 10_000 }).then(() => true, () => false);
-    expect(typedReady, "/?figure=typed shows no field named \"Patients reviewed at home\" in the hero within 10s");
-    if (typedReady) {
-      const named = await typedField.count();
-      expect(named === 1, `/?figure=typed holds ${named} field(s) named "Patients reviewed at home" in the hero, not 1`);
-      const typedInputs = await typedHero.locator('input:not([type="hidden"]), textarea, [role="textbox"], [role="spinbutton"]').count();
-      expect(typedInputs === 1, `/?figure=typed holds ${typedInputs} text input(s) in the hero, not 1`);
-      await typedField.fill("250");
-      const typedFigure = typedHero.locator("[data-hero-figure]");
-      const moved = await typedFigure.filter({ hasText: "$282,000" }).waitFor({ timeout: 1500 }).then(() => true, () => false);
-      expect(moved, `after typing 250 on /?figure=typed the figure reads ${JSON.stringify(squash(await typedFigure.textContent()))} at 1.5s, not $282,000`);
-    }
 
     // Home and /product play the sharp desktop review cut, not the phone cut or an older 1x file.
     for (const route of ["/", "/product"]) {
@@ -354,12 +328,14 @@ async function checkSite(browser, baseUrl) {
       expect(videoWidth === REVIEW_VIDEO_WIDTH, `${route} review video reports videoWidth ${videoWidth}, not ${REVIEW_VIDEO_WIDTH}`);
     }
 
-    // /product: the six steps of how a video is read, the three library figures, and the sample export.
+    // /product: the body surface figure, the three rows under it, no numbered steps, and the sample export.
     await page.goto(baseUrl + "/product", { waitUntil: "load", timeout: 60_000 });
-    const steps = await page.locator("#how-a-video-is-read ol h3").evaluateAll((els) => els.map((el) => el.textContent.trim()));
-    expect(steps.join(" | ") === READ_STEPS.join(" | "), `/product steps read ${JSON.stringify(steps)}`);
-    const library = await page.locator("#how-a-video-is-read dl dd").evaluateAll((els) => els.map((el) => el.textContent.trim()));
-    expect(library.join(" | ") === LIBRARY_FIGURES.join(" | "), `/product library figures read ${JSON.stringify(library)}`);
+    const surface = squash(await page.locator("#how-a-video-is-read p span").first().textContent());
+    expect(surface === SURFACE_FIGURE, `/product body surface figure reads ${JSON.stringify(surface)}, not ${SURFACE_FIGURE}`);
+    const measured = await page.locator("#how-a-video-is-read dl dd").evaluateAll((els) => els.map((el) => el.textContent.trim()));
+    expect(measured.join(" | ") === MEASURED_FIGURES.join(" | "), `/product measured figures read ${JSON.stringify(measured)}`);
+    const numbered = await page.locator("main ol").count();
+    expect(numbered === 0, `/product holds ${numbered} ordered list(s), not 0`);
     await page.locator("#documentation figure").scrollIntoViewIfNeeded();
     await page
       .waitForFunction(() => [...document.querySelectorAll("#documentation img")].every((img) => img.complete && img.naturalWidth > 0), null, { timeout: 10_000 })

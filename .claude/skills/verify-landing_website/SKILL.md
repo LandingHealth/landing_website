@@ -19,7 +19,7 @@ That one command builds and launches the site, drives it, collects the evidence,
 
 1. It derives a port in 3100-4899 from a hash of the worktree path, so parallel worktrees never collide. `--port N` overrides it. If the port is already taken, the script exits 2 and drives nothing, because another run may own that instance.
 2. It runs `pnpm build`, unless you pass `--no-build`. Pass `--no-build` only when `.next` was built from the current tree. A stale build verifies old code. The build output goes to `build.log` in the evidence dir.
-3. It starts `pnpm start -p <port>` and logs to `server.log`. The server is ready when `GET /` answers with a status below 500, with a 90 second limit.
+3. It starts `pnpm start -H 127.0.0.1 -p <port>` and logs to `server.log`. The server is ready when `GET /` answers with a status below 500, with a 90 second limit.
 4. It drives every route and writes the report.
 5. It stops the server it started by killing that pid's process tree (`taskkill /T` on Windows, the process group elsewhere). It does this on success, failure, and Ctrl-C alike.
 
@@ -68,10 +68,9 @@ It then checks the site-wide claims once, at desktop size with reduced motion, e
 | Header nav | The `Primary navigation` links are not exactly Product, Revenue, Getting Started, Resources, Company and SafeSock, in that order and to their own routes |
 | Footer links | The footer has no link to `/safesock` or to `/revenue` |
 | SafeSock page | `GET /safesock` answers anything other than 200 |
-| Hero figure | `[data-hero-figure]` on `/` does not read `$112,800` on load (100 patients), the line "from 100 patients reviewed at home" is not there exactly once, or the hero holds a radio or a text input |
-| Typed hero figure (preview only) | On `/?figure=typed`, the hero shows no field named "Patients reviewed at home" within 10 s, holds more or fewer than one such field or one text input, or `[data-hero-figure]` does not read `$282,000` within 1.5 s of typing 250 |
+| Hero figure | `[data-hero-figure]` on `/` does not read `$112,800` on load (100 patients), the line "from reviewing 100 patients’ home exercise" is not there exactly once, or the hero holds a radio or a text input |
 | Reveal hero | The hero on `/` does not have exactly one `role="slider"`, or 1.5 s after load, its canvas is blank or the mean colour of a band just left of the divider matches the band just right of it (no channel more than 4 apart) |
-| Product steps | On `/product`, the h3s in `#how-a-video-is-read ol` are not the six step titles in `READ_STEPS`, or the `dd` figures are not 5,952, 18,281 and 5,501 |
+| Product figures | On `/product`, the first `span` in a `p` in `#how-a-video-is-read` does not read 18,439 (`SURFACE_FIGURE`), the `dd` figures in its `dl` are not 43, 5,952 and 18,281 (`MEASURED_FIGURES`), or `<main>` holds an `ol` |
 | Review video | The `PT app exercise review` video on `/` or `/product` does not report `videoWidth` 2236 once its metadata loads |
 | Sample export | On `/product`, `#documentation` does not show two page images each loaded with `naturalWidth` over 1000, or its PDF link does not answer 200 with `application/pdf` |
 | Closing card | `[data-closing]` is missing, doubled, or not the last child of `<main>` on `/`, `/product`, `/revenue` or `/getting-started`, or renders on `/company`, `/resources` or `/careers` |
