@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { safesock } from "@/lib/safesock";
 import { type } from "@/lib/site";
-import SoleHeat, { HeatKey, heatVars } from "./SoleHeat";
+import SoleHeat, { heatVars } from "./SoleHeat";
 
 const line = "stroke-white/85";
 const quiet = "stroke-white/40";
@@ -37,10 +37,10 @@ function StepLoads() {
 // A standing foot loads the heel, the ball of the foot and the big toe, with a faint band along the outer midfoot.
 const standing = heatVars({ heel: 0.86, midfoot: 0.2, ball: 1, toes: 0.8 });
 
-// The upright sole turned on its side, heel on the left, scaled to the card's 280 by 150 drawings.
+// The upright sole turned on its side, heel on the left, centered in the card's 280 by 150 drawing.
 function FootHeat() {
   return (
-    <g transform="translate(252 4) rotate(90) scale(0.7)" style={standing}>
+    <g transform="translate(286 19) rotate(90) scale(0.9)" style={standing}>
       <SoleHeat id="measures-sole" />
     </g>
   );
@@ -72,12 +72,9 @@ export default function MeasuresCard({ className = "" }: { className?: string })
       <ul className="mt-10 grid gap-x-10 gap-y-12 md:grid-cols-3 lg:mt-14">
         {safesock.measures.map(({ title, body }, index) => (
           <li key={title}>
-            <div className="relative w-full max-w-[20rem]">
-              <svg viewBox="0 0 280 150" role="img" aria-label={body} className="block h-auto w-full">
-                {drawings[index]}
-              </svg>
-              {index === 1 && <HeatKey className="absolute bottom-0 left-0" />}
-            </div>
+            <svg viewBox="0 0 280 150" role="img" aria-label={body} className="block h-auto w-full max-w-[20rem]">
+              {drawings[index]}
+            </svg>
             <h3 className={`${type.h3} mt-6`}>{title}</h3>
           </li>
         ))}

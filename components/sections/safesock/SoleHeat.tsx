@@ -112,7 +112,7 @@ export default function SoleHeat({ id, strokeWidth = 2 }: { id: string; strokeWi
   );
 }
 
-// The key for the three heat levels, lowest first.
+// The key for the three heat levels, lowest first. Only the pressure map shows the key.
 export function HeatKey({ className = "" }: { className?: string }) {
   return (
     <div className={className}>
