@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import RevenueSection from "@/components/sections/Revenue";
-import RevenueTimeline from "@/components/sections/RevenueTimeline";
 import CtaSheet from "@/components/ui/CtaSheet";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
+import { container } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Revenue | Landing",
@@ -14,16 +14,13 @@ export const metadata: Metadata = {
 export default function RevenuePage() {
   return (
     <main>
-      <Sheet className="flex flex-col items-center text-center">
+      <Sheet bleed className={`${container} flex flex-col items-center pt-16 pb-10 text-center lg:pt-20 lg:pb-12`}>
         <SectionHeading
           as="h1"
           align="center"
           title="How Landing adds revenue to your clinic"
           lead="A clinic gets paid for monitoring patients in recovery and for a monthly program after discharge."
         />
-        <div className="mt-14 w-full lg:mt-20">
-          <RevenueTimeline />
-        </div>
       </Sheet>
       <RevenueSection />
       <CtaSheet />

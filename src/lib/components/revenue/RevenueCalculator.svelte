@@ -22,8 +22,15 @@
 		{ id: "home-monitoring", name: "Home monitoring", line: "RTM payments for patients the clinic monitors at home.", dot: "ring-2 ring-inset ring-blue", a: "homePatients", b: "rtmPerPatient", result: "homeMonitoring" },
 	] as const;
 
-	// The timeline above the calculator links its RTM figure to #rtm-rates. A click on that link, a hash change, or a load with the
-	// hash opens the rate table. The island mounts after the page loads, so a load with the hash also scrolls to it.
+	// One patient's time with the clinic, drawn as a thin strip under the totals. Each span takes the colour of its row's dot.
+	// Home monitoring has no place on the strip.
+	const phases = [
+		{ ...streams[0], start: "First visit", width: "basis-[45%]", arrow: false },
+		{ ...streams[1], start: "Discharge", width: "flex-1", arrow: true },
+	];
+
+	// A load with the #rtm-rates hash, or a hash change to it, opens the rate table. The island mounts after the page loads, so a
+	// load with the hash also scrolls to it.
 	const ratesId = "rtm-rates";
 	let ratesOpen = $state(false);
 	let rates: HTMLDetailsElement | undefined = $state();
@@ -37,15 +44,8 @@
 		const onHash = () => {
 			if (targeted()) ratesOpen = true;
 		};
-		const onClick = (event: MouseEvent) => {
-			if (event.target instanceof Element && event.target.closest(`a[href="#${ratesId}"]`)) ratesOpen = true;
-		};
 		window.addEventListener("hashchange", onHash);
-		document.addEventListener("click", onClick);
-		return () => {
-			window.removeEventListener("hashchange", onHash);
-			document.removeEventListener("click", onClick);
-		};
+		return () => window.removeEventListener("hashchange", onHash);
 	});
 </script>
 
@@ -60,6 +60,22 @@
 	</p>
 </div>
 <p class="sr-only" aria-live="polite">{formatDollars(result.total)} a month, {formatDollars(result.perYear)} a year</p>
+
+<ol aria-label="One patient’s time with the clinic" class="mt-10 flex">
+	{#each phases as phase (phase.id)}
+		<li class="{phase.width} min-w-0">
+			<p class="{type.small} font-semibold leading-snug">{phase.name}</p>
+			<div aria-hidden="true" class="relative mt-2 h-3">
+				<span class="absolute inset-y-0 left-0 w-0.5 bg-navy"></span>
+				<span class="absolute top-1/2 left-0 h-1.5 -translate-y-1/2 {phase.dot} {phase.arrow ? 'right-2' : 'right-0'}"></span>
+				{#if phase.arrow}
+					<svg viewBox="0 0 16 20" class="absolute top-1/2 right-0 h-3 w-2.5 -translate-y-1/2 fill-orange"><path d="M0 0 16 10 0 20Z" /></svg>
+				{/if}
+			</div>
+			<p class="{type.label} mt-2 text-slate">{phase.start}</p>
+		</li>
+	{/each}
+</ol>
 
 <div class="mt-8 divide-y divide-hair border-y border-hair">
 	{#each streams as stream (stream.id)}
