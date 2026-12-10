@@ -1,51 +1,42 @@
-import Link from "next/link";
-import type { CSSProperties } from "react";
-import ButtonLink from "@/components/ButtonLink";
+"use client";
+
+import { Slider } from "@heroui/react";
+import { useState } from "react";
 import { formatDollars, rtmYear } from "@/lib/revenue";
-import { demoHref, focusRing, type } from "@/lib/site";
+import { type } from "@/lib/site";
 
-// The home hero's yearly figure, its buttons and its fine print.
+// The home hero's yearly figure and the slider that sets the patient count behind the figure.
+// The figure is patients × a typical RTM month × 12 (`rtmYear` in lib/revenue.ts).
+const patientRange = { min: 10, max: 500, step: 10, start: 100 } as const;
 
-// The clinic size the yearly figure assumes: patients × a typical RTM month × 12 (`rtmYear` in lib/revenue.ts).
-export const defaultPatients = 100;
+export default function HeroFigure() {
+  const [patients, setPatients] = useState<number>(patientRange.start);
 
-export const delay = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
-
-function YearFigure({ amount }: { amount: number }) {
-  return (
-    <p style={delay(120)} className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1 motion-safe:animate-rise">
-      <span data-hero-figure className={type.revealFigure}>{formatDollars(amount)}</span>
-      <span className={type.lead}>a year</span>
-    </p>
-  );
-}
-
-export function HeroFigure() {
   return (
     <>
-      <YearFigure amount={rtmYear(defaultPatients)} />
-      <p style={delay(180)} className={`${type.lead} mt-4 motion-safe:animate-rise`}>{`from reviewing ${defaultPatients} patients’ home exercise`}</p>
+      <p aria-live="polite" style={{ animationDelay: "120ms" }} className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1 motion-safe:animate-rise">
+        <span data-hero-figure className={type.revealFigure}>{formatDollars(rtmYear(patients))}</span>
+        <span className={type.lead}>a year</span>
+      </p>
+      <div style={{ animationDelay: "180ms" }} className="mt-4 w-full max-w-md motion-safe:animate-rise">
+        <p className={type.lead}>
+          from reviewing <span className="font-medium text-navy tabular-nums">{patients}</span> patients’ home exercise
+        </p>
+        <Slider
+          aria-label="Patients whose home exercise the clinic reviews"
+          className="mt-4"
+          value={patients}
+          onChange={(next: number | number[]) => setPatients(Array.isArray(next) ? next[0] : next)}
+          minValue={patientRange.min}
+          maxValue={patientRange.max}
+          step={patientRange.step}
+        >
+          <Slider.Track className="data-[fill-start=true]:border-s-blue">
+            <Slider.Fill className="bg-blue" />
+            <Slider.Thumb className="bg-blue after:bg-white" />
+          </Slider.Track>
+        </Slider>
+      </div>
     </>
-  );
-}
-
-export function HeroActions({ className = "", style }: { className?: string; style?: CSSProperties }) {
-  return (
-    <div data-header-cta style={style} className={`flex w-full max-w-sm flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row ${className}`}>
-      <ButtonLink href={demoHref} variant="primary">Book a demo</ButtonLink>
-      <ButtonLink href="/product" variant="secondary">See the product</ButtonLink>
-    </div>
-  );
-}
-
-// The source of the figure. A version that shows footage puts a note about it first.
-export function HeroFinePrint({ className = "", style, note }: { className?: string; style?: CSSProperties; note?: string }) {
-  return (
-    <p style={style} className={`${type.caption} max-w-3xl text-pretty text-mute ${className}`}>
-      {note ? `${note} ` : null}The figure uses the 2026 Medicare national average for remote therapeutic monitoring, codes 98977 and 98980, before any costs. Each payer sets its own rate.{" "}
-      <Link href="/revenue#calculator" className={`rounded-sm font-medium whitespace-nowrap text-navy underline underline-offset-2 ${focusRing}`}>
-        Open the revenue calculator
-      </Link>
-    </p>
   );
 }

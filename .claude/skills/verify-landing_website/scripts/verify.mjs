@@ -303,7 +303,7 @@ async function checkSite(browser, baseUrl) {
       expect((await page.locator(`footer a[href="${href}"]`).count()) > 0, `footer has no link to ${href}`);
     }
 
-    // The home hero: the figure for 100 patients, and the line under it as plain text, with no radio and no text input.
+    // The home hero: the figure for 100 patients, the line under it, no radio and no text input, and one patient slider that drives both.
     const hero = page.locator("main [data-hero-reveal]");
     const figure = hero.locator("[data-hero-figure]");
     const initial = squash(await figure.textContent());
@@ -312,8 +312,22 @@ async function checkSite(browser, baseUrl) {
     expect(line === 1, `the hero on / shows "from reviewing 100 patients’ home exercise" ${line} times, not once`);
     const radios = await hero.locator('[role="radio"], [role="radiogroup"], input[type="radio"]').count();
     expect(radios === 0, `the hero on / holds ${radios} radio element(s), not 0`);
-    const textInputs = await hero.locator('input:not([type="hidden"]), textarea, [role="textbox"], [role="spinbutton"]').count();
+    const textInputs = await hero.locator('input:not([type="hidden"]):not([type="range"]), textarea, [role="textbox"], [role="spinbutton"]').count();
     expect(textInputs === 0, `the hero on / holds ${textInputs} text input(s), not 0`);
+    const patients = hero.locator('input[type="range"]');
+    const patientSliders = await patients.count();
+    expect(patientSliders === 1, `the hero on / holds ${patientSliders} patient slider(s), not 1`);
+    if (patientSliders === 1) {
+      // One step is 10 patients, and Home is the 10-patient minimum: patients × $94 × 12.
+      for (const [key, count, amount] of [["ArrowRight", 110, "$124,080"], ["Home", 10, "$11,280"]]) {
+        await patients.focus();
+        await page.keyboard.press(key);
+        const shown = squash(await figure.textContent());
+        expect(shown === amount, `hero figure reads ${JSON.stringify(shown)} after ${key} on the patient slider, not ${amount}`);
+        const moved = await hero.getByText(`from reviewing ${count} patients’ home exercise`, { exact: true }).count();
+        expect(moved === 1, `the hero line does not read ${count} patients after ${key} on the patient slider`);
+      }
+    }
 
     // Home and /product play the sharp desktop review cut, not the phone cut or an older 1x file.
     for (const route of ["/", "/product"]) {

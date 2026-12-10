@@ -68,7 +68,7 @@ It then checks the site-wide claims once, at desktop size with reduced motion, e
 | Header nav | The `Primary navigation` links are not exactly Product, Revenue, Getting Started, Resources, Company and SafeSock, in that order and to their own routes |
 | Footer links | The footer has no link to `/safesock` or to `/revenue` |
 | SafeSock page | `GET /safesock` answers anything other than 200 |
-| Hero figure | `[data-hero-figure]` on `/` does not read `$112,800` on load (100 patients), the line "from reviewing 100 patients’ home exercise" is not there exactly once, or the hero holds a radio or a text input |
+| Hero figure | `[data-hero-figure]` on `/` does not read `$112,800` on load (100 patients), the line "from reviewing 100 patients’ home exercise" is not there exactly once, the hero holds a radio or a text input, the hero does not hold exactly one patient slider, or the figure and the line do not read `$124,080` and 110 patients after ArrowRight and `$11,280` and 10 patients after Home |
 | Reveal hero | The hero on `/` does not have exactly one `role="slider"`, or once the divider rests, a screenshot of its canvas is blank or the mean colour of a band just left of the divider matches the band just right of it (no channel more than 4 apart) |
 | Product figures | On `/product`, the first `span` in a `p` in `#how-a-video-is-read` does not read 18,439 (`SURFACE_FIGURE`), the `dd` figures in its `dl` are not 43, 5,952 and 18,281 (`MEASURED_FIGURES`), or `<main>` holds an `ol` |
 | Review video | The `PT app exercise review` video on `/` or `/product` does not report `videoWidth` 2236 once its metadata loads |
