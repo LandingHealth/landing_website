@@ -8,7 +8,7 @@ import Sheet from "@/components/ui/Sheet";
 export const metadata: Metadata = {
   title: "Revenue | Landing",
   description:
-    "How Landing adds revenue to a clinic. Estimate monthly remote therapeutic monitoring revenue in recovery and a paid home exercise program after discharge, from numbers you enter.",
+    "How Landing adds revenue to a clinic. The calculator estimates monthly remote therapeutic monitoring revenue in recovery and revenue from a paid home exercise program after discharge, from numbers the clinic enters.",
 };
 
 export default function RevenuePage() {
@@ -19,7 +19,7 @@ export default function RevenuePage() {
           as="h1"
           align="center"
           title="How Landing adds revenue to your clinic"
-          lead="Monitoring patients in recovery, and a paid program after discharge."
+          lead="A clinic gets paid for monitoring patients in recovery and for a monthly program after discharge."
         />
         <div className="mt-14 w-full lg:mt-20">
           <RevenueTimeline />

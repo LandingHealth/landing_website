@@ -10,7 +10,7 @@ export const navigation: ReadonlyArray<{ label: string; href: string }> = [
 export const demoHref = "https://calendly.com/landinghealth";
 export const flyerHref = "/landing-clinic-flyer.pdf";
 
-export const demo = { heading: "Monitor home exercise and get paid for it in one system" } as const;
+export const demo = { heading: "Monitor home exercise and get paid for the monitoring in one system" } as const;
 
 export const ehrNames = ["Jane", "WebPT", "Prompt", "Raintree"] as const;
 

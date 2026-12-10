@@ -16,10 +16,10 @@ export const metadata: Metadata = {
 const before = [{ title: "Your PTs’ names and emails" }, { title: "Your patients’ details" }, { title: "A browser" }] as const;
 
 const alongside = [
-  { title: "Home Program Summary", body: "The prescribed home exercise program and adherence from the patient’s sessions." },
+  { title: "Home Program Summary", body: "A summary of the prescribed home exercise program and the patient’s adherence across sessions." },
   { title: "Evaluation", body: "Your clinic measurements next to the camera readings." },
-  { title: "Runs in your browser", body: "Landing opens next to your EHR. Patients record in the patient app on their phone." },
-  { title: "Your workflow stays put", body: "Notes, billing, and scheduling stay in your EHR." },
+  { title: "Landing runs in the browser", body: "Landing opens next to the clinic’s EHR. Patients record their sessions in the patient app on their phone." },
+  { title: "Your workflow stays put", body: "Notes, billing, and scheduling stay in the clinic’s EHR." },
 ] as const;
 
 type Step = { title: string; visual: ReactNode };
@@ -51,7 +51,7 @@ export default function GettingStartedPage() {
           as="h1"
           align="center"
           title="Start using Landing at your clinic"
-          lead="Three steps, about 15 minutes, and we do the first one for you."
+          lead="Setup takes three steps and about 15 minutes, and Landing does the first step for the clinic."
         />
         <div data-header-cta className="mt-10 flex justify-center">
           <ButtonLink href={demoHref} variant="primary">Book a setup demo</ButtonLink>
@@ -83,7 +83,7 @@ export default function GettingStartedPage() {
             align="left"
             onDark
             title="Landing works alongside your EHR"
-            lead={`Patient data moves seamlessly into the EHR you already use, so it stays your system of record. Works with ${ehrNames.join(", ")} and more.`}
+            lead={`Patient data moves seamlessly into the clinic’s existing EHR, so the EHR stays the system of record. Landing works with ${ehrNames.join(", ")} and more.`}
           />
           <ul className="divide-y divide-white/25">
             {alongside.map(({ title, body }) => (

@@ -118,7 +118,7 @@ export default function SecuritySection() {
           as="h1"
           align="center"
           title="How Landing protects patient data"
-          lead="Landing is in its pilot stage. These controls run in our current environment, and our production environment is built to the same or stricter settings."
+          lead="Landing is in its pilot stage. The controls on this page run in Landing’s current environment, and Landing’s production environment is built to the same or stricter settings."
         />
       </section>
 

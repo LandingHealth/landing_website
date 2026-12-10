@@ -18,7 +18,7 @@ export const revenueInputs = {
   recoveryPatients: { label: "Patients using Landing in recovery", short: "patients", min: 1, max: 500, step: 1, default: 40, format: count.format },
   monitoringPerPatient: { label: "Reimbursement per patient each month", short: "per patient each month", min: 0, max: 300, step: 1, default: 100, format: formatDollars },
   programPatients: { label: "Patients on your program after discharge", short: "patients", min: 1, max: 500, step: 1, default: 40, format: count.format },
-  programFee: { label: "Monthly program fee per patient", short: "fee per patient", min: 25, max: 1000, step: 1, default: 100, format: formatDollars },
+  programFee: { label: "Monthly program fee per patient", short: "fee per patient each month", min: 25, max: 1000, step: 1, default: 100, format: formatDollars },
   homePatients: { label: "Patients you monitor at home", short: "patients", min: 1, max: 500, step: 1, default: 40, format: count.format },
   rtmPerPatient: { label: "RTM payment per patient each month", short: "per patient each month", min: 0, max: 300, step: 1, default: 100, format: formatDollars },
 } as const satisfies Record<string, InputSpec>;

@@ -5,11 +5,11 @@ import { focusRing, type } from "@/lib/site";
 const samplePdf = "/samples/landing-home-program-summary-sample.pdf";
 
 const holds = [
-  "Exercises completed of assigned",
+  "Exercises completed out of exercises assigned",
   "Days with exercise",
   "Pain and soreness from check-ins",
-  "Events for PT attention, with their source",
-  "Each exercise’s dose and changes",
+  "Events that need PT attention, each with its source",
+  "Each exercise’s dose and dose changes",
   "A log of every session",
 ] as const;
 
@@ -25,7 +25,7 @@ export default function Documentation() {
         <div>
           <h2 className={type.h3}>Documentation</h2>
           <p className={`${type.body} mt-3 text-pretty`}>
-            Landing exports a Home Program Summary for each patient as a PDF, ready to attach to the chart in your EHR.
+            Landing exports a Home Program Summary for each patient as a PDF, ready to attach to the chart in the clinic’s EHR.
           </p>
           <ul className={`${type.body} mt-6 divide-y divide-hair border-y border-hair text-balance`}>
             {holds.map((line) => (
@@ -60,7 +60,7 @@ export default function Documentation() {
               />
             </a>
           </div>
-          <figcaption className={`${type.caption} mt-4 text-slate`}>Sample with made-up patient data.</figcaption>
+          <figcaption className={`${type.caption} mt-4 text-slate`}>A sample summary with made-up patient data.</figcaption>
         </figure>
       </div>
     </Sheet>

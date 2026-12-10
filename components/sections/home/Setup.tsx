@@ -2,7 +2,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
 import { ehrNames, focusRing, type } from "@/lib/site";
 
-const steps = ["We set up your clinic", "You add your patients", "You start reviewing"] as const;
+const steps = ["Landing sets up the clinic", "The clinic adds its patients", "PTs review home exercise videos"] as const;
 
 // From sm the steps sit at equal thirds on one blue line that runs the full content width. On phones the line turns vertical, because three columns do not fit the step names.
 export default function Setup() {
@@ -31,7 +31,7 @@ export default function Setup() {
 
       <div className="mt-12 flex flex-col gap-6 border-t border-hair pt-6 sm:flex-row sm:items-baseline sm:justify-between lg:mt-16">
         <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-          <p className={type.lead}>Landing works alongside your EHR</p>
+          <p className={type.lead}>Landing works alongside the clinic’s EHR</p>
           <ul className={`${type.lead} flex flex-wrap gap-x-5 gap-y-1 font-medium`}>
             {ehrNames.map((name) => (
               <li key={name}>{name}</li>

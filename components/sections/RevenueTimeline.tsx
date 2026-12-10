@@ -17,11 +17,11 @@ const phases: readonly Phase[] = [
     start: "First visit",
     body: (
       <>
-        Where the patient qualifies, your review of their home exercise is paid as remote therapeutic monitoring, about{" "}
+        Where a patient qualifies, the PT’s review of that patient’s home exercise is paid as remote therapeutic monitoring, about{" "}
         <a href="#rtm-rates" className={`rounded-sm font-medium text-navy underline underline-offset-4 ${focusRing}`}>
           {formatDollars(typicalRtmMonth)}
         </a>{" "}
-        a month.
+        per patient each month.
       </>
     ),
     span: "bg-blue",
@@ -30,7 +30,7 @@ const phases: readonly Phase[] = [
   {
     title: "After discharge",
     start: "Discharge",
-    body: "Patients stay on your clinic’s monthly home exercise program. You set the fee.",
+    body: "Patients stay on the clinic’s monthly home exercise program. The clinic sets the fee.",
     span: "bg-orange",
     months: [0.2, 0.4, 0.6, 0.8],
     arrow: true,
