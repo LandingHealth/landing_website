@@ -7,7 +7,6 @@ import HowAVideoIsRead from "@/components/sections/product/HowAVideoIsRead";
 import MovedSections from "@/components/sections/product/MovedSections";
 import CtaSheet from "@/components/ui/CtaSheet";
 import FeatureTour, { type Feature } from "@/components/ui/FeatureTour";
-import NumberedRows from "@/components/ui/NumberedRows";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
 import { demoHref } from "@/lib/site";
@@ -17,12 +16,6 @@ export const metadata: Metadata = {
   description:
     "See how Landing works between visits. Patients record home exercise, PTs review flagged moments, and the next visit starts with a brief.",
 };
-
-const workflow = [
-  { title: "At home", body: "Patients follow the exercise plan you assign and film each set." },
-  { title: "In your review queue", body: "You see what Landing flagged, check it, and reply to the patient." },
-  { title: "Before the visit", body: "Landing brings the patient’s sessions and history into one brief." },
-] as const;
 
 // Home links to these ids, so keep them stable.
 const features: readonly Feature[] = [
@@ -35,7 +28,7 @@ const features: readonly Feature[] = [
   {
     id: "pt-review",
     menuLabel: "PT review",
-    title: "PT review that starts with the flags",
+    title: "The PT’s review starts at Landing’s flags",
     demo: <DemoVideo name="exerciseReview" caption="The Landing PT app, recorded with test data." />,
   },
   {
@@ -60,15 +53,9 @@ export default function ProductPage() {
           <ButtonLink href={demoHref} variant="primary">Book a demo</ButtonLink>
           <ButtonLink href="/getting-started" variant="secondary">See how setup works</ButtonLink>
         </div>
-        <NumberedRows items={workflow} heading="h2" className="mt-16 w-full lg:mt-20" />
       </Sheet>
 
       <Sheet tone="sky" round="top">
-        <SectionHeading
-          align="center"
-          title="One loop between visits"
-          className="mb-12 lg:mb-16"
-        />
         <FeatureTour features={features} label="Product features" />
       </Sheet>
 

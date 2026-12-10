@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Awards from "@/components/sections/home/Awards";
-import HeroFigurePreview from "@/components/sections/home/HeroFigurePreview";
+import HeroReveal from "@/components/sections/home/HeroReveal";
 import Setup from "@/components/sections/home/Setup";
 import { DemoClip } from "@/components/sections/product/DemoVideo";
 import CtaSheet from "@/components/ui/CtaSheet";
@@ -17,9 +17,9 @@ const row = "grid items-center gap-6 lg:grid-cols-4 lg:gap-x-10";
 const textLink = `rounded-sm font-medium text-navy underline-offset-4 hover:underline ${focusRing}`;
 
 const sessionRows: readonly { title: string; figure?: Figure }[] = [
-  { title: "Finds the body in each video", figure: bodySurface },
-  { title: "Counts the reps and measures the joints", figure: bodyMeasures },
-  { title: "Flags the moment for your review" },
+  { title: "Landing finds the body in each video", figure: bodySurface },
+  { title: "Landing counts the reps and measures the joints", figure: bodyMeasures },
+  { title: "Landing flags each possible mistake for the PT to review" },
 ];
 
 export default function Home() {
@@ -27,29 +27,29 @@ export default function Home() {
     <main className="overflow-x-clip">
       <section className="pt-12 pb-16 sm:pt-16 lg:pb-20">
         <div className={container}>
-          <HeroFigurePreview />
+          <HeroReveal />
         </div>
       </section>
 
       <Sheet tone="sky" round="top">
-        <SectionHeading align="center" title="How Landing reads a home session." />
+        <SectionHeading align="center" title="How Landing analyzes a home exercise video." />
         <div className="mt-12 grid items-center gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-x-12">
           <figure className="lg:col-span-7">
             <LoopVideo {...meshLoop} className="block aspect-video h-auto w-full rounded-xl bg-navy" />
             <figcaption className={`${type.caption} mt-3 text-slate`}>A test recording by Landing staff, not a patient.</figcaption>
           </figure>
           <div className="lg:col-span-5">
-            <ul className="divide-y divide-hair">
+            <ul className="grid gap-y-10">
               {sessionRows.map(({ title, figure }) => (
-                <li key={title} className="flex items-end justify-between gap-6 py-7 first:pt-0">
+                <li key={title} className="flex items-end justify-between gap-6">
                   <h3 className={`${type.h3} max-w-64 text-pretty`}>{title}</h3>
                   {figure && <RowFigure figure={figure} className="shrink-0 text-right" />}
                 </li>
               ))}
             </ul>
-            <p className="border-t border-hair pt-6">
+            <p className="mt-10">
               <a href="/product#how-a-video-is-read" className={textLink}>
-                See every step <span aria-hidden>→</span>
+                See what Landing measures <span aria-hidden>→</span>
               </a>
             </p>
           </div>
@@ -58,7 +58,7 @@ export default function Home() {
 
       <Sheet tone="white" round="top">
         <div className={row}>
-          <h2 className={`${type.h3} text-center`}>PT review that starts with the flags</h2>
+          <h2 className={`${type.h3} text-center`}>The PT’s review starts at Landing’s flags</h2>
           <div className="lg:col-span-3">
             <DemoClip name="exerciseReview" />
           </div>
@@ -91,7 +91,7 @@ export default function Home() {
                 className="w-full"
               />
               <figcaption className={`${type.label} absolute right-4 bottom-4 text-mute sm:right-5 sm:bottom-5`}>
-                Concept render
+                Concept render of SafeSock
               </figcaption>
             </figure>
           </div>

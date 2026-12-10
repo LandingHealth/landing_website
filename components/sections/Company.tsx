@@ -1,127 +1,55 @@
-import Image from "next/image";
-import { awards } from "@/components/sections/home/Awards";
+import Awards from "@/components/sections/home/Awards";
 import ButtonLink from "@/components/ButtonLink";
-import DarkCard from "@/components/ui/DarkCard";
-import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
-import { safesock } from "@/lib/safesock";
-import { contactEmail, contactHref, container, type } from "@/lib/site";
+import { contactHref, container, type } from "@/lib/site";
 
 const principles = [
-  {
-    title: "Care continues between visits.",
-    body: "Patients spend 98.8% of their week outside the clinic. Recovery happens there, so that is where Landing works.",
-  },
-  {
-    title: "The PT makes the clinical calls.",
-    body: "Landing flags the moments that may need attention. The PT interprets every flag and decides what the patient needs.",
-  },
-  {
-    title: "Software takes the routine work.",
-    body: "Landing prepares the brief before each visit and points the PT to the reps worth watching, instead of every minute of every video.",
-  },
-  {
-    title: "Measure what happens at home.",
-    body: "Today the PT learns what happened from what the patient remembers. We want a record from home instead.",
-  },
+  "Care continues between visits.",
+  "The PT makes the clinical calls.",
+  "Software takes the routine work.",
+  "Measure what happens at home.",
 ] as const;
-
-const building = [
-  {
-    title: "Home exercise a PT can see",
-    body: "Patients record their sets at home, and Landing flags moments for the PT to check.",
-  },
-  {
-    title: "Visits that start with context",
-    body: "A brief before each visit, written from recent sessions and the PT’s notes.",
-  },
-  {
-    title: "SafeSock",
-    body: `${safesock.purpose} ${safesock.status}`,
-  },
-] as const;
-
-// Equal visual weight: a wide wordmark gets less height than a square seal, and nothing outgrows its cell.
-function logoSize(aspectRatio: number) {
-  const height = Math.min(56, Math.max(24, Math.round(68 / Math.sqrt(aspectRatio))));
-  const width = Math.min(150, Math.round(height * aspectRatio));
-  return { width, height: Math.round(width / aspectRatio) };
-}
 
 const doors = [
-  {
-    title: "Help build it.",
-    body: "We’re hiring for operations, sales, engineering and research. Every role is remote.",
-    href: "/careers",
-    action: "See open roles",
-  },
-  {
-    title: "Talk to the team.",
-    body: `Questions about Landing, a security review, or working with us. Write to ${contactEmail}.`,
-    href: contactHref,
-    action: "Email the team",
-  },
+  { title: "Landing is hiring for remote roles.", href: "/careers", action: "See open roles" },
+  { title: "The Landing team answers questions by email.", href: contactHref, action: "Email the team" },
 ] as const;
 
+// The about page: the mission, four ideas in large type, the awards row and two links. It carries no rules and no body
+// paragraphs under the ideas, because the product pages already explain each one.
 export default function CompanySection() {
   return (
     <>
       <section className={`${container} pt-16 pb-16 sm:pt-24 lg:pt-28 lg:pb-24`}>
         <h1 className={`${type.h1} max-w-5xl`}>We’re building the between‑visit layer for physical therapy.</h1>
-        <div className="mt-12 grid gap-8 border-t-2 border-navy pt-8 lg:mt-16 lg:grid-cols-4 lg:gap-x-10">
-          <p className={`${type.lead} max-w-2xl text-pretty lg:col-span-2`}>
-            Our goal is better outcomes from care that adjusts between visits, with less work for the people who deliver it.
-          </p>
-        </div>
+        <p className={`${type.lead} mt-8 max-w-2xl text-pretty`}>
+          Our goal is better outcomes from care that adjusts between visits, with less work for the people who deliver it.
+        </p>
       </section>
 
       <Sheet tone="sky" round="top">
-        <SectionHeading align="split" title="Four ideas shape every part of Landing." />
-        <ol className="mt-12 grid border-t border-hair md:grid-cols-2 lg:mt-16">
-          {principles.map(({ title, body }) => (
-            <li
-              key={title}
-              data-reveal
-              className="flex flex-col gap-4 border-b border-hair py-10 md:px-10 md:odd:border-r md:odd:pl-0 md:even:pr-0 lg:py-14"
-            >
-              <h3 className={type.h2}>{title}</h3>
-              <p className={type.body}>{body}</p>
+        <h2 className={type.lead}>Four ideas shape every part of Landing.</h2>
+        <ol className="mt-10 grid gap-x-16 gap-y-8 md:grid-cols-2 lg:mt-12 lg:gap-y-12">
+          {principles.map((title) => (
+            <li key={title} data-reveal className={type.h2}>
+              {title}
             </li>
           ))}
         </ol>
       </Sheet>
 
-      <div className="bg-sky-soft">
-        <div className={`${container} pb-16 lg:pb-20`}>
-          <DarkCard
-            title="Care that keeps going after the visit ends."
-            items={building}
-            action={{ label: "See the product", href: "/product" }}
-          />
-        </div>
-      </div>
-
       <Sheet tone="white" round="top">
-        <SectionHeading align="split" title="Awarded by universities, programs and funders." />
-        <ul className="mt-12 grid grid-cols-2 border-t border-l border-hair sm:grid-cols-3 lg:mt-16 lg:grid-cols-7">
-          {awards.map(({ name, src, aspectRatio }) => {
-            const { width, height } = logoSize(aspectRatio);
-            return (
-              <li key={name} className="flex aspect-[3/2] items-center justify-center border-r border-b border-hair p-4">
-                <Image src={src} alt={name} width={width} height={height} loading="eager" className="max-w-full object-contain grayscale" />
-              </li>
-            );
-          })}
-        </ul>
+        <Awards />
       </Sheet>
 
       <section className={`${container} pb-16 lg:pb-20`}>
         <ul className="grid gap-4 md:grid-cols-2 lg:gap-10">
-          {doors.map(({ title, body, href, action }) => (
+          {doors.map(({ title, href, action }) => (
             <li key={href} className="flex flex-col items-start rounded-3xl bg-sky-soft p-8 max-sm:rounded-2xl sm:p-12">
-              <h2 className={type.h2}>{title}</h2>
-              <p className={`${type.body} mt-3 break-words`}>{body}</p>
-              <ButtonLink href={href} variant="primary" className="mt-8">{action}</ButtonLink>
+              <h2 className={type.h3}>{title}</h2>
+              <ButtonLink href={href} variant="primary" className="mt-6">
+                {action}
+              </ButtonLink>
             </li>
           ))}
         </ul>
