@@ -370,8 +370,9 @@ async function checkSite(browser, baseUrl) {
     await context.close();
   }
 
-  // The reveal panel needs motion on, so it gets its own context. 1.5 s after load, the canvas must
-  // show a picture on both sides of the divider, and the two sides must differ.
+  // The reveal panel needs motion on, so it gets its own context. Once the automatic move has ended,
+  // the panel must show a picture on both sides of the divider, and the two sides must differ. The
+  // canvas draws through WebGL and keeps no readable buffer, so the check reads a screenshot of it.
   const motion = await browser.newContext(VIEWPORTS.desktop);
   try {
     const reveal = await motion.newPage();
@@ -381,35 +382,59 @@ async function checkSite(browser, baseUrl) {
     const sliders = await slider.count();
     expect(sliders === 1, `/ has ${sliders} role="slider" elements in the hero, not 1`);
     await reveal.waitForTimeout(1500);
-    const sides = await reveal.evaluate(() => {
-      const canvas = document.querySelector("main [data-hero-reveal] canvas");
-      const split = Number(document.querySelector('main [data-hero-reveal] [role="slider"]')?.getAttribute("aria-valuenow"));
-      if (!canvas?.width || !canvas.height) return { split, size: 0 };
-      const { width, height } = canvas;
-      const data = canvas.getContext("2d").getImageData(0, 0, width, height).data;
-      // Mean colour of a band of columns, over the middle half of the rows.
-      const mean = (from, to) => {
-        const sum = [0, 0, 0];
-        let n = 0;
-        for (let y = Math.floor(height / 4); y < (height * 3) / 4; y += 2) {
-          for (let x = Math.max(0, from); x < Math.min(width, to); x += 2) {
-            const i = (y * width + x) * 4;
-            sum[0] += data[i];
-            sum[1] += data[i + 1];
-            sum[2] += data[i + 2];
-            n++;
+    const readSplit = () => slider.first().getAttribute("aria-valuenow").then(Number);
+    let split = await readSplit();
+    for (let tries = 0; tries < 30; tries += 1) {
+      await reveal.waitForTimeout(200);
+      const next = await readSplit();
+      if (next === split) break;
+      split = next;
+    }
+    const shot = await reveal.locator("main [data-hero-reveal] canvas").screenshot({ type: "png" });
+    const sides = await reveal.evaluate(
+      async ({ png, split }) => {
+        const bytes = Uint8Array.from(atob(png), (char) => char.charCodeAt(0));
+        const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
+        const { width, height } = bitmap;
+        if (!width || !height) return { split, size: 0 };
+        const probe = document.createElement("canvas");
+        probe.width = width;
+        probe.height = height;
+        const context = probe.getContext("2d");
+        context.drawImage(bitmap, 0, 0);
+        const data = context.getImageData(0, 0, width, height).data;
+        // The handle sits on the divider at mid height, so the rows around the middle are left out.
+        const rows = [];
+        for (let y = Math.floor(height / 4); y < (height * 3) / 4; y += 2) if (Math.abs(y / height - 0.5) > 0.07) rows.push(y);
+        let low = 255;
+        let high = 0;
+        // Mean colour of a band of columns over those rows.
+        const mean = (from, to) => {
+          const sum = [0, 0, 0];
+          let n = 0;
+          for (const y of rows) {
+            for (let x = Math.max(0, from); x < Math.min(width, to); x += 2) {
+              const i = (y * width + x) * 4;
+              sum[0] += data[i];
+              sum[1] += data[i + 1];
+              sum[2] += data[i + 2];
+              low = Math.min(low, data[i], data[i + 1], data[i + 2]);
+              high = Math.max(high, data[i], data[i + 1], data[i + 2]);
+              n++;
+            }
           }
-        }
-        return n ? sum.map((v) => Math.round(v / n)) : null;
-      };
-      const at = Math.round((width * split) / 100);
-      const band = Math.round(width * 0.08);
-      let lit = 0;
-      for (let i = 0; i < data.length; i += 4 * 101) if (data[i + 3] > 0 && data[i] + data[i + 1] + data[i + 2] > 0) lit++;
-      return { split, size: width * height, lit, left: mean(at - band - 4, at - 4), right: mean(at + 4, at + band + 4) };
-    });
+          return n ? sum.map((v) => Math.round(v / n)) : null;
+        };
+        const at = Math.round((width * split) / 100);
+        const band = Math.round(width * 0.08);
+        const left = mean(at - band - 6, at - 6);
+        const right = mean(at + 6, at + band + 6);
+        return { split, size: width * height, spread: high - low, left, right };
+      },
+      { png: shot.toString("base64"), split },
+    );
     const differ = sides.left && sides.right && sides.left.some((v, i) => Math.abs(v - sides.right[i]) > 4);
-    expect(sides.size > 0 && sides.lit > 0, `/ reveal canvas is blank 1.5 s after load: ${JSON.stringify(sides)}`);
+    expect(sides.size > 0 && sides.spread > 8, `/ reveal canvas is blank once the divider rests: ${JSON.stringify(sides)}`);
     expect(Boolean(differ), `/ reveal canvas sides do not differ at split ${sides.split}: left ${JSON.stringify(sides.left)}, right ${JSON.stringify(sides.right)}`);
   } catch (error) {
     findings.push(`harness: reveal ${error.message.split("\n")[0]}`);
