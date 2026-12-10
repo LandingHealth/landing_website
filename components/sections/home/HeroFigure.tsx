@@ -14,9 +14,10 @@ const patientRange = { min: 10, max: 500, step: 10, start: 100 } as const;
 const figure = `${type.revealFigure} text-[length:min(clamp(4rem,1.6rem+4.9vw,6rem),21.5cqw_-_1rem)]!`;
 
 // The slider is a thin navy line with a white knob. The track stays 32px tall, so a press near the line still moves the knob.
-// The track's 10px side borders keep the knob inside the ends of the line. `before` draws the whole line, and `after` fills the 10px left of the knob's lowest position.
+// HeroUI insets the knob with side borders that turn the accent color when the fill reaches an end, so the track has no border here.
+// Its 10px side margins keep the knob inside the ends of the line. `before` draws the whole line, and `after` fills the 10px left of the knob's lowest position.
 const track =
-  "h-8 border-x-[10px] bg-transparent data-[fill-start=true]:border-s-transparent before:absolute before:-inset-x-2.5 before:top-1/2 before:h-1 before:-translate-y-1/2 before:rounded-full before:bg-hair after:absolute after:top-1/2 after:-left-2.5 after:h-1 after:w-2.5 after:-translate-y-1/2 after:rounded-l-full after:bg-navy";
+  "mx-2.5 h-8 w-auto rounded-none border-0 bg-transparent before:absolute before:-inset-x-2.5 before:top-1/2 before:h-1 before:-translate-y-1/2 before:rounded-full before:bg-hair after:absolute after:top-1/2 after:-left-2.5 after:h-1 after:w-2.5 after:-translate-y-1/2 after:rounded-l-full after:bg-navy";
 const fill = "top-1/2 h-1 -translate-y-1/2 bg-navy";
 const thumb = "w-6 bg-transparent after:size-5 after:rounded-full after:border-2 after:border-navy after:bg-white after:shadow-none";
 

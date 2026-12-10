@@ -335,6 +335,12 @@ async function checkSite(browser, baseUrl) {
         expect(moved === 1, `the hero line does not read ${count} patients after ${key} on the patient slider`);
         const top = await sliderTop();
         expect(top === restingTop, `the patient slider moves from ${restingTop}px to ${top}px down the page after ${key} in a 1024px window`);
+        // HeroUI paints the track's side borders orange when the fill reaches an end, so the track must have none.
+        const borders = await hero.locator('[data-slot="slider-track"]').evaluate((track) => {
+          const style = getComputedStyle(track);
+          return `${style.borderLeftWidth} ${style.borderRightWidth}`;
+        });
+        expect(borders === "0px 0px", `the patient slider's track has side borders (${borders}) after ${key}, which turn orange at the ends`);
       }
       await page.setViewportSize(VIEWPORTS.desktop.viewport);
     }
