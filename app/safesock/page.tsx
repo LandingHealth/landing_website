@@ -3,7 +3,7 @@ import Image from "next/image";
 import ButtonLink from "@/components/ButtonLink";
 import LoadingChart from "@/components/sections/safesock/LoadingChart";
 import MeasuresCard from "@/components/sections/safesock/MeasuresCard";
-import NumberedRows from "@/components/ui/NumberedRows";
+import PressureMap from "@/components/sections/safesock/PressureMap";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
 import { safesock } from "@/lib/safesock";
@@ -38,7 +38,7 @@ export default function SafeSockPage() {
             className="w-full"
           />
           <figcaption className={`${type.label} absolute right-4 bottom-4 text-mute sm:right-5 sm:bottom-5`}>
-            Concept render
+            Concept render of SafeSock
           </figcaption>
         </figure>
       </section>
@@ -50,11 +50,11 @@ export default function SafeSockPage() {
       </Sheet>
 
       <Sheet tone="white" round="top" id="workflow">
-        <SectionHeading title="How it would help you review loading." />
+        <SectionHeading title="How SafeSock would help a PT review loading." />
         <div className="mt-12 lg:mt-16">
           <LoadingChart />
         </div>
-        <NumberedRows items={safesock.steps} reveal="fade" className="mt-12" />
+        <PressureMap className="mt-16 lg:mt-24" />
       </Sheet>
     </main>
   );

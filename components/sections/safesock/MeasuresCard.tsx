@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { safesock } from "@/lib/safesock";
 import { type } from "@/lib/site";
+import SoleHeat, { HeatKey, heatVars } from "./SoleHeat";
 
 const line = "stroke-white/85";
 const quiet = "stroke-white/40";
@@ -33,31 +34,15 @@ function StepLoads() {
   );
 }
 
-const toes = [
-  [233, 46, 6, 5],
-  [241, 56.5, 6.5, 5.5],
-  [246, 68.5, 7, 6],
-  [247, 81.5, 7.5, 6.5],
-  [241, 97, 10.5, 8.5],
-] as const;
+// A standing foot loads the heel, the ball of the foot and the big toe, with a faint band along the outer midfoot.
+const standing = heatVars({ heel: 0.86, midfoot: 0.2, ball: 1, toes: 0.8 });
 
-function FootPath() {
+// The upright sole turned on its side, heel on the left, scaled to the card's 280 by 150 drawings.
+function FootHeat() {
   return (
-    <>
-      <path
-        d="M40 75C40 54 60 46 82 49C108 53 128 57 152 51C176 45 206 40 221 52C233 62 235 86 226 98C214 111 186 110 160 103C136 97 118 92 100 96C84 100 70 103 58 99C46 95 40 87 40 75Z"
-        fill="none"
-        className={line}
-        strokeWidth={1.75}
-        strokeLinejoin="round"
-      />
-      {toes.map(([cx, cy, rx, ry]) => (
-        <ellipse key={cy} cx={cx} cy={cy} rx={rx} ry={ry} fill="none" className={line} strokeWidth={1.75} />
-      ))}
-      <path d="M64 76C102 80 150 68 186 74S214 84 222 88" fill="none" className="stroke-orange" strokeWidth={2.25} strokeLinecap="round" strokeDasharray="1 9" />
-      <circle cx={64} cy={76} r={5} className="fill-navy stroke-orange" strokeWidth={2} />
-      <circle cx={223} cy={88.5} r={5} className="fill-orange" />
-    </>
+    <g transform="translate(252 4) rotate(90) scale(0.7)" style={standing}>
+      <SoleHeat id="measures-sole" />
+    </g>
   );
 }
 
@@ -78,7 +63,7 @@ function WeekStrip() {
   );
 }
 
-const drawings: readonly ReactNode[] = [<StepLoads key="steps" />, <FootPath key="foot" />, <WeekStrip key="weeks" />];
+const drawings: readonly ReactNode[] = [<StepLoads key="steps" />, <FootHeat key="foot" />, <WeekStrip key="weeks" />];
 
 export default function MeasuresCard({ className = "" }: { className?: string }) {
   return (
@@ -87,9 +72,12 @@ export default function MeasuresCard({ className = "" }: { className?: string })
       <ul className="mt-10 grid gap-x-10 gap-y-12 md:grid-cols-3 lg:mt-14">
         {safesock.measures.map(({ title, body }, index) => (
           <li key={title}>
-            <svg viewBox="0 0 280 150" role="img" aria-label={body} className="block h-auto w-full max-w-[20rem]">
-              {drawings[index]}
-            </svg>
+            <div className="relative w-full max-w-[20rem]">
+              <svg viewBox="0 0 280 150" role="img" aria-label={body} className="block h-auto w-full">
+                {drawings[index]}
+              </svg>
+              {index === 1 && <HeatKey className="absolute bottom-0 left-0" />}
+            </div>
             <h3 className={`${type.h3} mt-6`}>{title}</h3>
           </li>
         ))}

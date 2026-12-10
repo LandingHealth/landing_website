@@ -36,9 +36,9 @@ const dayName = (day: number) => (day === today ? "Today" : `Week ${Math.floor(d
 const overCount = progression.days.filter((_, i) => isOver(i)).length;
 
 const readout = [
-  { value: `${phaseOn(today).limit}%`, label: "of body weight is the limit you set for this week", over: false },
-  { value: `${progression.days[today]}%`, label: "was the heaviest step today", over: isOver(today) },
-  { value: `${overCount} of ${progression.days.length}`, label: "days went over the limit", over: false },
+  { value: `${phaseOn(today).limit}%`, label: "of body weight is this week’s limit, set by the PT", over: false },
+  { value: `${progression.days[today]}%`, label: "of body weight on the heaviest step today", over: isOver(today) },
+  { value: `${overCount} of ${progression.days.length}`, label: "days with a step over the limit", over: false },
 ];
 
 const axisText = "text-xs font-medium tabular-nums";
@@ -245,7 +245,7 @@ export default function LoadingChart() {
             <LegendItem label="Heaviest step each day">
               <LineKey kind="peak" />
             </LegendItem>
-            <LegendItem label="The limit you set">
+            <LegendItem label="The PT’s limit">
               <LineKey kind="limit" />
             </LegendItem>
             <LegendItem label="Day over the limit">
