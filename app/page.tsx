@@ -10,11 +10,14 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
 import { type Figure, bodyMeasures, bodySurface, meshLoop } from "@/lib/reading";
 import { safesock } from "@/lib/safesock";
-import { container, focusRing, type } from "@/lib/site";
+import { announcement, container, focusRing, type } from "@/lib/site";
 
 // The review and SafeSock rows copy the step rows on /getting-started: a heading in the first quarter, the visual across the other three.
 const row = "grid items-center gap-6 lg:grid-cols-4 lg:gap-x-10";
 const textLink = `rounded-sm font-medium text-navy underline-offset-4 hover:underline ${focusRing}`;
+
+// The hero fills the first screen under the header (65px) and the announcement bar (40px), so the next sheet starts below the fold.
+const heroHeight = announcement ? "min-h-[calc(100svh-105px)]" : "min-h-[calc(100svh-65px)]";
 
 const sessionRows: readonly { title: string; figure?: Figure }[] = [
   { title: "Landing finds the body in each video", figure: bodySurface },
@@ -25,7 +28,7 @@ const sessionRows: readonly { title: string; figure?: Figure }[] = [
 export default function Home() {
   return (
     <main className="overflow-x-clip">
-      <section className="pt-12 pb-16 sm:pt-16 lg:pb-20">
+      <section className={`flex flex-col justify-center pt-12 pb-16 sm:pt-16 lg:py-12 ${heroHeight}`}>
         <div className={container}>
           <HeroReveal />
         </div>

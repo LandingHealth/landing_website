@@ -10,7 +10,7 @@ const delay = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
 
 export default function HeroReveal() {
   return (
-    <div data-hero-reveal className="grid items-center gap-12 lg:grid-cols-2 lg:gap-x-12">
+    <div data-hero-reveal className="grid items-center gap-12 lg:grid-cols-2 lg:gap-x-16 xl:gap-x-20">
       <div className="flex flex-col items-start">
         <h1 className={`${type.h1} max-w-xl motion-safe:animate-rise`}>Turn home exercise into a new revenue stream</h1>
         <HeroFigure />
@@ -19,9 +19,9 @@ export default function HeroReveal() {
           <ButtonLink href="/product" variant="secondary">See the product</ButtonLink>
         </div>
         {/* The source of the figure. The codes and the payer note sit in the rate table on /revenue. */}
-        <p style={delay(300)} className={`${type.caption} mt-6 text-pretty text-mute motion-safe:animate-rise`}>
-          Medicare pays a 2026 national average of {formatDollars(typicalRtmMonth)} per patient each month.{" "}
-          <Link href="/revenue#calculator" className={`rounded-sm font-medium whitespace-nowrap text-navy underline underline-offset-2 ${focusRing}`}>
+        <p style={delay(300)} className={`${type.caption} mt-6 max-w-md text-pretty text-mute motion-safe:animate-rise`}>
+          Medicare pays a 2026 national average of {formatDollars(typicalRtmMonth)} per patient each month.
+          <Link href="/revenue#calculator" className={`mt-1 block w-fit rounded-sm font-medium text-navy underline underline-offset-2 ${focusRing}`}>
             Open the revenue calculator
           </Link>
         </p>

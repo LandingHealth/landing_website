@@ -303,8 +303,10 @@ async function checkSite(browser, baseUrl) {
       expect((await page.locator(`footer a[href="${href}"]`).count()) > 0, `footer has no link to ${href}`);
     }
 
-    // The home hero: the figure for 100 patients, the line under it, no radio and no text input, and one patient slider that drives both.
+    // The home hero: it fills the first screen, and it holds the figure for 100 patients, the line under it, no radio and no text input, and one patient slider that drives both.
     const hero = page.locator("main [data-hero-reveal]");
+    const [heroBottom, windowHeight] = await hero.evaluate((el) => [Math.round(el.closest("section").getBoundingClientRect().bottom + window.scrollY), window.innerHeight]);
+    expect(heroBottom >= windowHeight, `the hero section on / ends at ${heroBottom}px in a ${windowHeight}px window, so the next section shows on the first screen`);
     const figure = hero.locator("[data-hero-figure]");
     const initial = squash(await figure.textContent());
     expect(initial === "$112,800", `hero figure reads ${JSON.stringify(initial)} on load, not $112,800`);
@@ -318,15 +320,23 @@ async function checkSite(browser, baseUrl) {
     const patientSliders = await patients.count();
     expect(patientSliders === 1, `the hero on / holds ${patientSliders} patient slider(s), not 1`);
     if (patientSliders === 1) {
-      // One step is 10 patients, and Home is the 10-patient minimum: patients × $94 × 12.
-      for (const [key, count, amount] of [["ArrowRight", 110, "$124,080"], ["Home", 10, "$11,280"]]) {
+      // One step is 10 patients, Home is the 10-patient minimum and End is the 500-patient maximum: patients × $94 × 12.
+      // The slider stays at one height in the page while the figure and the count change length. A 1024px window is the
+      // narrowest two-column hero, where a longer figure or count once wrapped and pushed the slider down.
+      await page.setViewportSize({ width: 1024, height: 700 });
+      const sliderTop = () => patients.evaluate((input) => Math.round(input.closest('[data-slot="slider"]').getBoundingClientRect().top + window.scrollY));
+      const restingTop = await sliderTop();
+      for (const [key, count, amount] of [["ArrowRight", 110, "$124,080"], ["Home", 10, "$11,280"], ["End", 500, "$564,000"]]) {
         await patients.focus();
         await page.keyboard.press(key);
         const shown = squash(await figure.textContent());
         expect(shown === amount, `hero figure reads ${JSON.stringify(shown)} after ${key} on the patient slider, not ${amount}`);
         const moved = await hero.getByText(`from reviewing ${count} patients’ home exercise`, { exact: true }).count();
         expect(moved === 1, `the hero line does not read ${count} patients after ${key} on the patient slider`);
+        const top = await sliderTop();
+        expect(top === restingTop, `the patient slider moves from ${restingTop}px to ${top}px down the page after ${key} in a 1024px window`);
       }
+      await page.setViewportSize(VIEWPORTS.desktop.viewport);
     }
 
     // Home and /product play the sharp desktop review cut, not the phone cut or an older 1x file.
