@@ -297,10 +297,10 @@ export default function RevealPanel() {
           <Icon name="chevronLeft" className="-ml-1 size-4 -scale-x-100" />
         </span>
       </div>
-      {/* Two lines each at every width: what the video is, then what it pays. */}
+      {/* Two lines each at every width: what the video is, then what it pays. Below sm the left tag sits in the top corner, because the two do not fit side by side on a phone. */}
       <p
         ref={leftTagRef}
-        className={`${type.label} pointer-events-none absolute bottom-3 left-3 rounded-md bg-navy/80 px-2 py-1 whitespace-nowrap text-white transition-opacity duration-200 ${split < leftTagFrom ? "opacity-0" : ""}`}
+        className={`${type.label} pointer-events-none absolute top-3 left-3 rounded-md sm:top-auto sm:bottom-3 bg-navy/80 px-2 py-1 whitespace-nowrap text-white transition-opacity duration-200 ${split < leftTagFrom ? "opacity-0" : ""}`}
       >
         Home video today <span className="block">pays $0</span>
       </p>
