@@ -9,7 +9,7 @@ export default function Setup() {
   return (
     <Sheet tone="sky" round="top">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-10">
-        <SectionHeading align="left" title="Setting up your clinic." />
+        <SectionHeading align="left" title="Setting up your clinic." lead="The clinic installs no software and buys no new hardware." />
         <p className="flex shrink-0 items-baseline gap-3">
           <span className={type.display}>15</span>
           <span className={type.lead}>minutes</span>

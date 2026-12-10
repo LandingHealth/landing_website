@@ -23,18 +23,21 @@ const features: readonly Feature[] = [
     id: "home-exercise",
     menuLabel: "Home exercise",
     title: "Home exercise patients can follow",
+    body: "Patients open each exercise in a phone or laptop browser, film each set, and rate the pain and the difficulty of the session.",
     demo: <DemoVideo name="exerciseRecording" caption="The Landing patient app, recorded with test data." />,
   },
   {
     id: "pt-review",
     menuLabel: "PT review",
     title: "The PT’s review starts at Landing’s flags",
+    body: "The PT marks each flag correct or incorrect and sends the patient a comment.",
     demo: <DemoVideo name="exerciseReview" caption="The Landing PT app, recorded with test data." />,
   },
   {
     id: "progress",
     menuLabel: "Progress and follow-up",
     title: "Progress and follow-up before the next visit",
+    body: "Before each visit, Landing writes a brief from the patient’s history, recent sessions and the PT’s notes.",
     demo: <ProgressPreview />,
   },
 ];

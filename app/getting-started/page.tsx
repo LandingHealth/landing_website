@@ -18,7 +18,7 @@ const before = [{ title: "Your PTs’ names and emails" }, { title: "Your patien
 const alongside = [
   { title: "Home Program Summary", body: "A summary of the prescribed home exercise program and the patient’s adherence across sessions." },
   { title: "Evaluation", body: "Your clinic measurements next to the camera readings." },
-  { title: "Landing runs in the browser", body: "Landing opens next to the clinic’s EHR. Patients record their sessions in the patient app on their phone." },
+  { title: "Landing runs in the browser", body: "Patients record home exercise on a phone or a laptop. The clinic installs no software and buys no new hardware." },
   { title: "Your workflow stays put", body: "Notes, billing, and scheduling stay in the clinic’s EHR." },
 ] as const;
 
