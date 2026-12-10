@@ -3,7 +3,6 @@ export const navigation: ReadonlyArray<{ label: string; href: string }> = [
   { label: "Revenue", href: "/revenue" },
   { label: "Getting Started", href: "/getting-started" },
   { label: "Resources", href: "/resources" },
-  { label: "Company", href: "/company" },
   { label: "SafeSock", href: "/safesock" },
 ];
 

@@ -65,7 +65,7 @@ It then checks the site-wide claims once, at desktop size with reduced motion, e
 
 | Check | Fails when |
 | --- | --- |
-| Header nav | The `Primary navigation` links are not exactly Product, Revenue, Getting Started, Resources, Company and SafeSock, in that order and to their own routes |
+| Header nav | The `Primary navigation` links are not exactly Product, Revenue, Getting Started, Resources and SafeSock, in that order and to their own routes, or the footer has no link to `/safesock`, `/revenue` or `/company` |
 | Footer links | The footer has no link to `/safesock` or to `/revenue` |
 | SafeSock page | `GET /safesock` answers anything other than 200 |
 | Hero figure | The hero section on `/` ends above the bottom of the 1440 × 900 window, `[data-hero-figure]` on `/` does not read `$112,800` on load (100 patients), the line "from reviewing 100 patients’ home exercise" is not there exactly once, the hero holds a radio or a text input, the hero does not hold exactly one patient slider, the figure and the line do not read `$124,080` and 110 patients after ArrowRight, `$11,280` and 10 patients after Home and `$564,000` and 500 patients after End, the patient slider moves up or down the page after one of those keys in a 1024px window, or the slider's track has a side border, which HeroUI paints orange at the ends |

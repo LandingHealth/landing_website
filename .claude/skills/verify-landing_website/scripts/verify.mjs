@@ -43,7 +43,6 @@ const NAVIGATION = [
   ["Revenue", "/revenue"],
   ["Getting Started", "/getting-started"],
   ["Resources", "/resources"],
-  ["Company", "/company"],
   ["SafeSock", "/safesock"],
 ];
 
@@ -299,7 +298,8 @@ async function checkSite(browser, baseUrl) {
       .evaluateAll((links) => links.map((a) => `${a.textContent.trim()} ${a.getAttribute("href")}`));
     const expected = NAVIGATION.map(([text, href]) => `${text} ${href}`);
     expect(nav.join(", ") === expected.join(", "), `header nav reads ${nav.join(", ")}, not ${expected.join(", ")}`);
-    for (const href of ["/safesock", "/revenue"]) {
+    // /company has no header tab, so the footer link is the way to the page.
+    for (const href of ["/safesock", "/revenue", "/company"]) {
       expect((await page.locator(`footer a[href="${href}"]`).count()) > 0, `footer has no link to ${href}`);
     }
 

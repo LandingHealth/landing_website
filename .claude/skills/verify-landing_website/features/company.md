@@ -12,7 +12,7 @@
 
 ## How to get to it (user POV)
 
-- Choose `Company` in the header, footer, or phone menu.
+- Choose `Company` in the footer. The header and the phone menu have no Company link.
 - Old links to `/about` redirect here.
 
 ## Driving it with verify.mjs

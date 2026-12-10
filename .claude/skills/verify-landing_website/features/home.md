@@ -52,14 +52,14 @@ Preconditions:
   await page.getByRole("button", { name: "Menu" }).click();
   const nav = page.getByRole("navigation", { name: "Phone navigation" });
   await nav.waitFor();
-  for (const name of ["Product", "Revenue", "Getting Started", "Resources", "Company", "SafeSock"]) await nav.getByRole("link", { name }).waitFor();
+  for (const name of ["Product", "Revenue", "Getting Started", "Resources", "SafeSock"]) await nav.getByRole("link", { name }).waitFor();
   await page.waitForTimeout(1000);
   await page.screenshot({ path: "<evidence>/home-menu-open.png" });
   await nav.getByRole("link", { name: "Product" }).click();
   await page.waitForURL(base + "/product");
   ```
 
-  The popover lists six links, and choosing Product lands on `/product`.
+  The popover lists five links, and choosing Product lands on `/product`.
 
 ## Gotchas
 
