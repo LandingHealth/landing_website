@@ -65,7 +65,7 @@ function PhoneMenu({ pathname }: { pathname: string }) {
           <Drawer.Dialog aria-label="Menu" className="flex h-full max-h-none w-full flex-col rounded-none p-0 shadow-none">
             <div className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-hair px-4">
               <Link href="/" aria-label="Landing Health home" onClick={close} className={`shrink-0 rounded-sm ${focusRing}`}>
-                <BrandLockup wordmarkClassName="hidden h-[17px] min-[380px]:block" />
+                <BrandLockup wordmarkClassName="hidden h-3.75 min-[380px]:block" />
               </Link>
               <Button isIconOnly variant="ghost" aria-label="Close menu" onPress={close} className="size-9 rounded-[4px] text-navy">
                 <Icon name="close" className="size-5" />
@@ -139,7 +139,7 @@ export default function Header() {
     <header className="sticky top-0 z-40 border-b border-hair bg-white">
       <div className="flex h-16 w-full items-center justify-between gap-3 px-4 sm:px-6">
         <Link href="/" aria-label="Landing Health home" className={`shrink-0 rounded-sm ${focusRing}`}>
-          <BrandLockup wordmarkClassName="hidden h-[17px] min-[380px]:block" />
+          <BrandLockup wordmarkClassName="hidden h-3.75 min-[380px]:block" />
         </Link>
         <div className="flex items-center gap-2 lg:gap-0">
           {/* The last link's text ends 24px from the window's edge, the same distance as the logo on the left. */}

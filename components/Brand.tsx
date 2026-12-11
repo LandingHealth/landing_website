@@ -21,14 +21,14 @@ function Wordmark({ className }: { className?: string }) {
 }
 
 export default function BrandLockup({
-  markClassName = "h-7",
-  wordmarkClassName = "h-[17px]",
+  markClassName = "h-6",
+  wordmarkClassName = "h-3.75",
 }: {
   markClassName?: string;
   wordmarkClassName?: string;
 }) {
   return (
-    <span className="flex items-center gap-2.5">
+    <span className="flex items-center gap-2">
       <Mark className={`w-auto shrink-0 ${markClassName}`} />
       <Wordmark className={`w-auto ${wordmarkClassName}`} />
     </span>
