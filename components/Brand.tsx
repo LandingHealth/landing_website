@@ -10,9 +10,11 @@ function Mark({ className }: { className?: string }) {
   );
 }
 
+// The viewBox holds more room under the baseline than above the capitals. The wordmark moves down by 9% of its height, which
+// puts the middle of its capitals on the middle of the mark.
 function Wordmark({ className }: { className?: string }) {
   return (
-    <svg viewBox="150.93 0 695 102.95" aria-hidden className={className}>
+    <svg viewBox="150.93 0 695 102.95" aria-hidden className={`translate-y-[9%] ${className ?? ""}`}>
       <path fill="currentColor" d={WORDMARK} />
     </svg>
   );
