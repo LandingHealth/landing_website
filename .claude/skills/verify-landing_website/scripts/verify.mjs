@@ -38,6 +38,15 @@ const REVIEW_VIDEO_WIDTH = 2236;
 const CLOSING_ROUTES = ["/", "/product", "/getting-started"];
 const NO_CLOSING_ROUTES = ["/resources", "/careers"];
 
+// The guide links on /resources in page order: each link's name, then its href. The last one downloads. Change them with
+// `guides` in app/resources/page.tsx.
+const GUIDES = [
+  ["Getting started", "/getting-started"],
+  ["Security", "/security"],
+  ["Clinic planning", "/#calculator"],
+  ["Clinic flyer (PDF)", "/landing-clinic-flyer.pdf"],
+];
+
 const NAVIGATION = [
   ["Product", "/product"],
   ["Getting Started", "/getting-started"],
@@ -597,6 +606,85 @@ async function checkSite(browser, baseUrl) {
       }
       await page.setViewportSize(VIEWPORTS.desktop.viewport);
     }
+
+    // The guides on /resources are a list of four plain links, not cards. A 1px rule sits above each row and under the last.
+    // From 1024px the list fills the right half of the sheet beside the heading. Below 1024px the list sits under the heading.
+    await page.goto(baseUrl + "/resources", { waitUntil: "load", timeout: 60_000 });
+    for (const width of [1440, 1024, 390, 320]) {
+      await page.setViewportSize({ width, height: VIEWPORTS.desktop.viewport.height });
+      const guides = await page.evaluate(() => {
+        const lists = document.querySelectorAll("main [data-guides]");
+        const sideways = document.documentElement.scrollWidth - window.innerWidth;
+        const openGuide = /Open guide/.test(document.querySelector("main").innerText);
+        if (lists.length !== 1) return { count: lists.length, openGuide, sideways };
+        const [list] = lists;
+        const box = (node) => node.getBoundingClientRect();
+        const name = (link) => {
+          const copy = link.cloneNode(true);
+          for (const hidden of copy.querySelectorAll("[aria-hidden]")) hidden.remove();
+          return copy.textContent.replace(/\s+/g, " ").trim();
+        };
+        const frame = list.parentElement;
+        const pad = getComputedStyle(frame);
+        const h2 = list.closest("section").querySelector("h2");
+        // The heading's text can end short of its block, so its right edge comes from a range. Its top comes from the block.
+        const heading = document.createRange();
+        heading.selectNodeContents(h2);
+        return {
+          count: 1,
+          openGuide,
+          sideways,
+          list: { left: box(list).left, right: box(list).right, top: box(list).top, ruleBelow: getComputedStyle(list).borderBottomWidth },
+          content: { left: box(frame).left + parseFloat(pad.paddingLeft), right: box(frame).right - parseFloat(pad.paddingRight) },
+          heading: { right: box(heading).right, top: box(h2).top, bottom: box(h2).bottom },
+          links: [...list.querySelectorAll("a")].map((link) => ({
+            name: name(link),
+            href: link.getAttribute("href"),
+            download: link.hasAttribute("download"),
+            fill: getComputedStyle(link).backgroundColor,
+            radius: getComputedStyle(link).borderTopLeftRadius,
+            ruleAbove: getComputedStyle(link.closest("li")).borderTopWidth,
+            left: box(link).left,
+            right: box(link).right,
+            top: box(link).top,
+            height: box(link).height,
+          })),
+        };
+      });
+      const where = `/resources at ${width}px`;
+      expect(guides.count === 1, `${where} has ${guides.count} [data-guides] list(s), not 1`);
+      expect(!guides.openGuide, `${where} still prints "Open guide"`);
+      expect(guides.sideways <= 0, `${where} scrolls sideways by ${guides.sideways}px`);
+      if (guides.count !== 1) continue;
+      const { list, content, heading, links } = guides;
+      const read = links.map((link) => `${link.name} ${link.href}`).join(", ");
+      const wanted = GUIDES.map(([name, href]) => `${name} ${href}`).join(", ");
+      expect(read === wanted, `the guide links on ${where} read ${read}, not ${wanted}`);
+      const downloads = links.filter((link) => link.download).map((link) => link.href).join(", ");
+      expect(downloads === GUIDES.at(-1)[1], `the guide links on ${where} that download are ${downloads || "none"}, not ${GUIDES.at(-1)[1]}`);
+      const near = (a, b) => Math.abs(a - b) <= 1;
+      for (const [index, link] of links.entries()) {
+        const row = `guide row ${index + 1} on ${where}`;
+        expect(link.fill === "rgba(0, 0, 0, 0)" && link.radius === "0px", `${row} is a card with a ${link.fill} fill and ${link.radius} corners`);
+        expect(link.ruleAbove === "1px", `${row} has a ${link.ruleAbove} rule above it, not 1px`);
+        expect(link.height >= 36, `${row} is ${Math.round(link.height)}px tall, under 36`);
+        expect(near(link.left, list.left) && near(link.right, list.right), `${row} does not span the list`);
+        expect(index === 0 || link.top > links[index - 1].top, `${row} does not sit under row ${index}`);
+      }
+      expect(list.ruleBelow === "1px", `the guide list on ${where} ends with a ${list.ruleBelow} rule, not 1px`);
+      expect(near(list.right, content.right), `the guide list on ${where} ends ${Math.round(content.right - list.right)}px short of the content edge`);
+      if (width >= 1024) {
+        // The right half of the four-column grid starts half of the 40px gap past the middle of the content.
+        const half = (content.left + content.right) / 2 + 20;
+        expect(near(list.left, half), `the guide list on ${where} starts at ${Math.round(list.left)}px, not at the right half's ${Math.round(half)}px`);
+        expect(heading.right <= list.left, `the heading on ${where} runs into the guide list`);
+        expect(near(list.top, heading.top), `the guide list on ${where} starts ${Math.round(list.top - heading.top)}px from the heading's top, not level with it`);
+      } else {
+        expect(near(list.left, content.left), `the guide list on ${where} starts ${Math.round(list.left - content.left)}px from the content edge`);
+        expect(list.top >= heading.bottom, `the guide list on ${where} does not sit under the heading`);
+      }
+    }
+    await page.setViewportSize(VIEWPORTS.desktop.viewport);
   } catch (error) {
     findings.push(`harness: ${error.message.split("\n")[0]}`);
   } finally {
@@ -769,7 +857,7 @@ function printSummary(pages, links, site, outDir) {
   const brokenLinks = links.filter((l) => !l.ok);
   console.log(`\nlinks: ${links.length} same-origin checked, ${brokenLinks.length} broken`);
   for (const l of brokenLinks) console.log(`  ${l.status} ${l.url}${l.final !== l.url ? ` -> ${l.final}` : ""} (from ${l.from.join(", ")})`);
-  console.log(`site: ${site.length} finding(s) across header nav, footer links, the /safesock, /company and /revenue redirects, the home hero, the home calculator, the closing sheet and the footer`);
+  console.log(`site: ${site.length} finding(s) across header nav, footer links, the /safesock, /company and /revenue redirects, the home hero, the home calculator, the closing sheet, the /resources guide list and the footer`);
   for (const finding of site) console.log(`  FAIL site: ${finding.slice(0, 220)}`);
   for (const p of pages) {
     for (const n of names) {
