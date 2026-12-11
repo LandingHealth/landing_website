@@ -23,7 +23,6 @@ export default function HeroReveal() {
       </div>
       <div style={delay(240)} className="motion-safe:animate-rise">
         <RevealPanel />
-        <p className={`${type.caption} mt-3 text-mute`}>Landing staff recorded this video.</p>
       </div>
     </div>
   );
