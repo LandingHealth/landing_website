@@ -52,7 +52,7 @@ Preconditions:
 ## Gotchas
 
 - The calculator mounts client-side through `SvelteIsland`. A screenshot taken before it mounts shows the h2 and its lead with the sky session sheet right under them. Wait for a `slider` inside `#calculator` before you assert.
-- The totals and results are number tickers that count up from 0 over 900ms the first time they come into view, and jump straight to the value under reduced motion. A ticker that has not come into view reads `$0`, so assert on the `aria-live` line instead.
+- The totals and results are number tickers that count up from 0 over 900ms the first time they come into view, and jump straight to the value under reduced motion. After that, a single change counts to the new value over 900ms. A change that arrives less than 100ms after the one before, as in a slider drag, shows the new value at once. A ticker that has not come into view reads `$0`, so assert on the `aria-live` line instead.
 - Totals use tabular numbers. A font change that drops `tabular-nums` makes the numbers jitter as they update.
 - Every input is the clinic's own estimate. The $25 fee floor is an input limit, not Landing pricing, and the note under the panel says so. Do not read it as a price claim.
 - `/resources/clinic-planning` takes two hops. A check that stops at the first hop sees `/revenue`, which is itself a redirect.

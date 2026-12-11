@@ -25,6 +25,22 @@
 	// Each stream's share of the monthly total. The share is the width of the stream's span on the bar under the totals.
 	const share = (amount: number) => (result.total > 0 ? amount / result.total : 0);
 
+	// A slider drag or a held key changes the numbers every frame, and a transition restarted every frame never moves. While
+	// inputs come less than 100ms apart the share bar drops its transition, so the bar follows the drag. A lone change, such
+	// as a typed number, keeps the 300ms transition. The rows listen in the capture phase, so the flag is set before a range
+	// input's own listener writes the new value.
+	let live = $state(false);
+	let lastInput = -Infinity;
+	let quiet: ReturnType<typeof setTimeout> | undefined;
+
+	function markInput() {
+		const now = performance.now();
+		live = now - lastInput < 100;
+		lastInput = now;
+		clearTimeout(quiet);
+		quiet = setTimeout(() => (live = false), 100);
+	}
+
 	// A load with the #rtm-rates hash, or a hash change to it, opens the rate table. The island mounts after the page loads, so a
 	// load with the hash also scrolls to it.
 	const ratesId = "rtm-rates";
@@ -64,7 +80,7 @@
 		{@const part = share(result[stream.result])}
 		<li
 			data-share={stream.id}
-			class="@container min-w-0 basis-0 overflow-hidden transition-[flex-grow] duration-300 ease-out motion-reduce:transition-none"
+			class="@container min-w-0 basis-0 overflow-hidden {live ? '' : 'transition-[flex-grow] duration-300 ease-out'} motion-reduce:transition-none"
 			style:flex-grow={part}
 		>
 			<span class="sr-only">{stream.name}, {Math.round(part * 100)}% of monthly revenue</span>
@@ -82,7 +98,7 @@
 	{/each}
 </ol>
 
-<div class="mt-8 divide-y divide-hair border-y border-hair">
+<div class="mt-8 divide-y divide-hair border-y border-hair" oninputcapture={markInput}>
 	{#each streams as stream (stream.id)}
 		<section aria-labelledby="stream-{stream.id}" class="grid gap-y-4 py-6 xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-x-10">
 			<div>

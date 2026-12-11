@@ -669,6 +669,49 @@ async function checkSite(browser, baseUrl) {
     await motion.close();
   }
 
+  // The share bar follows a slider drag at once. A change that comes less than 100ms after the one before skips the span's
+  // 300ms transition, so while the pointer is still down the In recovery span shows the share the slider asks for. The
+  // second slider is the In recovery reimbursement, 0 to 300, so a drag from end to end takes that share from 0% to 60%.
+  // The transition is off under reduced motion, so this check gets its own context with motion on.
+  const drag = await browser.newContext(VIEWPORTS.desktop);
+  try {
+    const page = await drag.newPage();
+    await page.goto(baseUrl + "/", { waitUntil: "load", timeout: 60_000 });
+    const slider = page.locator('main #calculator input[type="range"]').nth(1);
+    await slider.waitFor({ timeout: 10_000 });
+    await slider.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1000);
+    const box = await slider.boundingBox();
+    const y = box.y + box.height / 2;
+    const [from, to] = [box.x + 10, box.x + box.width - 10];
+    await page.mouse.move(from, y);
+    await page.mouse.down();
+    await page.waitForTimeout(400);
+    // One move per 60Hz frame for one second, on a fixed schedule so a slow move does not stretch the drag.
+    const moves = 60;
+    const start = Date.now();
+    for (let i = 1; i <= moves; i++) {
+      await page.mouse.move(from + ((to - from) * i) / moves, y);
+      const wait = start + (i * 1000) / moves - Date.now();
+      if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+    }
+    const share = await page.locator('main #calculator [data-share="recovery"]').evaluate((span) => ({
+      asked: Number(/(\d+)% of monthly revenue/.exec(span.querySelector(".sr-only")?.textContent ?? "")?.[1] ?? NaN) / 100,
+      shown: span.getBoundingClientRect().width / span.parentElement.getBoundingClientRect().width,
+    }));
+    await page.mouse.up();
+    // The asked share is the span's whole percent from its screen reader line, so a span that follows the drag sits within
+    // half a point of it.
+    expect(
+      Math.abs(share.shown - share.asked) <= 0.01,
+      `the In recovery span on / shows a share of ${share.shown.toFixed(3)} during a fast drag of its reimbursement slider, not within 0.01 of the ${share.asked} the slider asks for before release`,
+    );
+  } catch (error) {
+    findings.push(`harness: share bar drag ${error.message.split("\n")[0]}`);
+  } finally {
+    await drag.close();
+  }
+
   // /safesock and /company were removed and are temporary redirects to the home page.
   for (const route of ["/safesock", "/company"]) {
     const answer = await fetch(baseUrl + route, { redirect: "manual" }).then(

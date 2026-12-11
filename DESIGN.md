@@ -178,7 +178,7 @@ The user approved each animation below. Keep its timing, easing, and trigger. A 
 | Reveal divider move | Home hero, `reveal`. Once, the first time half the panel is in view: the divider rests at 85 for 600ms, then moves to 40 in 1.4s on an ease-in-out cubic curve. Any drag, tap or key press on the divider stops it, and it never runs again. Under reduced motion the video does not play, the canvas shows the poster, and the divider sits at 50 with no move | `components/sections/home/RevealPanel.tsx`, `components/sections/home/revealRenderer.ts` |
 | Logo marquee | Home, Awarded by. The logos keep their own colors. Under reduced motion it stops and stays one row the visitor swipes | `components/Marquee.tsx` |
 | Loop clips in view | The mesh clip in the home session section and on /product plays only while on screen and pauses off screen. Under reduced motion it shows the poster and never plays | `components/ui/LoopVideo.tsx` |
-| Share bar | Home calculator. Each span's width follows its stream's share of the monthly total, in a 300ms ease-out transition on flex-grow whenever a number changes. Under reduced motion the width changes at once | `src/lib/components/revenue/RevenueCalculator.svelte` |
+| Share bar | Home calculator. Each span's width follows its stream's share of the monthly total. A single change, such as a typed number or the "Use a typical month" button, moves the width in a 300ms ease-out transition on flex-grow. While changes arrive less than 100ms apart, as in a slider drag or a held arrow key, each change sets the width with no animation, so the bar keeps up with the slider. Under reduced motion the width changes at once | `src/lib/components/revenue/RevenueCalculator.svelte` |
 
 Rules for new motion:
 
