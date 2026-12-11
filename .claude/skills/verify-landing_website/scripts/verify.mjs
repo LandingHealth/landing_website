@@ -372,6 +372,60 @@ async function checkSite(browser, baseUrl) {
     });
     expect(order.afterHero === "calculator", `the section after the hero on / has the id ${order.afterHero}, not calculator`);
     expect(order.awardsBeforeClosing, `the last section before [data-closing] on / holds no h2 "Awarded by"`);
+
+    // The setup section is a timeline. Three numbered rings sit centered on one blue line that starts at the first ring and
+    // ends in an arrowhead at the 15 minutes figure. From 1024px the line runs across and passes the middle of the digits.
+    // Below 1024px the line runs down and the figure sits under the arrowhead.
+    for (const width of [1440, 1024, 390, 320]) {
+      await page.setViewportSize({ width, height: VIEWPORTS.desktop.viewport.height });
+      const timeline = await page.locator("main [data-setup-timeline]").evaluateAll((roots) => {
+        const root = roots[0];
+        if (roots.length !== 1) return { count: roots.length };
+        const box = (selector) => root.querySelector(selector)?.getBoundingClientRect();
+        const [line, arrow, figure] = [box("[data-setup-line]"), box("[data-setup-arrow]"), box("[data-setup-figure]")];
+        const steps = [...root.querySelectorAll("ol > li")];
+        if (!line || !arrow || !figure || steps.length !== 3) return { count: 1, steps: steps.length, parts: Boolean(line && arrow && figure) };
+        const across = line.width > line.height;
+        const middle = (rect) => (across ? (rect.top + rect.bottom) / 2 : (rect.left + rect.right) / 2);
+        const rings = steps.map((step) => step.querySelector("span").getBoundingClientRect());
+        const names = steps.map((step) => step.querySelector("h3"));
+        // The digits' middle is half their drawn height above the baseline, which a zero-size inline box marks.
+        const digits = root.querySelector("[data-setup-figure] > span");
+        const probe = digits.appendChild(document.createElement("span"));
+        probe.style.cssText = "display:inline-block;width:0;height:0";
+        const baseline = probe.getBoundingClientRect().bottom;
+        probe.remove();
+        const font = getComputedStyle(digits);
+        const pen = document.createElement("canvas").getContext("2d");
+        pen.font = `${font.fontWeight} ${font.fontSize} ${font.fontFamily}`;
+        const ink = pen.measureText(digits.textContent);
+        return {
+          count: 1,
+          steps: 3,
+          parts: true,
+          across,
+          numerals: rings.length === 3 ? steps.map((step) => step.querySelector("span").textContent.trim()).join("") : "",
+          offRing: Math.max(...rings.map((ring) => Math.abs(middle(line) - middle(ring)))),
+          start: across ? line.left - (rings[0].left + rings[0].right) / 2 : line.top - (rings[0].top + rings[0].bottom) / 2,
+          arrowToFigure: across ? figure.left - arrow.right : figure.top - arrow.bottom,
+          offDigits: across ? baseline - (ink.actualBoundingBoxAscent - ink.actualBoundingBoxDescent) / 2 - middle(line) : 0,
+          nameLines: Math.max(...names.map((name) => Math.round(name.getBoundingClientRect().height / parseFloat(getComputedStyle(name).lineHeight)))),
+          sideways: document.documentElement.scrollWidth - window.innerWidth,
+        };
+      });
+      const at = `the setup timeline on / in a ${width}px window`;
+      expect(timeline.count === 1 && timeline.steps === 3 && timeline.parts, `${at} has ${timeline.count} root(s), ${timeline.steps ?? 0} step(s) and ${timeline.parts ? "its" : "not its"} line, arrowhead and figure`);
+      if (timeline.count !== 1 || timeline.steps !== 3 || !timeline.parts) continue;
+      expect(timeline.across === width >= 1024, `${at} runs ${timeline.across ? "across" : "down"}`);
+      expect(timeline.numerals === "123", `${at} numbers its rings ${timeline.numerals}, not 123`);
+      expect(timeline.offRing <= 1, `${at} has a ring ${timeline.offRing}px off the line`);
+      expect(Math.abs(timeline.start) <= 1, `${at} starts its line ${timeline.start}px from the middle of the first ring`);
+      expect(timeline.arrowToFigure >= 0 && timeline.arrowToFigure <= 40, `${at} leaves ${timeline.arrowToFigure}px between the arrowhead and the 15 minutes figure, not 0 to 40`);
+      expect(Math.abs(timeline.offDigits) <= 2, `${at} passes ${timeline.offDigits}px from the middle of the 15`);
+      expect(timeline.nameLines <= 2, `${at} wraps a step name to ${timeline.nameLines} lines`);
+      expect(timeline.sideways === 0, `${at} scrolls sideways by ${timeline.sideways}px`);
+    }
+    await page.setViewportSize(VIEWPORTS.desktop.viewport);
     const calculator = page.locator("main #calculator");
     const mounted = await calculator.locator("#stream-recovery").waitFor({ timeout: 10_000 }).then(
       () => true,
