@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const guides = [
   { title: "Getting started", href: "/getting-started" },
   { title: "Security", href: "/security" },
-  { title: "Clinic planning", href: "/revenue" },
+  { title: "Clinic planning", href: "/#calculator" },
   { title: "Clinic flyer", href: flyerHref, download: true },
 ] as const;
 

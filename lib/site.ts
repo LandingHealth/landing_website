@@ -1,9 +1,7 @@
 export const navigation: ReadonlyArray<{ label: string; href: string }> = [
   { label: "Product", href: "/product" },
-  { label: "Revenue", href: "/revenue" },
   { label: "Getting Started", href: "/getting-started" },
   { label: "Resources", href: "/resources" },
-  { label: "SafeSock", href: "/safesock" },
 ];
 
 export const demoHref = "https://calendly.com/landinghealth";
@@ -31,7 +29,6 @@ type FooterLink = { label: string; href: string };
 export const footerColumns: ReadonlyArray<ReadonlyArray<FooterLink>> = [
   [
     { label: "Product", href: "/product" },
-    { label: "Revenue", href: "/revenue" },
     { label: "Getting Started", href: "/getting-started" },
     { label: "Resources", href: "/resources" },
     { label: "Company", href: "/company" },
@@ -73,6 +70,8 @@ export const type = {
   display: "font-medium text-[clamp(4rem,2.4rem+6.5vw,8rem)] leading-[0.9] tracking-[-0.03em] tabular-nums",
   revealFigure: "font-medium text-[clamp(4rem,1.6rem+4.9vw,6rem)] leading-[0.9] tracking-[-0.03em] tabular-nums",
   rowFigure: "font-medium text-[2.5rem] leading-none tracking-[-0.02em] tabular-nums",
+  // The home headline sits on three set lines. Both sizes keep its longest line, 8.8em wide, inside the text column.
+  hero: "font-medium text-[min(10vw,3.75rem)] leading-[0.98] tracking-[-0.025em] lg:text-[clamp(2.75rem,-0.75rem+5.4vw,4.125rem)]",
   h1: "font-medium text-[clamp(2.5rem,1.6rem+3vw,3.75rem)] leading-[1] tracking-[-0.02em] text-balance",
   h2: "font-medium text-[clamp(2rem,1.5rem+1.6vw,2.5rem)] leading-[1.1] tracking-[-0.015em] text-balance",
   h3: "font-medium text-2xl leading-[1.2] tracking-[-0.01em]",

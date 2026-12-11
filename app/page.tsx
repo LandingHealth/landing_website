@@ -1,4 +1,4 @@
-import Image from "next/image";
+import RevenueCalculator from "@/components/RevenueCalculator";
 import Awards from "@/components/sections/home/Awards";
 import HeroReveal from "@/components/sections/home/HeroReveal";
 import Setup from "@/components/sections/home/Setup";
@@ -9,10 +9,9 @@ import RowFigure from "@/components/ui/RowFigure";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
 import { type Figure, bodyMeasures, bodySurface, meshLoop } from "@/lib/reading";
-import { safesock } from "@/lib/safesock";
 import { announcement, container, focusRing, type } from "@/lib/site";
 
-// The review and SafeSock rows copy the step rows on /getting-started: a heading in the first quarter, the visual across the other three.
+// The review row copies the step rows on /getting-started: a heading in the first quarter, the visual across the other three.
 const row = "grid items-center gap-6 lg:grid-cols-4 lg:gap-x-10";
 const textLink = `rounded-sm font-medium text-navy underline-offset-4 hover:underline ${focusRing}`;
 
@@ -70,34 +69,14 @@ export default function Home() {
 
       <Setup />
 
-      <Sheet tone="white" round="top">
-        <div className={row}>
-          <div className="flex flex-col items-center text-center">
-            <h2 className={type.h3}>SafeSock</h2>
-            <p className={`${type.body} mt-3 max-w-md text-pretty`}>
-              {safesock.purpose} {safesock.status}
-            </p>
-            <p className="mt-4">
-              <a href="/safesock" className={textLink}>
-                See SafeSock <span aria-hidden>→</span>
-              </a>
-            </p>
-          </div>
-          <div className="lg:col-span-3">
-            <figure className="relative mx-auto w-full max-w-lg overflow-hidden rounded-3xl">
-              <Image
-                src={safesock.hero.src}
-                alt={safesock.hero.alt}
-                width={safesock.hero.width}
-                height={safesock.hero.height}
-                sizes="(min-width: 1024px) 512px, 100vw"
-                className="w-full"
-              />
-              <figcaption className={`${type.label} absolute right-4 bottom-4 text-mute sm:right-5 sm:bottom-5`}>
-                Concept render of SafeSock
-              </figcaption>
-            </figure>
-          </div>
+      <Sheet id="calculator" tone="white" round="top">
+        <SectionHeading
+          align="center"
+          title="How Landing adds revenue to your clinic."
+          lead="A clinic gets paid for monitoring patients in recovery and for a monthly program after discharge."
+        />
+        <div className="mt-12 lg:mt-16">
+          <RevenueCalculator />
         </div>
         <div className="mt-16 lg:mt-20">
           <Awards />

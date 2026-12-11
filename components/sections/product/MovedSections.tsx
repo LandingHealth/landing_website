@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 // A URL hash never reaches the server, so next.config redirects can't forward these old Product anchors.
 const moved: Readonly<Record<string, string>> = {
-  "#revenue": "/revenue",
+  "#revenue": "/#calculator",
   "#security": "/security",
 };
 

@@ -54,9 +54,6 @@ const rtmSessionsMonth = rtmRate("98977");
 const rtmReviewMonth = rtmRate("98980");
 export const typicalRtmMonth = rtmSessionsMonth + rtmReviewMonth;
 
-// The home hero's yearly figure: a typical RTM month for each patient, for twelve months.
-export const rtmYear = (patients: number) => patients * typicalRtmMonth * 12;
-
 export type InputKey = keyof typeof revenueInputs;
 
 export function clampInput(key: InputKey, value: number): number {

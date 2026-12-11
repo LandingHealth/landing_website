@@ -35,15 +35,26 @@ const MEASURED_FIGURES = ["43", "5,952"];
 const REVIEW_VIDEO_WIDTH = 2236;
 
 // The closing card renders last in <main> on the pages that sell, and nowhere else.
-const CLOSING_ROUTES = ["/", "/product", "/revenue", "/getting-started"];
+const CLOSING_ROUTES = ["/", "/product", "/getting-started"];
 const NO_CLOSING_ROUTES = ["/company", "/resources", "/careers"];
 
 const NAVIGATION = [
   ["Product", "/product"],
-  ["Revenue", "/revenue"],
   ["Getting Started", "/getting-started"],
   ["Resources", "/resources"],
-  ["SafeSock", "/safesock"],
+];
+
+// The headings in the #calculator sheet on / in page order: the sheet's h2, the stream names in RevenueCalculator.svelte, the
+// rate groups from rtmCodeGroups in lib/revenue.ts, then the Awarded by marquee. Change them together.
+const CALCULATOR_HEADINGS = [
+  "h2 How Landing adds revenue to your clinic.",
+  "h3 In recovery",
+  "h3 After discharge",
+  "h3 Home monitoring",
+  "h4 Setup",
+  "h4 Device supply",
+  "h4 Treatment management",
+  "h2 Awarded by",
 ];
 
 function parseArgs(argv) {
@@ -281,8 +292,8 @@ async function checkLinks(urls, origin) {
   return results;
 }
 
-// Site-wide claims that a per-page check cannot see: header and footer links, the SafeSock page, the home hero, and
-// which pages end on the closing card.
+// Site-wide claims that a per-page check cannot see: header and footer links, the SafeSock page, the /revenue redirect,
+// the home hero, the calculator on the home page, and which pages end on the closing card.
 async function checkSite(browser, baseUrl) {
   const findings = [];
   const expect = (ok, message) => {
@@ -298,52 +309,66 @@ async function checkSite(browser, baseUrl) {
       .evaluateAll((links) => links.map((a) => `${a.textContent.trim()} ${a.getAttribute("href")}`));
     const expected = NAVIGATION.map(([text, href]) => `${text} ${href}`);
     expect(nav.join(", ") === expected.join(", "), `header nav reads ${nav.join(", ")}, not ${expected.join(", ")}`);
-    // /company has no header tab, so the footer link is the way to the page.
-    for (const href of ["/safesock", "/revenue", "/company"]) {
+    // /safesock and /company have no header tab, so the footer links are the way to those pages. /revenue is a redirect, so
+    // the footer does not link to it.
+    for (const href of ["/safesock", "/company"]) {
       expect((await page.locator(`footer a[href="${href}"]`).count()) > 0, `footer has no link to ${href}`);
     }
+    const revenueLinks = await page.locator('footer a[href="/revenue"]').count();
+    expect(revenueLinks === 0, `footer links to /revenue ${revenueLinks} time(s), not 0`);
 
-    // The home hero: it fills the first screen, and it holds the figure for 100 patients, the line under it, no radio and no text input, and one patient slider that drives both.
+    // The home hero: it fills the first screen, its h1 reads on three lines, and it holds no figure, no radio and no input. Its
+    // one control is the reveal divider, which the motion check below counts. The line under the buttons links to the
+    // calculator on the same page.
     const hero = page.locator("main [data-hero-reveal]");
     const [heroBottom, windowHeight] = await hero.evaluate((el) => [Math.round(el.closest("section").getBoundingClientRect().bottom + window.scrollY), window.innerHeight]);
     expect(heroBottom >= windowHeight, `the hero section on / ends at ${heroBottom}px in a ${windowHeight}px window, so the next section shows on the first screen`);
-    const figure = hero.locator("[data-hero-figure]");
-    const initial = squash(await figure.textContent());
-    expect(initial === "$112,800", `hero figure reads ${JSON.stringify(initial)} on load, not $112,800`);
-    const line = await hero.getByText("from reviewing 100 patients’ home exercise", { exact: true }).count();
-    expect(line === 1, `the hero on / shows "from reviewing 100 patients’ home exercise" ${line} times, not once`);
+    const figures = await hero.locator("[data-hero-figure]").count();
+    expect(figures === 0, `the hero on / holds ${figures} [data-hero-figure] element(s), not 0`);
     const radios = await hero.locator('[role="radio"], [role="radiogroup"], input[type="radio"]').count();
     expect(radios === 0, `the hero on / holds ${radios} radio element(s), not 0`);
-    const textInputs = await hero.locator('input:not([type="hidden"]):not([type="range"]), textarea, [role="textbox"], [role="spinbutton"]').count();
-    expect(textInputs === 0, `the hero on / holds ${textInputs} text input(s), not 0`);
-    const patients = hero.locator('input[type="range"]');
-    const patientSliders = await patients.count();
-    expect(patientSliders === 1, `the hero on / holds ${patientSliders} patient slider(s), not 1`);
-    if (patientSliders === 1) {
-      // One step is 10 patients, Home is the 10-patient minimum and End is the 500-patient maximum: patients × $94 × 12.
-      // The slider stays at one height in the page while the figure and the count change length. A 1024px window is the
-      // narrowest two-column hero, where a longer figure or count once wrapped and pushed the slider down.
-      await page.setViewportSize({ width: 1024, height: 700 });
-      const sliderTop = () => patients.evaluate((input) => Math.round(input.closest('[data-slot="slider"]').getBoundingClientRect().top + window.scrollY));
-      const restingTop = await sliderTop();
-      for (const [key, count, amount] of [["ArrowRight", 110, "$124,080"], ["Home", 10, "$11,280"], ["End", 500, "$564,000"]]) {
-        await patients.focus();
-        await page.keyboard.press(key);
-        const shown = squash(await figure.textContent());
-        expect(shown === amount, `hero figure reads ${JSON.stringify(shown)} after ${key} on the patient slider, not ${amount}`);
-        const moved = await hero.getByText(`from reviewing ${count} patients’ home exercise`, { exact: true }).count();
-        expect(moved === 1, `the hero line does not read ${count} patients after ${key} on the patient slider`);
-        const top = await sliderTop();
-        expect(top === restingTop, `the patient slider moves from ${restingTop}px to ${top}px down the page after ${key} in a 1024px window`);
-        // HeroUI paints the track's side borders orange when the fill reaches an end, so the track must have none.
-        const borders = await hero.locator('[data-slot="slider-track"]').evaluate((track) => {
-          const style = getComputedStyle(track);
-          return `${style.borderLeftWidth} ${style.borderRightWidth}`;
-        });
-        expect(borders === "0px 0px", `the patient slider's track has side borders (${borders}) after ${key}, which turn orange at the ends`);
-      }
-      await page.setViewportSize(VIEWPORTS.desktop.viewport);
+    const inputs = await hero.locator('input:not([type="hidden"]), textarea, [role="textbox"], [role="spinbutton"]').count();
+    expect(inputs === 0, `the hero on / holds ${inputs} input(s), not 0`);
+    const calculatorLinks = await hero.getByRole("link", { name: "Open the revenue calculator", exact: true }).evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+    expect(
+      calculatorLinks.length === 1 && calculatorLinks[0] === "/#calculator",
+      `the hero on / has "Open the revenue calculator" links to ${JSON.stringify(calculatorLinks)}, not one to /#calculator`,
+    );
+    // The h1 holds three block spans, so it reads on three lines at every width: three span tops, and no span taller than
+    // one line, since a span that wraps grows to two.
+    for (const width of [1440, 1024, 390]) {
+      await page.setViewportSize({ width, height: VIEWPORTS.desktop.viewport.height });
+      const { tops, fontSize, heights } = await hero.locator("h1").evaluate((h1) => {
+        const spans = [...h1.querySelectorAll(":scope > span")].map((span) => span.getBoundingClientRect());
+        return {
+          tops: new Set(spans.map((box) => Math.round(box.top))).size,
+          fontSize: parseFloat(getComputedStyle(h1).fontSize),
+          heights: spans.map((box) => Math.round(box.height)),
+        };
+      });
+      expect(tops === 3, `the h1 on / has ${tops} distinct span top(s) in a ${width}px window, not 3`);
+      const tall = heights.filter((height) => height >= fontSize * 1.5);
+      expect(tall.length === 0, `the h1 on / has span heights ${heights.join(", ")}px at a ${fontSize}px font in a ${width}px window, so a span wraps past one line`);
     }
+    await page.setViewportSize(VIEWPORTS.desktop.viewport);
+
+    // The home page has no SafeSock row. The white sheet after setup is #calculator: its h2, the calculator, then Awarded by.
+    // The calculator mounts after load, so its headings appear once the first stream heading does.
+    const safesockRow = await page.locator("main a", { hasText: "See SafeSock" }).count();
+    expect(safesockRow === 0, `<main> on / holds ${safesockRow} "See SafeSock" link(s), not 0`);
+    const calculator = page.locator("main #calculator");
+    const mounted = await calculator.locator("#stream-recovery").waitFor({ timeout: 10_000 }).then(
+      () => true,
+      () => false,
+    );
+    expect(mounted, "#calculator on / shows no #stream-recovery heading within 10s, so the calculator did not mount");
+    const headings = (await calculator.locator("h1, h2, h3, h4, h5, h6").evaluateAll((els) => els.map((el) => [el.tagName.toLowerCase(), el.textContent]))).map(
+      ([tag, text]) => `${tag} ${squash(text)}`,
+    );
+    expect(
+      headings.join(" | ") === CALCULATOR_HEADINGS.join(" | "),
+      `#calculator on / holds the headings ${JSON.stringify(headings)}, not ${JSON.stringify(CALCULATOR_HEADINGS)}`,
+    );
 
     // Home and /product play the sharp desktop review cut, not the phone cut or an older 1x file.
     for (const route of ["/", "/product"]) {
@@ -484,6 +509,16 @@ async function checkSite(browser, baseUrl) {
     (error) => error.message,
   );
   expect(safesock === 200, `/safesock returned ${safesock}, not 200`);
+
+  // /revenue is a temporary redirect to the calculator on the home page.
+  const revenue = await fetch(baseUrl + "/revenue", { redirect: "manual" }).then(
+    (response) => ({ status: response.status, location: response.headers.get("location") ?? "" }),
+    (error) => ({ status: error.message, location: "" }),
+  );
+  expect(
+    revenue.status === 307 && revenue.location.endsWith("/#calculator"),
+    `GET /revenue answered ${revenue.status} with location ${JSON.stringify(revenue.location)}, not 307 to /#calculator`,
+  );
   return findings;
 }
 
@@ -513,7 +548,7 @@ function printSummary(pages, links, site, outDir) {
   const brokenLinks = links.filter((l) => !l.ok);
   console.log(`\nlinks: ${links.length} same-origin checked, ${brokenLinks.length} broken`);
   for (const l of brokenLinks) console.log(`  ${l.status} ${l.url}${l.final !== l.url ? ` -> ${l.final}` : ""} (from ${l.from.join(", ")})`);
-  console.log(`site: ${site.length} finding(s) across header nav, footer links, /safesock, the home hero and the closing card`);
+  console.log(`site: ${site.length} finding(s) across header nav, footer links, /safesock, the /revenue redirect, the home hero, the home calculator and the closing card`);
   for (const finding of site) console.log(`  FAIL site: ${finding.slice(0, 220)}`);
   for (const p of pages) {
     for (const n of names) {

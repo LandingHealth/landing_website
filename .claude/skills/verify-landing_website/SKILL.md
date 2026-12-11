@@ -65,19 +65,21 @@ It then checks the site-wide claims once, at desktop size with reduced motion, e
 
 | Check | Fails when |
 | --- | --- |
-| Header nav | The `Primary navigation` links are not exactly Product, Revenue, Getting Started, Resources and SafeSock, in that order and to their own routes, or the footer has no link to `/safesock`, `/revenue` or `/company` |
-| Footer links | The footer has no link to `/safesock` or to `/revenue` |
+| Header nav | The `Primary navigation` links are not exactly Product, Getting Started and Resources, in that order and to their own routes |
+| Footer links | The footer has no link to `/safesock` or to `/company`, or it has a link to `/revenue` |
 | SafeSock page | `GET /safesock` answers anything other than 200 |
-| Hero figure | The hero section on `/` ends above the bottom of the 1440 × 900 window, `[data-hero-figure]` on `/` does not read `$112,800` on load (100 patients), the line "from reviewing 100 patients’ home exercise" is not there exactly once, the hero holds a radio or a text input, the hero does not hold exactly one patient slider, the figure and the line do not read `$124,080` and 110 patients after ArrowRight, `$11,280` and 10 patients after Home and `$564,000` and 500 patients after End, the patient slider moves up or down the page after one of those keys in a 1024px window, or the slider's track has a side border, which HeroUI paints orange at the ends |
+| Revenue redirect | `GET /revenue`, with redirects not followed, answers anything other than 307 with a `location` that ends in `/#calculator` |
+| Home hero | The hero section on `/` ends above the bottom of the 1440 × 900 window, the hero holds a `[data-hero-figure]` element, a radio or any input, the hero does not hold exactly one `Open the revenue calculator` link with the href `/#calculator`, or in a 1440, 1024 or 390px wide window the h1's spans do not sit at three distinct tops or a span is 1.5 times the h1's font size tall or taller, which means it wrapped |
+| Home calculator | `<main>` on `/` holds a `See SafeSock` link, `#stream-recovery` does not show in `#calculator` within 10s, or the headings in `#calculator` are not, in order, the h2 "How Landing adds revenue to your clinic.", the h3s In recovery, After discharge and Home monitoring, the h4s Setup, Device supply and Treatment management, and the h2 "Awarded by" (`CALCULATOR_HEADINGS`) |
 | Reveal hero | The hero on `/` does not have exactly one `role="slider"`, or once the divider rests, a screenshot of its canvas is blank or the mean colour of a band just left of the divider matches the band just right of it (no channel more than 4 apart) |
 | Product figures | On `/product`, the first `span` in a `p` in `#how-a-video-is-read` does not read 18,439 (`SURFACE_FIGURE`), the `dd` figures in its `dl` are not 43 and 5,952 (`MEASURED_FIGURES`), the two figures or the two labels do not share a top and a height at 1440px, or `<main>` holds an `ol` |
 | Review video | The `PT app exercise review` video on `/` or `/product` does not report `videoWidth` 2236 once its metadata loads |
 | Sample export | On `/product`, `#documentation` does not show two page images each loaded with `naturalWidth` over 1000, or its PDF link does not answer 200 with `application/pdf` |
-| Closing card | `[data-closing]` is missing, doubled, or not the last child of `<main>` on `/`, `/product`, `/revenue` or `/getting-started`, or renders on `/company`, `/resources` or `/careers` |
+| Closing card | `[data-closing]` is missing, doubled, or not the last child of `<main>` on `/`, `/product` or `/getting-started`, or renders on `/company`, `/resources` or `/careers` |
 
 It then gathers every same-origin `<a href>` from all pages, drops the `#fragment`, and fetches each one once. It follows same-origin redirects. A link passes when its final status is below 400. A redirect off-site passes and is noted.
 
-For interaction beyond page load (the phone menu, video expand, the product feature menu, the SafeSock scrub, the application form, the clinic planning calculators), use the recipes in [features/](features/README.md). Each recipe is a short Playwright snippet run against the same port while you hold a server up with `pnpm start -p <port>`.
+For interaction beyond page load (the phone menu, video expand, the product feature menu, the SafeSock scrub, the application form, the revenue calculator on the home page), use the recipes in [features/](features/README.md). Each recipe is a short Playwright snippet run against the same port while you hold a server up with `pnpm start -p <port>`.
 
 ## Evidence
 

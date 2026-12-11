@@ -81,9 +81,9 @@
 	{#each streams as stream (stream.id)}
 		<section aria-labelledby="stream-{stream.id}" class="grid gap-y-4 py-6 xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-x-10">
 			<div>
-				<h2 id="stream-{stream.id}" class="{type.small} flex items-center gap-2 font-semibold leading-snug">
+				<h3 id="stream-{stream.id}" class="{type.small} flex items-center gap-2 font-semibold leading-snug">
 					<span aria-hidden="true" class="size-2.5 shrink-0 rounded-full {stream.dot}"></span>{stream.name}
-				</h2>
+				</h3>
 				<p class="{smallLabel} pl-4.5">{stream.line}</p>
 			</div>
 			<div class={equation}>
@@ -114,7 +114,7 @@
 	<div class="mt-6 grid gap-8 sm:grid-cols-3">
 		{#each rtmCodeGroups as group (group.name)}
 			<div class="min-w-0">
-				<h3 class="{type.small} font-semibold leading-snug">{group.name}</h3>
+				<h4 class="{type.small} font-semibold leading-snug">{group.name}</h4>
 				<p class={smallLabel}>{group.note}</p>
 				<dl class="{type.small} mt-3 grid grid-cols-[auto_1fr_auto] gap-x-3 gap-y-2 border-t border-hair pt-3 leading-snug">
 					{#each group.codes as { code, use, rate } (code)}

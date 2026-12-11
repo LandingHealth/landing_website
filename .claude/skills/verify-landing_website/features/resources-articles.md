@@ -4,7 +4,7 @@
 
 ## Sub-features
 
-- `res-guides` renders four cards. `Getting started` goes to `/getting-started`, `Security` to `/security`, `Clinic planning` to `/resources/clinic-planning` (the clinic-planning feature file), and `Clinic flyer` downloads `/landing-clinic-flyer.pdf` (link text `Download PDF`, `download` attribute, no prefetch).
+- `res-guides` renders four cards. `Getting started` goes to `/getting-started`, `Security` to `/security`, `Clinic planning` to `/#calculator` (the clinic-planning feature file), and `Clinic flyer` downloads `/landing-clinic-flyer.pdf` (link text `Download PDF`, `download` attribute, no prefetch).
 - `res-groups` renders three `<section>` groups in the order Product, Research, Company perspective. Each has an eyebrow, a description, and the group's article cards. A card has a cover image, an optional status tag (`Future concept` or `In development`), the title, a description, and the published date.
 - `res-article` renders each of the six articles: `the-partnership-licklider-imagined-in-1960`, `a-sleeve-that-reads-the-bones-own-alarm`, `how-we-track-the-166-hours-of-recovery-outside-the-clinic`, `betting-on-computer-vision-in-rehabilitation`, `betting-on-ai-agents-in-healthcare`, and `recovery-world-model`. Each has a `Resources` back link, the h1, a byline linking the author's LinkedIn, the share button, a `Takeaway` aside, the body, numbered "Notes and sources", and "Related reading" cards, then the footer, with no closing card (see the README).
 - `res-sources` links each citation (`aria-label="Source N"`, target `#source-N`) to a numbered list entry. Each entry's `↑` link (`Back to citation N`) returns to `#cite-N`.

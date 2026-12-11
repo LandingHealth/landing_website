@@ -49,5 +49,5 @@ Preconditions:
 - The menu highlights by scroll position. Use `scrollIntoView({ block: "center" })`, not `scrollTo(bottom)`, when you assert on `progress`, because the last feature may never cross the viewport band when little page remains below it.
 - `scroll-mt-32` (mobile) and `scroll-mt-24` (desktop) offset the anchors under the sticky header. A shot where the feature title hides under the header is a regression.
 - A nav link sets the active id on click before the observer runs. A click assertion that passes does not prove the observer, so use the scroll recipe for that.
-- There is no revenue block here any more. `components/sections/product/MovedSections.tsx` sends `/product#revenue` to `/revenue` and `/product#security` to `/security` once the page loads. The revenue calculator lives at `/revenue#calculator`.
+- There is no revenue block here any more. `components/sections/product/MovedSections.tsx` sends `/product#revenue` to `/#calculator` and `/product#security` to `/security` once the page loads. The revenue calculator lives at `/#calculator` on the home page.
 - The videos autoplay muted and loop. Under reduced motion they do not start, and the poster shows.

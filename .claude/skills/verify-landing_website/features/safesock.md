@@ -11,7 +11,7 @@
 
 ## How to get to it (user POV)
 
-- Choose `SafeSock` in the header, footer, or phone menu.
+- Choose `SafeSock` in the footer. The header and the phone menu have no SafeSock link.
 - Old links to `/devices` redirect here.
 
 ## Driving it with verify.mjs
