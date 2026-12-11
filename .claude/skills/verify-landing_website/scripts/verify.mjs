@@ -466,10 +466,10 @@ async function checkSite(browser, baseUrl) {
       return { left: Math.round(mark.left), right: Math.round(window.innerWidth - range.getBoundingClientRect().right), markHeight, wordmarkHeight };
     });
     expect(edges.left === edges.right, `the header logo on / sits ${edges.left}px from the left edge and the last link's text ${edges.right}px from the right edge`);
-    // The header logo is the 24px mark beside the 15px wordmark.
+    // The header logo is the 24px mark beside the 17px wordmark.
     expect(
-      edges.markHeight === 24 && edges.wordmarkHeight === 15,
-      `the header logo on / has a ${edges.markHeight}px mark and a ${edges.wordmarkHeight}px wordmark, not 24px and 15px`,
+      edges.markHeight === 24 && edges.wordmarkHeight === 17,
+      `the header logo on / has a ${edges.markHeight}px mark and a ${edges.wordmarkHeight}px wordmark, not 24px and 17px`,
     );
 
     // Home and /product play the sharp desktop review cut, not the phone cut or an older 1x file.
