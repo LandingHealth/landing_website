@@ -39,3 +39,21 @@ export function CornerArcs({ className }: { className: string }) {
     </svg>
   );
 }
+
+const joinOffsets = {
+  sheet: "-bottom-40 hidden sm:block lg:-bottom-56",
+  footer: "-top-40 hidden lg:-top-88 sm:[body:has([data-closing])_&]:block",
+} as const;
+
+// The half circle on the right edge where the closing sheet meets the footer. The sheet and the footer each render the same
+// half circle at the same place and clip their own part, so the arcs cross the join with no break. The circle's middle sits on
+// the join, and 64px above the join from lg, where the larger circle would not fit in the footer. The footer's part shows only
+// on a page that ends in the closing sheet.
+export function JoinArcs({ part }: { part: keyof typeof joinOffsets }) {
+  return (
+    <div aria-hidden data-join-arcs={part} className={`pointer-events-none absolute right-0 -z-10 ${joinOffsets[part]}`}>
+      <CornerArcs className="size-40 rotate-180 lg:size-72" />
+      <CornerArcs className="size-40 -scale-x-100 lg:size-72" />
+    </div>
+  );
+}

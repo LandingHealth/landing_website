@@ -26,23 +26,22 @@ export const announcement: Announcement | null = {
 
 type FooterLink = { label: string; href: string };
 
-export const footerColumns: ReadonlyArray<ReadonlyArray<FooterLink>> = [
-  [
+// The footer's two rows: the site pages, then the contact links, which share a row with the copyright line.
+export const footerLinks: { pages: ReadonlyArray<FooterLink>; contact: ReadonlyArray<FooterLink> } = {
+  pages: [
     { label: "Product", href: "/product" },
     { label: "Getting Started", href: "/getting-started" },
     { label: "Resources", href: "/resources" },
-    { label: "Company", href: "/company" },
     { label: "Careers", href: "/careers" },
     { label: "Referral", href: "/referral" },
     { label: "Security", href: "/security" },
     { label: "Privacy", href: "/privacy" },
-    { label: "SafeSock", href: "/safesock" },
   ],
-  [
+  contact: [
     { label: "Email", href: contactHref },
     { label: "LinkedIn", href: linkedinHref },
   ],
-];
+};
 
 const buttonBase =
   "inline-flex items-center justify-center rounded-[4px] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2";

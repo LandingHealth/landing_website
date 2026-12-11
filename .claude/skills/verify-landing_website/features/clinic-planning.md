@@ -5,7 +5,7 @@
 ## Sub-features
 
 - `plan-totals` sits on top. The yearly total in `h1` size reads over "added revenue a year", and the monthly total reads over "a month in total". Both are number tickers. A visually hidden `aria-live="polite"` line reads "<monthly> a month, <yearly> a year", which is "$12,000 a month, $144,000 a year" at the defaults.
-- `plan-strip` is the phase strip, an `ol` named "One patient’s time with your clinic". "In recovery" is blue and starts at "First visit". "After discharge" is orange, starts at "Discharge" and ends in an arrowhead.
+- `plan-strip` is the share bar, `ol[data-share-bar]`, with one `li[data-share]` per stream in row order: "In recovery" in blue, "After discharge" in orange and "Home monitoring" in navy. Each span's width is that stream's share of the monthly total, so the bar moves when any number changes. The stream name sits above each span and "N% of revenue" under it, and both labels turn invisible, keeping their height, when the span is narrower than 6.75rem. A visually hidden line per span reads "<name>, N% of monthly revenue". The 4px rule under each row's result has its span's color.
 - `plan-streams` is one ruled panel of three `section`s, each labelled by its h3: `#stream-recovery` "In recovery", `#stream-after-discharge` "After discharge" and `#stream-home-monitoring` "Home monitoring". Each row multiplies two inputs and shows its monthly result over "a month".
   - In recovery multiplies `Patients using Landing in recovery` (default 40, 1 to 500) by `Reimbursement per patient each month` (default $100, $0 to $300).
   - After discharge multiplies `Patients on your program after discharge` (default 40, 1 to 500) by `Monthly program fee per patient` (default $100, $25 to $1,000).
@@ -52,7 +52,7 @@ Preconditions:
 ## Gotchas
 
 - The calculator mounts client-side through `SvelteIsland`. A screenshot taken before it mounts shows the h2 and its lead with the sky session sheet right under them. Wait for a `slider` inside `#calculator` before you assert.
-- The totals and results are number tickers that count up from 0 over 900ms the first time they come into view, and jump straight to the value under reduced motion. A ticker that has not come into view reads `$0`, so assert on the `aria-live` line instead.
+- The totals and results are number tickers that count up from 0 over 900ms the first time they come into view, and jump straight to the value under reduced motion. After that, a single change counts to the new value over 900ms. A change that arrives less than 100ms after the one before, as in a slider drag, shows the new value at once. A ticker that has not come into view reads `$0`, so assert on the `aria-live` line instead.
 - Totals use tabular numbers. A font change that drops `tabular-nums` makes the numbers jitter as they update.
 - Every input is the clinic's own estimate. The $25 fee floor is an input limit, not Landing pricing, and the note under the panel says so. Do not read it as a price claim.
 - `/resources/clinic-planning` takes two hops. A check that stops at the first hop sees `/revenue`, which is itself a redirect.

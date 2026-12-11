@@ -17,17 +17,29 @@
 	const result = $derived(revenueStreams(inputs));
 
 	const streams = [
-		{ id: "recovery", name: "In recovery", line: "Your clinic gets paid for the PT’s review of home exercise.", dot: "bg-blue", a: "recoveryPatients", b: "monitoringPerPatient", result: "recovery" },
-		{ id: "after-discharge", name: "After discharge", line: "Patients stay on a paid monthly program.", dot: "bg-orange", a: "programPatients", b: "programFee", result: "afterDischarge" },
-		{ id: "home-monitoring", name: "Home monitoring", line: "RTM payments for patients your clinic monitors at home.", dot: "ring-2 ring-inset ring-blue", a: "homePatients", b: "rtmPerPatient", result: "homeMonitoring" },
+		{ id: "recovery", name: "In recovery", line: "Your clinic gets paid for the PT’s review of home exercise.", fill: "bg-blue", rule: "border-blue", a: "recoveryPatients", b: "monitoringPerPatient", result: "recovery" },
+		{ id: "after-discharge", name: "After discharge", line: "Patients stay on a paid monthly program.", fill: "bg-orange", rule: "border-orange", a: "programPatients", b: "programFee", result: "afterDischarge" },
+		{ id: "home-monitoring", name: "Home monitoring", line: "RTM payments for patients your clinic monitors at home.", fill: "bg-navy", rule: "border-navy", a: "homePatients", b: "rtmPerPatient", result: "homeMonitoring" },
 	] as const;
 
-	// One patient's time with the clinic, drawn as a thin strip under the totals. Each span takes the colour of its row's dot.
-	// Home monitoring has no place on the strip.
-	const phases = [
-		{ ...streams[0], start: "First visit", width: "basis-[45%]", arrow: false },
-		{ ...streams[1], start: "Discharge", width: "flex-1", arrow: true },
-	];
+	// Each stream's share of the monthly total. The share is the width of the stream's span on the bar under the totals.
+	const share = (amount: number) => (result.total > 0 ? amount / result.total : 0);
+
+	// A slider drag or a held key changes the numbers every frame, and a transition restarted every frame never moves. While
+	// inputs come less than 100ms apart the share bar drops its transition, so the bar follows the drag. A lone change, such
+	// as a typed number, keeps the 300ms transition. The rows listen in the capture phase, so the flag is set before a range
+	// input's own listener writes the new value.
+	let live = $state(false);
+	let lastInput = -Infinity;
+	let quiet: ReturnType<typeof setTimeout> | undefined;
+
+	function markInput() {
+		const now = performance.now();
+		live = now - lastInput < 100;
+		lastInput = now;
+		clearTimeout(quiet);
+		quiet = setTimeout(() => (live = false), 100);
+	}
 
 	// A load with the #rtm-rates hash, or a hash change to it, opens the rate table. The island mounts after the page loads, so a
 	// load with the hash also scrolls to it.
@@ -61,30 +73,37 @@
 </div>
 <p class="sr-only" aria-live="polite">{formatDollars(result.total)} a month, {formatDollars(result.perYear)} a year</p>
 
-<ol aria-label="One patient’s time with your clinic" class="mt-10 flex">
-	{#each phases as phase (phase.id)}
-		<li class="{phase.width} min-w-0">
-			<p class="{type.small} font-semibold leading-snug">{phase.name}</p>
+<!-- The span widths follow the numbers, so the bar moves when a slider moves. A span too narrow for its two labels hides them,
+	and the rule under each row's result carries the same color. -->
+<ol data-share-bar class="mt-10 flex">
+	{#each streams as stream (stream.id)}
+		{@const part = share(result[stream.result])}
+		<li
+			data-share={stream.id}
+			class="@container min-w-0 basis-0 overflow-hidden {live ? '' : 'transition-[flex-grow] duration-300 ease-out'} motion-reduce:transition-none"
+			style:flex-grow={part}
+		>
+			<span class="sr-only">{stream.name}, {Math.round(part * 100)}% of monthly revenue</span>
+			<p aria-hidden="true" class="{type.small} invisible font-semibold leading-snug whitespace-nowrap max-sm:text-[13px] @min-[6.75rem]:visible">
+				{stream.name}
+			</p>
 			<div aria-hidden="true" class="relative mt-2 h-3">
 				<span class="absolute inset-y-0 left-0 w-0.5 bg-navy"></span>
-				<span class="absolute top-1/2 left-0 h-1.5 -translate-y-1/2 {phase.dot} {phase.arrow ? 'right-2' : 'right-0'}"></span>
-				{#if phase.arrow}
-					<svg viewBox="0 0 16 20" class="absolute top-1/2 right-0 h-3 w-2.5 -translate-y-1/2 fill-orange"><path d="M0 0 16 10 0 20Z" /></svg>
-				{/if}
+				<span class="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 {stream.fill}"></span>
 			</div>
-			<p class="{type.label} mt-2 text-slate">{phase.start}</p>
+			<p aria-hidden="true" class="{type.label} invisible mt-2 whitespace-nowrap text-slate @min-[6.75rem]:visible">
+				{Math.round(part * 100)}% of revenue
+			</p>
 		</li>
 	{/each}
 </ol>
 
-<div class="mt-8 divide-y divide-hair border-y border-hair">
+<div class="mt-8 divide-y divide-hair border-y border-hair" oninputcapture={markInput}>
 	{#each streams as stream (stream.id)}
 		<section aria-labelledby="stream-{stream.id}" class="grid gap-y-4 py-6 xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-x-10">
 			<div>
-				<h3 id="stream-{stream.id}" class="{type.small} flex items-center gap-2 font-semibold leading-snug">
-					<span aria-hidden="true" class="size-2.5 shrink-0 rounded-full {stream.dot}"></span>{stream.name}
-				</h3>
-				<p class="{smallLabel} pl-4.5">{stream.line}</p>
+				<h3 id="stream-{stream.id}" class="{type.small} font-semibold leading-snug">{stream.name}</h3>
+				<p class={smallLabel}>{stream.line}</p>
 			</div>
 			<div class={equation}>
 				<RangeField name={stream.a} bind:value={inputs[stream.a]} />
@@ -93,7 +112,7 @@
 				<div class="col-span-3 mt-5 flex items-start gap-3 sm:contents">
 					<span class={operator} aria-hidden="true">=</span>
 					<p class="min-w-0 sm:row-span-2 sm:grid sm:grid-rows-subgrid">
-						<span class="{rowNumber} block border-b border-transparent pb-1.5"><NumberTicker value={result[stream.result]} prefix="$" /></span>
+						<span class="{rowNumber} block border-b-4 pb-[3px] {stream.rule}"><NumberTicker value={result[stream.result]} prefix="$" /></span>
 						<span class="{smallLabel} mt-1.5 block">a month</span>
 					</p>
 				</div>

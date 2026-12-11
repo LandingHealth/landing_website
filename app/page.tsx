@@ -13,7 +13,7 @@ import { announcement, container, focusRing, type } from "@/lib/site";
 
 // The review row copies the step rows on /getting-started: a heading in the first quarter, the visual across the other three.
 const row = "grid items-center gap-6 lg:grid-cols-4 lg:gap-x-10";
-const textLink = `rounded-sm font-medium text-navy underline-offset-4 hover:underline ${focusRing}`;
+const textLink = `inline-block py-0.5 rounded-sm font-medium text-navy underline-offset-4 hover:underline ${focusRing}`;
 
 // The hero fills the first screen under the header (65px) and the announcement bar (40px), so the next sheet starts below the fold.
 const heroHeight = announcement ? "min-h-[calc(100svh-105px)]" : "min-h-[calc(100svh-65px)]";

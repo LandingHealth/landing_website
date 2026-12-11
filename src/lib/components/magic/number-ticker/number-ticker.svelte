@@ -28,6 +28,7 @@
 	let spanRef: HTMLSpanElement | null = $state(null);
 	let displayed = $state(untrack(() => startValue));
 	let started = false;
+	let lastChange = -Infinity;
 
 	const formatter = $derived(
 		new Intl.NumberFormat("en-US", {
@@ -48,9 +49,14 @@
 		const target = value;
 		const from = untrack(() => displayed);
 		const wait = started ? 0 : delay * 1000;
+		// A value that changes again less than 100ms after the last change, as in a slider drag, shows at once. A count
+		// restarted every frame never reaches its first step.
+		const now = performance.now();
+		const rapid = started && now - lastChange < 100;
+		lastChange = now;
 		started = true;
 
-		if (from === target || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		if (from === target || rapid || matchMedia("(prefers-reduced-motion: reduce)").matches) {
 			displayed = target;
 			return;
 		}

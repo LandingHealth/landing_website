@@ -1,6 +1,6 @@
 # Product
 
-`/product` (title `Product | Landing`) explains the Landing loop between visits. It has the h1 "From home exercise to the next visit", the FeatureTour with a sticky menu and three features, "What Landing measures in each home video" with three figures, Documentation with a sample export, then the closing card (see the README).
+`/product` (title `Product | Landing`) explains the Landing loop between visits. It has the h1 "From home exercise to the next visit", the FeatureTour with a sticky menu and three features, "What Landing measures in each home video" with three figures, Documentation with a sample export, then the closing sheet (see the README).
 
 ## Sub-features
 

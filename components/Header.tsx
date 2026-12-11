@@ -12,7 +12,7 @@ import { contactHref, demoHref, focusRing, navigation } from "@/lib/site";
 const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
 // Pages whose hero holds its own demo button (marked data-header-cta). Listed so the server render already hides the header copy.
-const heroCtaPaths = new Set(["/", "/product", "/getting-started", "/safesock"]);
+const heroCtaPaths = new Set(["/", "/product", "/getting-started"]);
 
 function useHeroCtaVisible(pathname: string) {
   const [observed, setObserved] = useState<{ pathname: string; visible: boolean } | null>(null);
@@ -141,8 +141,9 @@ export default function Header() {
         <Link href="/" aria-label="Landing Health home" className={`shrink-0 rounded-sm ${focusRing}`}>
           <BrandLockup wordmarkClassName="hidden h-[17px] min-[380px]:block" />
         </Link>
-        <div className="flex items-center gap-2 lg:gap-8">
-          <nav aria-label="Primary navigation" className="hidden items-center gap-2 lg:flex xl:gap-5">
+        <div className="flex items-center gap-2 lg:gap-0">
+          {/* The last link's text ends 24px from the window's edge, the same distance as the logo on the left. */}
+          <nav aria-label="Primary navigation" className="hidden items-center gap-2 lg:-mr-2 lg:flex xl:gap-5">
             {navigation.map(({ label, href }) => {
               const active = isActive(pathname, href);
               return (
@@ -161,7 +162,10 @@ export default function Header() {
             inert={heroCtaVisible}
             className={`overflow-hidden transition-[max-width,opacity] duration-700 ease-out motion-reduce:transition-none ${heroCtaVisible ? "max-w-0 opacity-0" : "max-w-48 opacity-100"}`}
           >
-            <ButtonLink href={demoHref} variant="primary" size="sm" className="whitespace-nowrap">Book a demo</ButtonLink>
+            {/* The space before the button sits inside the wrapper, so the space closes with the button. */}
+            <div className="lg:pl-10">
+              <ButtonLink href={demoHref} variant="primary" size="sm" className="whitespace-nowrap">Book a demo</ButtonLink>
+            </div>
           </div>
           {phone ? <PhoneMenu pathname={pathname} /> : <DropdownMenu pathname={pathname} />}
         </div>

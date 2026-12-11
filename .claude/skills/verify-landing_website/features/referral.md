@@ -7,11 +7,11 @@
 - `referral-hero` renders the eyebrow "Referral program", the h1, and the reward.
 - `referral-steps` renders three numbered cards with icons, "Book a call", "Introduce us", and "Get paid". The first has a `Book a call with us` link to Calendly.
 - `referral-rules` renders five question and answer rows in a `<dl>`, from "Who can refer a clinic?" to "Where are the terms?".
-- The page ends at its last section, then the footer. It has no closing card (see the README).
+- The page ends at its last section, then the footer. It has no closing sheet (see the README).
 
 ## How to get to it (user POV)
 
-- Choose `Referral` in the footer under "Legal and trust".
+- Choose `Referral` in the footer.
 
 ## Driving it with verify.mjs
 

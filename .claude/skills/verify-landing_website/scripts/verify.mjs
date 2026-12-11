@@ -34,9 +34,9 @@ const MEASURED_FIGURES = ["43", "5,952"];
 // The desktop PT review cut is 2236 px wide, twice its largest display width at 1280.
 const REVIEW_VIDEO_WIDTH = 2236;
 
-// The closing card renders last in <main> on the pages that sell, and nowhere else.
+// The closing sheet renders last in <main> on the pages that sell, and nowhere else. It ends on the footer with no space between.
 const CLOSING_ROUTES = ["/", "/product", "/getting-started"];
-const NO_CLOSING_ROUTES = ["/company", "/resources", "/careers"];
+const NO_CLOSING_ROUTES = ["/resources", "/careers"];
 
 const NAVIGATION = [
   ["Product", "/product"],
@@ -293,8 +293,8 @@ async function checkLinks(urls, origin) {
   return results;
 }
 
-// Site-wide claims that a per-page check cannot see: header and footer links, the SafeSock page, the /revenue redirect,
-// the home hero, the calculator on the home page, and which pages end on the closing card.
+// Site-wide claims that a per-page check cannot see: header and footer links, the /safesock, /company and /revenue
+// redirects, the home hero, the calculator on the home page, which pages end on the closing sheet, and the footer.
 async function checkSite(browser, baseUrl) {
   const findings = [];
   const expect = (ok, message) => {
@@ -310,13 +310,11 @@ async function checkSite(browser, baseUrl) {
       .evaluateAll((links) => links.map((a) => `${a.textContent.trim()} ${a.getAttribute("href")}`));
     const expected = NAVIGATION.map(([text, href]) => `${text} ${href}`);
     expect(nav.join(", ") === expected.join(", "), `header nav reads ${nav.join(", ")}, not ${expected.join(", ")}`);
-    // /safesock and /company have no header tab, so the footer links are the way to those pages. /revenue is a redirect, so
-    // the footer does not link to it.
-    for (const href of ["/safesock", "/company"]) {
-      expect((await page.locator(`footer a[href="${href}"]`).count()) > 0, `footer has no link to ${href}`);
+    // /safesock, /company and /revenue are redirects, so the footer does not link to them.
+    for (const href of ["/safesock", "/company", "/revenue"]) {
+      const count = await page.locator(`footer a[href="${href}"]`).count();
+      expect(count === 0, `footer links to ${href} ${count} time(s), not 0`);
     }
-    const revenueLinks = await page.locator('footer a[href="/revenue"]').count();
-    expect(revenueLinks === 0, `footer links to /revenue ${revenueLinks} time(s), not 0`);
 
     // The home hero: it fills the first screen, its h1 reads on three lines, and it holds no figure, no radio and no input. Its
     // one control is the reveal divider, which the motion check below counts. The left column holds the h1, one lead
@@ -355,7 +353,7 @@ async function checkSite(browser, baseUrl) {
     await page.setViewportSize(VIEWPORTS.desktop.viewport);
 
     // The home page has no SafeSock row. The section right under the hero is #calculator, with its h2 and the calculator. The
-    // last section before the closing card holds the Awarded by marquee. Sections nested in a section, such as the
+    // last section before the closing sheet holds the Awarded by marquee. Sections nested in a section, such as the
     // calculator's stream rows, do not count. The calculator mounts after load, so its headings appear once the first stream
     // heading does.
     const safesockRow = await page.locator("main a", { hasText: "See SafeSock" }).count();
@@ -372,6 +370,60 @@ async function checkSite(browser, baseUrl) {
     });
     expect(order.afterHero === "calculator", `the section after the hero on / has the id ${order.afterHero}, not calculator`);
     expect(order.awardsBeforeClosing, `the last section before [data-closing] on / holds no h2 "Awarded by"`);
+
+    // The setup section is a timeline. Three numbered rings sit centered on one blue line that starts at the first ring and
+    // ends in an arrowhead at the 15 minutes figure. From 1024px the line runs across and passes the middle of the digits.
+    // Below 1024px the line runs down and the figure sits under the arrowhead.
+    for (const width of [1440, 1024, 390, 320]) {
+      await page.setViewportSize({ width, height: VIEWPORTS.desktop.viewport.height });
+      const timeline = await page.locator("main [data-setup-timeline]").evaluateAll((roots) => {
+        const root = roots[0];
+        if (roots.length !== 1) return { count: roots.length };
+        const box = (selector) => root.querySelector(selector)?.getBoundingClientRect();
+        const [line, arrow, figure] = [box("[data-setup-line]"), box("[data-setup-arrow]"), box("[data-setup-figure]")];
+        const steps = [...root.querySelectorAll("ol > li")];
+        if (!line || !arrow || !figure || steps.length !== 3) return { count: 1, steps: steps.length, parts: Boolean(line && arrow && figure) };
+        const across = line.width > line.height;
+        const middle = (rect) => (across ? (rect.top + rect.bottom) / 2 : (rect.left + rect.right) / 2);
+        const rings = steps.map((step) => step.querySelector("span").getBoundingClientRect());
+        const names = steps.map((step) => step.querySelector("h3"));
+        // The digits' middle is half their drawn height above the baseline, which a zero-size inline box marks.
+        const digits = root.querySelector("[data-setup-figure] > span");
+        const probe = digits.appendChild(document.createElement("span"));
+        probe.style.cssText = "display:inline-block;width:0;height:0";
+        const baseline = probe.getBoundingClientRect().bottom;
+        probe.remove();
+        const font = getComputedStyle(digits);
+        const pen = document.createElement("canvas").getContext("2d");
+        pen.font = `${font.fontWeight} ${font.fontSize} ${font.fontFamily}`;
+        const ink = pen.measureText(digits.textContent);
+        return {
+          count: 1,
+          steps: 3,
+          parts: true,
+          across,
+          numerals: rings.length === 3 ? steps.map((step) => step.querySelector("span").textContent.trim()).join("") : "",
+          offRing: Math.max(...rings.map((ring) => Math.abs(middle(line) - middle(ring)))),
+          start: across ? line.left - (rings[0].left + rings[0].right) / 2 : line.top - (rings[0].top + rings[0].bottom) / 2,
+          arrowToFigure: across ? figure.left - arrow.right : figure.top - arrow.bottom,
+          offDigits: across ? baseline - (ink.actualBoundingBoxAscent - ink.actualBoundingBoxDescent) / 2 - middle(line) : 0,
+          nameLines: Math.max(...names.map((name) => Math.round(name.getBoundingClientRect().height / parseFloat(getComputedStyle(name).lineHeight)))),
+          sideways: document.documentElement.scrollWidth - window.innerWidth,
+        };
+      });
+      const at = `the setup timeline on / in a ${width}px window`;
+      expect(timeline.count === 1 && timeline.steps === 3 && timeline.parts, `${at} has ${timeline.count} root(s), ${timeline.steps ?? 0} step(s) and ${timeline.parts ? "its" : "not its"} line, arrowhead and figure`);
+      if (timeline.count !== 1 || timeline.steps !== 3 || !timeline.parts) continue;
+      expect(timeline.across === width >= 1024, `${at} runs ${timeline.across ? "across" : "down"}`);
+      expect(timeline.numerals === "123", `${at} numbers its rings ${timeline.numerals}, not 123`);
+      expect(timeline.offRing <= 1, `${at} has a ring ${timeline.offRing}px off the line`);
+      expect(Math.abs(timeline.start) <= 1, `${at} starts its line ${timeline.start}px from the middle of the first ring`);
+      expect(timeline.arrowToFigure >= 0 && timeline.arrowToFigure <= 40, `${at} leaves ${timeline.arrowToFigure}px between the arrowhead and the 15 minutes figure, not 0 to 40`);
+      expect(Math.abs(timeline.offDigits) <= 2, `${at} passes ${timeline.offDigits}px from the middle of the 15`);
+      expect(timeline.nameLines <= 2, `${at} wraps a step name to ${timeline.nameLines} lines`);
+      expect(timeline.sideways === 0, `${at} scrolls sideways by ${timeline.sideways}px`);
+    }
+    await page.setViewportSize(VIEWPORTS.desktop.viewport);
     const calculator = page.locator("main #calculator");
     const mounted = await calculator.locator("#stream-recovery").waitFor({ timeout: 10_000 }).then(
       () => true,
@@ -385,6 +437,34 @@ async function checkSite(browser, baseUrl) {
       headings.join(" | ") === CALCULATOR_HEADINGS.join(" | "),
       `#calculator on / holds the headings ${JSON.stringify(headings)}, not ${JSON.stringify(CALCULATOR_HEADINGS)}`,
     );
+
+    // The share bar has one span per stream, and a span's width follows its stream's share of the monthly total. The fourth
+    // slider is the program fee, so raising it to its maximum widens the After discharge span.
+    const shareWidths = () =>
+      calculator.locator("[data-share]").evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width)));
+    const sharesBefore = await shareWidths();
+    expect(sharesBefore.length === 3, `#calculator on / holds ${sharesBefore.length} share bar span(s), not 3`);
+    await calculator.locator('input[type="range"]').nth(3).evaluate((input) => {
+      input.value = input.max;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await page.waitForFunction((before) => document.querySelector('[data-share="after-discharge"]')?.getBoundingClientRect().width > before, sharesBefore[1] ?? 0, { timeout: 5_000 }).catch(() => {});
+    const sharesAfter = await shareWidths();
+    expect(
+      sharesAfter[1] > sharesBefore[1],
+      `the After discharge span on / is ${sharesAfter[1]}px wide once the program fee is at its maximum, not wider than ${sharesBefore[1]}px`,
+    );
+
+    // While the header's Book a demo button is hidden, the logo and the last link's text sit the same distance from the window's edges.
+    await page.locator("header div[inert]").waitFor({ state: "attached", timeout: 5_000 }).catch(() => {});
+    const edges = await page.evaluate(() => {
+      const header = document.querySelector("header");
+      const mark = header.querySelector("a svg").getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents([...header.querySelectorAll('nav[aria-label="Primary navigation"] a')].at(-1));
+      return { left: Math.round(mark.left), right: Math.round(window.innerWidth - range.getBoundingClientRect().right) };
+    });
+    expect(edges.left === edges.right, `the header logo on / sits ${edges.left}px from the left edge and the last link's text ${edges.right}px from the right edge`);
 
     // Home and /product play the sharp desktop review cut, not the phone cut or an older 1x file.
     for (const route of ["/", "/product"]) {
@@ -432,15 +512,84 @@ async function checkSite(browser, baseUrl) {
 
     for (const route of [...CLOSING_ROUTES, ...NO_CLOSING_ROUTES]) {
       await page.goto(baseUrl + route, { waitUntil: "load", timeout: 60_000 });
-      const closing = await page.evaluate(() => ({
-        count: document.querySelectorAll("[data-closing]").length,
-        last: Boolean(document.querySelector("main")?.lastElementChild?.matches("[data-closing]")),
-      }));
+      const closing = await page.evaluate(() => {
+        const sheet = document.querySelector("[data-closing] > div");
+        const footer = document.querySelector("footer");
+        return {
+          count: document.querySelectorAll("[data-closing]").length,
+          last: Boolean(document.querySelector("main")?.lastElementChild?.matches("[data-closing]")),
+          gap: sheet && footer ? Math.round(footer.getBoundingClientRect().top - sheet.getBoundingClientRect().bottom) : null,
+        };
+      });
       if (CLOSING_ROUTES.includes(route)) {
-        expect(closing.count === 1 && closing.last, `${route} has ${closing.count} closing card(s)${closing.last ? "" : ", not last in <main>"}`);
+        expect(closing.count === 1 && closing.last, `${route} has ${closing.count} closing sheet(s)${closing.last ? "" : ", not last in <main>"}`);
+        expect(closing.gap === 0, `${route} leaves ${closing.gap}px between the closing sheet and the footer, not 0`);
       } else {
-        expect(closing.count === 0, `${route} renders the closing card`);
+        expect(closing.count === 0, `${route} renders the closing sheet`);
       }
+
+      // The footer has no top border and holds two rows of links. On a page that ends in the closing sheet, the sheet and
+      // the footer each draw the same half circle of arcs on the right edge from 640px and clip their own part.
+      for (const width of [1440, 1024, 768, 390]) {
+        await page.setViewportSize({ width, height: VIEWPORTS.desktop.viewport.height });
+        const join = await page.evaluate(() => {
+          const footer = document.querySelector("footer");
+          const sheet = document.querySelector("[data-closing] > div");
+          const shown = (name) => {
+            const part = document.querySelector(`[data-join-arcs="${name}"]`);
+            return part && getComputedStyle(part).display !== "none" ? part.getBoundingClientRect() : null;
+          };
+          const [upper, lower] = [shown("sheet"), shown("footer")];
+          const rows = new Map();
+          for (const item of footer.querySelectorAll("ul:first-of-type > li")) {
+            const top = Math.round(item.getBoundingClientRect().top);
+            rows.set(top, (rows.get(top) ?? 0) + 1);
+          }
+          const found = {
+            border: getComputedStyle(footer).borderTopWidth,
+            rows: [...rows.values()],
+            sameColor: sheet ? getComputedStyle(sheet).backgroundColor === getComputedStyle(footer).backgroundColor : null,
+            parts: [Boolean(upper), Boolean(lower)],
+            sideways: document.documentElement.scrollWidth - window.innerWidth,
+          };
+          if (!upper || !lower || !sheet) return found;
+          // The outer arc's radius is 235 of the 320 units in the box that CornerArcs draws in.
+          const [x, y, radius] = [upper.right, (upper.top + upper.bottom) / 2, (upper.width * 235) / 320];
+          const clear = (rect) =>
+            Math.hypot(x - Math.min(Math.max(x, rect.left), rect.right), y - Math.min(Math.max(y, rect.top), rect.bottom)) - radius;
+          const heading = document.createRange();
+          heading.selectNodeContents(sheet.querySelector("h2"));
+          return {
+            ...found,
+            apart: Math.max(...["left", "top", "width", "height"].map((side) => Math.abs(upper[side] - lower[side]))),
+            fromRightEdge: Math.round(window.innerWidth - x),
+            belowFooter: Math.round(y + radius - footer.getBoundingClientRect().bottom),
+            toLinks: Math.round(Math.min(...[...footer.querySelectorAll("a")].map((a) => clear(a.getBoundingClientRect())))),
+            toHeading: Math.round(Math.min(...[...heading.getClientRects()].map(clear))),
+          };
+        });
+        const where = `${route} at ${width}px`;
+        expect(join.border === "0px", `the footer on ${where} has a ${join.border} top border, not 0px`);
+        expect(width < 1024 || join.rows.length === 1, `the footer's page links on ${where} take ${join.rows.length} rows, not 1`);
+        expect(!join.rows.includes(1), `the footer on ${where} leaves one page link alone on a row`);
+        expect(join.sideways <= 0, `${where} scrolls sideways by ${join.sideways}px`);
+        const wanted = CLOSING_ROUTES.includes(route) && width >= 640;
+        expect(
+          join.parts[0] === wanted && join.parts[1] === wanted,
+          `${where} shows the join arcs in the sheet ${join.parts[0]} and in the footer ${join.parts[1]}, not both ${wanted}`,
+        );
+        if (CLOSING_ROUTES.includes(route)) {
+          expect(join.sameColor === true, `the closing sheet and the footer on ${where} differ in background color`);
+        }
+        if (wanted && join.parts[0] && join.parts[1]) {
+          expect(join.apart <= 0.5, `the two parts of the join arcs on ${where} sit ${join.apart}px apart, not 0`);
+          expect(join.fromRightEdge === 0, `the join circle's middle on ${where} is ${join.fromRightEdge}px from the right edge, not 0`);
+          expect(join.belowFooter <= 0, `the join circle on ${where} passes the footer's bottom edge by ${join.belowFooter}px`);
+          expect(join.toLinks >= 24, `the join circle on ${where} comes within ${join.toLinks}px of a footer link, under 24`);
+          expect(join.toHeading >= 24, `the join circle on ${where} comes within ${join.toHeading}px of the heading, under 24`);
+        }
+      }
+      await page.setViewportSize(VIEWPORTS.desktop.viewport);
     }
   } catch (error) {
     findings.push(`harness: ${error.message.split("\n")[0]}`);
@@ -520,11 +669,61 @@ async function checkSite(browser, baseUrl) {
     await motion.close();
   }
 
-  const safesock = await fetch(baseUrl + "/safesock", { redirect: "manual" }).then(
-    (response) => response.status,
-    (error) => error.message,
-  );
-  expect(safesock === 200, `/safesock returned ${safesock}, not 200`);
+  // The share bar follows a slider drag at once. A change that comes less than 100ms after the one before skips the span's
+  // 300ms transition, so while the pointer is still down the In recovery span shows the share the slider asks for. The
+  // second slider is the In recovery reimbursement, 0 to 300, so a drag from end to end takes that share from 0% to 60%.
+  // The transition is off under reduced motion, so this check gets its own context with motion on.
+  const drag = await browser.newContext(VIEWPORTS.desktop);
+  try {
+    const page = await drag.newPage();
+    await page.goto(baseUrl + "/", { waitUntil: "load", timeout: 60_000 });
+    const slider = page.locator('main #calculator input[type="range"]').nth(1);
+    await slider.waitFor({ timeout: 10_000 });
+    await slider.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1000);
+    const box = await slider.boundingBox();
+    const y = box.y + box.height / 2;
+    const [from, to] = [box.x + 10, box.x + box.width - 10];
+    await page.mouse.move(from, y);
+    await page.mouse.down();
+    await page.waitForTimeout(400);
+    // One move per 60Hz frame for one second, on a fixed schedule so a slow move does not stretch the drag.
+    const moves = 60;
+    const start = Date.now();
+    for (let i = 1; i <= moves; i++) {
+      await page.mouse.move(from + ((to - from) * i) / moves, y);
+      const wait = start + (i * 1000) / moves - Date.now();
+      if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+    }
+    const share = await page.locator('main #calculator [data-share="recovery"]').evaluate((span) => ({
+      asked: Number(/(\d+)% of monthly revenue/.exec(span.querySelector(".sr-only")?.textContent ?? "")?.[1] ?? NaN) / 100,
+      shown: span.getBoundingClientRect().width / span.parentElement.getBoundingClientRect().width,
+    }));
+    await page.mouse.up();
+    // The asked share is the span's whole percent from its screen reader line, so a span that follows the drag sits within
+    // half a point of it.
+    expect(
+      Math.abs(share.shown - share.asked) <= 0.01,
+      `the In recovery span on / shows a share of ${share.shown.toFixed(3)} during a fast drag of its reimbursement slider, not within 0.01 of the ${share.asked} the slider asks for before release`,
+    );
+  } catch (error) {
+    findings.push(`harness: share bar drag ${error.message.split("\n")[0]}`);
+  } finally {
+    await drag.close();
+  }
+
+  // /safesock and /company were removed and are temporary redirects to the home page.
+  for (const route of ["/safesock", "/company"]) {
+    const answer = await fetch(baseUrl + route, { redirect: "manual" }).then(
+      (response) => ({ status: response.status, location: response.headers.get("location") ?? "" }),
+      (error) => ({ status: error.message, location: "" }),
+    );
+    const target = answer.location ? new URL(answer.location, baseUrl) : null;
+    expect(
+      answer.status === 307 && target?.pathname === "/" && !target.search && !target.hash,
+      `GET ${route} answered ${answer.status} with location ${JSON.stringify(answer.location)}, not 307 to /`,
+    );
+  }
 
   // /revenue is a temporary redirect to the calculator on the home page.
   const revenue = await fetch(baseUrl + "/revenue", { redirect: "manual" }).then(
@@ -564,7 +763,7 @@ function printSummary(pages, links, site, outDir) {
   const brokenLinks = links.filter((l) => !l.ok);
   console.log(`\nlinks: ${links.length} same-origin checked, ${brokenLinks.length} broken`);
   for (const l of brokenLinks) console.log(`  ${l.status} ${l.url}${l.final !== l.url ? ` -> ${l.final}` : ""} (from ${l.from.join(", ")})`);
-  console.log(`site: ${site.length} finding(s) across header nav, footer links, /safesock, the /revenue redirect, the home hero, the home calculator and the closing card`);
+  console.log(`site: ${site.length} finding(s) across header nav, footer links, the /safesock, /company and /revenue redirects, the home hero, the home calculator, the closing sheet and the footer`);
   for (const finding of site) console.log(`  FAIL site: ${finding.slice(0, 220)}`);
   for (const p of pages) {
     for (const n of names) {

@@ -77,7 +77,8 @@ export default function GettingStartedPage() {
         </ol>
       </Sheet>
 
-      <Sheet round="top" bleed className={`${container} flex min-h-[calc(100svh-4.25rem)] flex-col py-4 sm:py-6`}>
+      {/* The wider space under the navy card keeps it apart from the navy closing sheet. */}
+      <Sheet round="top" bleed className={`${container} flex min-h-[calc(100svh-4.25rem)] flex-col pt-4 pb-12 sm:pt-6 sm:pb-16`}>
         <div className="grid flex-1 content-center items-center gap-4 rounded-3xl bg-navy px-5 py-5 text-white sm:gap-10 sm:p-12 lg:grid-cols-2 lg:gap-x-20 lg:p-16">
           <SectionHeading
             align="left"
