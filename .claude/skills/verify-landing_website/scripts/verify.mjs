@@ -294,7 +294,7 @@ async function checkLinks(urls, origin) {
 }
 
 // Site-wide claims that a per-page check cannot see: header and footer links, the /safesock, /company and /revenue
-// redirects, the home hero, the calculator on the home page, and which pages end on the closing sheet.
+// redirects, the home hero, the calculator on the home page, which pages end on the closing sheet, and the footer.
 async function checkSite(browser, baseUrl) {
   const findings = [];
   const expect = (ok, message) => {
@@ -527,6 +527,69 @@ async function checkSite(browser, baseUrl) {
       } else {
         expect(closing.count === 0, `${route} renders the closing sheet`);
       }
+
+      // The footer has no top border and holds two rows of links. On a page that ends in the closing sheet, the sheet and
+      // the footer each draw the same half circle of arcs on the right edge from 640px and clip their own part.
+      for (const width of [1440, 1024, 768, 390]) {
+        await page.setViewportSize({ width, height: VIEWPORTS.desktop.viewport.height });
+        const join = await page.evaluate(() => {
+          const footer = document.querySelector("footer");
+          const sheet = document.querySelector("[data-closing] > div");
+          const shown = (name) => {
+            const part = document.querySelector(`[data-join-arcs="${name}"]`);
+            return part && getComputedStyle(part).display !== "none" ? part.getBoundingClientRect() : null;
+          };
+          const [upper, lower] = [shown("sheet"), shown("footer")];
+          const rows = new Map();
+          for (const item of footer.querySelectorAll("ul:first-of-type > li")) {
+            const top = Math.round(item.getBoundingClientRect().top);
+            rows.set(top, (rows.get(top) ?? 0) + 1);
+          }
+          const found = {
+            border: getComputedStyle(footer).borderTopWidth,
+            rows: [...rows.values()],
+            sameColor: sheet ? getComputedStyle(sheet).backgroundColor === getComputedStyle(footer).backgroundColor : null,
+            parts: [Boolean(upper), Boolean(lower)],
+            sideways: document.documentElement.scrollWidth - window.innerWidth,
+          };
+          if (!upper || !lower || !sheet) return found;
+          // The outer arc's radius is 235 of the 320 units in the box that CornerArcs draws in.
+          const [x, y, radius] = [upper.right, (upper.top + upper.bottom) / 2, (upper.width * 235) / 320];
+          const clear = (rect) =>
+            Math.hypot(x - Math.min(Math.max(x, rect.left), rect.right), y - Math.min(Math.max(y, rect.top), rect.bottom)) - radius;
+          const heading = document.createRange();
+          heading.selectNodeContents(sheet.querySelector("h2"));
+          return {
+            ...found,
+            apart: Math.max(...["left", "top", "width", "height"].map((side) => Math.abs(upper[side] - lower[side]))),
+            fromRightEdge: Math.round(window.innerWidth - x),
+            belowFooter: Math.round(y + radius - footer.getBoundingClientRect().bottom),
+            toLinks: Math.round(Math.min(...[...footer.querySelectorAll("a")].map((a) => clear(a.getBoundingClientRect())))),
+            toHeading: Math.round(Math.min(...[...heading.getClientRects()].map(clear))),
+          };
+        });
+        const where = `${route} at ${width}px`;
+        expect(join.border === "0px", `the footer on ${where} has a ${join.border} top border, not 0px`);
+        expect(width < 1024 || join.rows.length === 1, `the footer's page links on ${where} take ${join.rows.length} rows, not 1`);
+        expect(!join.rows.includes(1), `the footer on ${where} leaves one page link alone on a row`);
+        expect(join.sideways <= 0, `${where} scrolls sideways by ${join.sideways}px`);
+        const wanted = CLOSING_ROUTES.includes(route) && width >= 640;
+        expect(
+          join.parts[0] === wanted && join.parts[1] === wanted,
+          `${where} shows the join arcs in the sheet ${join.parts[0]} and in the footer ${join.parts[1]}, not both ${wanted}`,
+        );
+        if (CLOSING_ROUTES.includes(route)) {
+          expect(join.sameColor === true, `the closing sheet and the footer on ${where} differ in background color`);
+        }
+        if (wanted && join.parts[0] && join.parts[1]) {
+          expect(join.apart <= 0.5, `the two parts of the join arcs on ${where} sit ${join.apart}px apart, not 0`);
+          expect(join.fromRightEdge === 0, `the join circle's middle on ${where} is ${join.fromRightEdge}px from the right edge, not 0`);
+          expect(join.belowFooter <= 0, `the join circle on ${where} passes the footer's bottom edge by ${join.belowFooter}px`);
+          expect(join.toLinks >= 24, `the join circle on ${where} comes within ${join.toLinks}px of a footer link, under 24`);
+          expect(join.toHeading >= 24, `the join circle on ${where} comes within ${join.toHeading}px of the heading, under 24`);
+        }
+      }
+      await page.setViewportSize(VIEWPORTS.desktop.viewport);
     }
   } catch (error) {
     findings.push(`harness: ${error.message.split("\n")[0]}`);
@@ -657,7 +720,7 @@ function printSummary(pages, links, site, outDir) {
   const brokenLinks = links.filter((l) => !l.ok);
   console.log(`\nlinks: ${links.length} same-origin checked, ${brokenLinks.length} broken`);
   for (const l of brokenLinks) console.log(`  ${l.status} ${l.url}${l.final !== l.url ? ` -> ${l.final}` : ""} (from ${l.from.join(", ")})`);
-  console.log(`site: ${site.length} finding(s) across header nav, footer links, the /safesock, /company and /revenue redirects, the home hero, the home calculator and the closing sheet`);
+  console.log(`site: ${site.length} finding(s) across header nav, footer links, the /safesock, /company and /revenue redirects, the home hero, the home calculator, the closing sheet and the footer`);
   for (const finding of site) console.log(`  FAIL site: ${finding.slice(0, 220)}`);
   for (const p of pages) {
     for (const n of names) {

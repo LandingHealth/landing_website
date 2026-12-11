@@ -11,7 +11,7 @@
 
 ## How to get to it (user POV)
 
-- Choose `Referral` in the footer under "Legal and trust".
+- Choose `Referral` in the footer.
 
 ## Driving it with verify.mjs
 
