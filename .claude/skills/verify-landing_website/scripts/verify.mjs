@@ -44,8 +44,8 @@ const NAVIGATION = [
   ["Resources", "/resources"],
 ];
 
-// The headings in the #calculator sheet on / in page order: the sheet's h2, the stream names in RevenueCalculator.svelte, the
-// rate groups from rtmCodeGroups in lib/revenue.ts, then the Awarded by marquee. Change them together.
+// The headings in the #calculator sheet on / in page order: the sheet's h2, the stream names in RevenueCalculator.svelte, then
+// the rate groups from rtmCodeGroups in lib/revenue.ts. Change them together.
 const CALCULATOR_HEADINGS = [
   "h2 How Landing adds revenue to your clinic.",
   "h3 In recovery",
@@ -54,8 +54,9 @@ const CALCULATOR_HEADINGS = [
   "h4 Setup",
   "h4 Device supply",
   "h4 Treatment management",
-  "h2 Awarded by",
 ];
+// The one lead sentence under the home h1, with its curly apostrophes.
+const HERO_LEAD = "Landing measures each patient’s home exercise video, and Medicare pays the clinic each month for the PT’s review.";
 
 function parseArgs(argv) {
   const args = { build: true, doctor: false, routes: null, out: null, port: null, concurrency: 4 };
@@ -318,8 +319,8 @@ async function checkSite(browser, baseUrl) {
     expect(revenueLinks === 0, `footer links to /revenue ${revenueLinks} time(s), not 0`);
 
     // The home hero: it fills the first screen, its h1 reads on three lines, and it holds no figure, no radio and no input. Its
-    // one control is the reveal divider, which the motion check below counts. The line under the buttons links to the
-    // calculator on the same page.
+    // one control is the reveal divider, which the motion check below counts. The left column holds the h1, one lead
+    // sentence and the two buttons, and no link to the calculator, which is the next section down.
     const hero = page.locator("main [data-hero-reveal]");
     const [heroBottom, windowHeight] = await hero.evaluate((el) => [Math.round(el.closest("section").getBoundingClientRect().bottom + window.scrollY), window.innerHeight]);
     expect(heroBottom >= windowHeight, `the hero section on / ends at ${heroBottom}px in a ${windowHeight}px window, so the next section shows on the first screen`);
@@ -329,11 +330,12 @@ async function checkSite(browser, baseUrl) {
     expect(radios === 0, `the hero on / holds ${radios} radio element(s), not 0`);
     const inputs = await hero.locator('input:not([type="hidden"]), textarea, [role="textbox"], [role="spinbutton"]').count();
     expect(inputs === 0, `the hero on / holds ${inputs} input(s), not 0`);
-    const calculatorLinks = await hero.getByRole("link", { name: "Open the revenue calculator", exact: true }).evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-    expect(
-      calculatorLinks.length === 1 && calculatorLinks[0] === "/#calculator",
-      `the hero on / has "Open the revenue calculator" links to ${JSON.stringify(calculatorLinks)}, not one to /#calculator`,
-    );
+    const leads = await hero.locator("p").evaluateAll((ps, text) => ps.filter((p) => p.textContent.replace(/\s+/g, " ").trim() === text).length, HERO_LEAD);
+    expect(leads === 1, `the hero on / holds ${leads} <p> element(s) that read "${HERO_LEAD}", not 1`);
+    const leftLinks = await hero.locator(":scope > div:first-child").locator("a[href], [role='link']").evaluateAll((links) => links.map((a) => a.getAttribute("href") ?? ""));
+    expect(leftLinks.length === 2, `the hero's left column on / holds ${leftLinks.length} link(s) (${JSON.stringify(leftLinks)}), not the 2 buttons`);
+    const toCalculator = leftLinks.filter((href) => href.includes("calculator"));
+    expect(toCalculator.length === 0, `the hero's left column on / has ${toCalculator.length} link(s) to the calculator (${JSON.stringify(toCalculator)}), not 0`);
     // The h1 holds three block spans, so it reads on three lines at every width: three span tops, and no span taller than
     // one line, since a span that wraps grows to two.
     for (const width of [1440, 1024, 390]) {
@@ -352,10 +354,24 @@ async function checkSite(browser, baseUrl) {
     }
     await page.setViewportSize(VIEWPORTS.desktop.viewport);
 
-    // The home page has no SafeSock row. The white sheet after setup is #calculator: its h2, the calculator, then Awarded by.
-    // The calculator mounts after load, so its headings appear once the first stream heading does.
+    // The home page has no SafeSock row. The section right under the hero is #calculator, with its h2 and the calculator. The
+    // last section before the closing card holds the Awarded by marquee. Sections nested in a section, such as the
+    // calculator's stream rows, do not count. The calculator mounts after load, so its headings appear once the first stream
+    // heading does.
     const safesockRow = await page.locator("main a", { hasText: "See SafeSock" }).count();
     expect(safesockRow === 0, `<main> on / holds ${safesockRow} "See SafeSock" link(s), not 0`);
+    const order = await page.locator("main").evaluate((main) => {
+      const sections = [...main.querySelectorAll("section")].filter((section) => !section.parentElement.closest("section"));
+      const hero = sections.findIndex((section) => section.querySelector("[data-hero-reveal]"));
+      const closing = sections.findIndex((section) => section.matches("[data-closing]"));
+      const beforeClosing = closing > 0 ? sections[closing - 1] : null;
+      return {
+        afterHero: hero >= 0 && sections[hero + 1] ? sections[hero + 1].id || "(no id)" : "(none)",
+        awardsBeforeClosing: Boolean(beforeClosing && [...beforeClosing.querySelectorAll("h2")].some((h2) => h2.textContent.trim() === "Awarded by")),
+      };
+    });
+    expect(order.afterHero === "calculator", `the section after the hero on / has the id ${order.afterHero}, not calculator`);
+    expect(order.awardsBeforeClosing, `the last section before [data-closing] on / holds no h2 "Awarded by"`);
     const calculator = page.locator("main #calculator");
     const mounted = await calculator.locator("#stream-recovery").waitFor({ timeout: 10_000 }).then(
       () => true,

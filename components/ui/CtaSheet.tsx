@@ -2,7 +2,7 @@ import ButtonLink from "@/components/ButtonLink";
 import { CornerArcs } from "@/components/sections/home/HeroArcs";
 import { container, demo, demoHref, type } from "@/lib/site";
 
-// The closing call to action. Only the pages that sell (home, product, revenue and getting started) render it, last in <main>.
+// The closing call to action. Only the pages that sell (home, product and getting started) render it, last in <main>.
 export default function CtaSheet() {
   return (
     <section data-closing className={`${container} bg-white py-4 sm:py-6`}>

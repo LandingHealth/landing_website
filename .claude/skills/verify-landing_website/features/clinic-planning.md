@@ -17,9 +17,8 @@
 
 ## How to get to it (user POV)
 
-- Choose `Open the revenue calculator` under the buttons in the home hero.
+- Scroll the home page past the hero. The calculator is the section right under it, and the hero holds no link to it.
 - Choose `Resources` in the header, then the `Clinic planning` guide card, which links to `/#calculator`.
-- Scroll the home page past "Setting up your clinic.".
 - Old links to `/revenue`, `/resources/clinic-planning` and `/product#revenue` land on `/#calculator`. A hash never reaches the server, so `components/sections/product/MovedSections.tsx` forwards `/product#revenue` once the page loads.
 
 ## Driving it with verify.mjs
@@ -52,7 +51,7 @@ Preconditions:
 
 ## Gotchas
 
-- The calculator mounts client-side through `SvelteIsland`. A screenshot taken before it mounts shows the h2, its lead and the marquee with nothing between them. Wait for a `slider` inside `#calculator` before you assert.
+- The calculator mounts client-side through `SvelteIsland`. A screenshot taken before it mounts shows the h2 and its lead with the sky session sheet right under them. Wait for a `slider` inside `#calculator` before you assert.
 - The totals and results are number tickers that count up from 0 over 900ms the first time they come into view, and jump straight to the value under reduced motion. A ticker that has not come into view reads `$0`, so assert on the `aria-live` line instead.
 - Totals use tabular numbers. A font change that drops `tabular-nums` makes the numbers jitter as they update.
 - Every input is the clinic's own estimate. The $25 fee floor is an input limit, not Landing pricing, and the note under the panel says so. Do not read it as a price claim.

@@ -33,6 +33,18 @@ export default function Home() {
         </div>
       </section>
 
+      {/* White under the white hero, so this sheet has no rounded top to show. */}
+      <Sheet id="calculator" tone="white">
+        <SectionHeading
+          align="center"
+          title="How Landing adds revenue to your clinic."
+          lead="A clinic gets paid for monitoring patients in recovery and for a monthly program after discharge."
+        />
+        <div className="mt-12 lg:mt-16">
+          <RevenueCalculator />
+        </div>
+      </Sheet>
+
       <Sheet tone="sky" round="top">
         <SectionHeading align="center" title="How Landing analyzes a home exercise video." />
         <div className="mt-12 grid items-center gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-x-12">
@@ -69,18 +81,8 @@ export default function Home() {
 
       <Setup />
 
-      <Sheet id="calculator" tone="white" round="top">
-        <SectionHeading
-          align="center"
-          title="How Landing adds revenue to your clinic."
-          lead="A clinic gets paid for monitoring patients in recovery and for a monthly program after discharge."
-        />
-        <div className="mt-12 lg:mt-16">
-          <RevenueCalculator />
-        </div>
-        <div className="mt-16 lg:mt-20">
-          <Awards />
-        </div>
+      <Sheet tone="white" round="top">
+        <Awards />
       </Sheet>
 
       <CtaSheet />
