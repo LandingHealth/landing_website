@@ -8,7 +8,7 @@
 - `company-principles` is a sky sheet with the h2 "Four ideas shape every part of Landing." in `lead` size over an `ol` of four ideas in h2 type, two columns from 768px and no rules: "Care continues between visits.", "The PT makes the clinical calls.", "Software takes the routine work." and "Measure what happens at home.". Each idea is a `[data-reveal]` element.
 - `company-awards` is a white sheet with the "Awarded by" marquee from `components/sections/home/Awards.tsx`, the same one the home page shows. It renders the 14 logos four times, 56 images in all, and copies 2 to 4 are `aria-hidden`.
 - `company-links` has two `sky-soft` rounded blocks. "Landing is hiring for remote roles." has a `See open roles` button to `/careers`, and "The Landing team answers questions by email." has an `Email the team` button to the contact mailto.
-- The page ends at its last section, then the footer. It has no closing card (see the README).
+- The page ends at its last section, then the footer. It has no closing sheet (see the README).
 
 ## How to get to it (user POV)
 

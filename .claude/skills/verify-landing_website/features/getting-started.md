@@ -1,13 +1,13 @@
 # Getting started
 
-`/getting-started` (title `Getting started | Landing`) explains how a clinic starts on Landing. The h1 is "Start using Landing at your clinic", with the lead "Setup takes three steps and about 15 minutes, and Landing does the first step for your clinic.". The page has one `Book a setup demo` button, a dark "What your clinic needs" card, "Setup in three steps" with a demo video per step, a navy "Landing works alongside your EHR" block, then the closing card (see the README).
+`/getting-started` (title `Getting started | Landing`) explains how a clinic starts on Landing. The h1 is "Start using Landing at your clinic", with the lead "Setup takes three steps and about 15 minutes, and Landing does the first step for your clinic.". The page has one `Book a setup demo` button, a dark "What your clinic needs" card, "Setup in three steps" with a demo video per step, a navy "Landing works alongside your EHR" block, then the closing sheet (see the README).
 
 ## Sub-features
 
 - `gs-before` is the dark card with three unnumbered items: "Your PTs’ names and emails", "Your patients’ details" and "A browser".
 - `gs-steps` is the sky sheet "Setup in three steps". Its `ol` holds three h3 steps with no numbers shown, each with its video across the other three quarters from 1024px. "We set up your clinic and PT accounts" shows the clinic-setup video (`Expand Adding a clinic site video`), "Add a patient and assign exercises" shows the add-patient video at up to 512px wide (`Expand Adding a new patient video`), and "The first recording and the first review" shows the PT review video (`Expand PT app exercise review video`). The heading and the lead name the step count as written text in `app/getting-started/page.tsx`, so a change to the steps needs a change to both.
-- `gs-ehr` is the navy block "Landing works alongside your EHR" with the lead "Patient data moves seamlessly into your clinic’s existing EHR, so the EHR stays the system of record. Landing works with Jane, WebPT, Prompt, Raintree and more." Four items follow: "Home Program Summary", "Evaluation", "Landing runs in the browser" and "Your workflow stays put".
-- `gs-cta` is the closing card, last in `<main>` (see the README).
+- `gs-ehr` is the navy block "Landing works alongside your EHR" with the lead "Patient data moves seamlessly into your clinic’s existing EHR, so the EHR stays the system of record. Landing works with Jane, WebPT, Prompt, Raintree and more." Four items follow: "Home Program Summary", "Evaluation", "Landing runs in the browser" and "Your workflow stays put". The block has 48px of white under it (64px from 640px), so it stays apart from the navy closing sheet.
+- `gs-cta` is the closing sheet, last in `<main>` (see the README).
 
 There is no AWS ingestion diagram on this page any more.
 

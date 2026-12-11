@@ -1,6 +1,6 @@
 # SafeSock
 
-`/safesock` (title `SafeSock | Landing`) presents SafeSock, a sensor sleeve that is still in development. The page has three parts: the hero, a `sky-soft` sheet on the problem and what SafeSock is designed to measure, and the white `#workflow` sheet with the loading chart and the pressure map. The page has no status card and no closing card, so the footer follows the `#workflow` sheet (see the README).
+`/safesock` (title `SafeSock | Landing`) presents SafeSock, a sensor sleeve that is still in development. The page has three parts: the hero, a `sky-soft` sheet on the problem and what SafeSock is designed to measure, and the white `#workflow` sheet with the loading chart and the pressure map. The page has no status card and no closing sheet, so the footer follows the `#workflow` sheet (see the README).
 
 ## Sub-features
 

@@ -34,7 +34,7 @@ const MEASURED_FIGURES = ["43", "5,952"];
 // The desktop PT review cut is 2236 px wide, twice its largest display width at 1280.
 const REVIEW_VIDEO_WIDTH = 2236;
 
-// The closing card renders last in <main> on the pages that sell, and nowhere else.
+// The closing sheet renders last in <main> on the pages that sell, and nowhere else. It ends on the footer with no space between.
 const CLOSING_ROUTES = ["/", "/product", "/getting-started"];
 const NO_CLOSING_ROUTES = ["/company", "/resources", "/careers"];
 
@@ -294,7 +294,7 @@ async function checkLinks(urls, origin) {
 }
 
 // Site-wide claims that a per-page check cannot see: header and footer links, the SafeSock page, the /revenue redirect,
-// the home hero, the calculator on the home page, and which pages end on the closing card.
+// the home hero, the calculator on the home page, and which pages end on the closing sheet.
 async function checkSite(browser, baseUrl) {
   const findings = [];
   const expect = (ok, message) => {
@@ -355,7 +355,7 @@ async function checkSite(browser, baseUrl) {
     await page.setViewportSize(VIEWPORTS.desktop.viewport);
 
     // The home page has no SafeSock row. The section right under the hero is #calculator, with its h2 and the calculator. The
-    // last section before the closing card holds the Awarded by marquee. Sections nested in a section, such as the
+    // last section before the closing sheet holds the Awarded by marquee. Sections nested in a section, such as the
     // calculator's stream rows, do not count. The calculator mounts after load, so its headings appear once the first stream
     // heading does.
     const safesockRow = await page.locator("main a", { hasText: "See SafeSock" }).count();
@@ -385,6 +385,34 @@ async function checkSite(browser, baseUrl) {
       headings.join(" | ") === CALCULATOR_HEADINGS.join(" | "),
       `#calculator on / holds the headings ${JSON.stringify(headings)}, not ${JSON.stringify(CALCULATOR_HEADINGS)}`,
     );
+
+    // The share bar has one span per stream, and a span's width follows its stream's share of the monthly total. The fourth
+    // slider is the program fee, so raising it to its maximum widens the After discharge span.
+    const shareWidths = () =>
+      calculator.locator("[data-share]").evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width)));
+    const sharesBefore = await shareWidths();
+    expect(sharesBefore.length === 3, `#calculator on / holds ${sharesBefore.length} share bar span(s), not 3`);
+    await calculator.locator('input[type="range"]').nth(3).evaluate((input) => {
+      input.value = input.max;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await page.waitForFunction((before) => document.querySelector('[data-share="after-discharge"]')?.getBoundingClientRect().width > before, sharesBefore[1] ?? 0, { timeout: 5_000 }).catch(() => {});
+    const sharesAfter = await shareWidths();
+    expect(
+      sharesAfter[1] > sharesBefore[1],
+      `the After discharge span on / is ${sharesAfter[1]}px wide once the program fee is at its maximum, not wider than ${sharesBefore[1]}px`,
+    );
+
+    // While the header's Book a demo button is hidden, the logo and the last link's text sit the same distance from the window's edges.
+    await page.locator("header div[inert]").waitFor({ state: "attached", timeout: 5_000 }).catch(() => {});
+    const edges = await page.evaluate(() => {
+      const header = document.querySelector("header");
+      const mark = header.querySelector("a svg").getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents([...header.querySelectorAll('nav[aria-label="Primary navigation"] a')].at(-1));
+      return { left: Math.round(mark.left), right: Math.round(window.innerWidth - range.getBoundingClientRect().right) };
+    });
+    expect(edges.left === edges.right, `the header logo on / sits ${edges.left}px from the left edge and the last link's text ${edges.right}px from the right edge`);
 
     // Home and /product play the sharp desktop review cut, not the phone cut or an older 1x file.
     for (const route of ["/", "/product"]) {
@@ -432,14 +460,20 @@ async function checkSite(browser, baseUrl) {
 
     for (const route of [...CLOSING_ROUTES, ...NO_CLOSING_ROUTES]) {
       await page.goto(baseUrl + route, { waitUntil: "load", timeout: 60_000 });
-      const closing = await page.evaluate(() => ({
-        count: document.querySelectorAll("[data-closing]").length,
-        last: Boolean(document.querySelector("main")?.lastElementChild?.matches("[data-closing]")),
-      }));
+      const closing = await page.evaluate(() => {
+        const sheet = document.querySelector("[data-closing] > div");
+        const footer = document.querySelector("footer");
+        return {
+          count: document.querySelectorAll("[data-closing]").length,
+          last: Boolean(document.querySelector("main")?.lastElementChild?.matches("[data-closing]")),
+          gap: sheet && footer ? Math.round(footer.getBoundingClientRect().top - sheet.getBoundingClientRect().bottom) : null,
+        };
+      });
       if (CLOSING_ROUTES.includes(route)) {
-        expect(closing.count === 1 && closing.last, `${route} has ${closing.count} closing card(s)${closing.last ? "" : ", not last in <main>"}`);
+        expect(closing.count === 1 && closing.last, `${route} has ${closing.count} closing sheet(s)${closing.last ? "" : ", not last in <main>"}`);
+        expect(closing.gap === 0, `${route} leaves ${closing.gap}px between the closing sheet and the footer, not 0`);
       } else {
-        expect(closing.count === 0, `${route} renders the closing card`);
+        expect(closing.count === 0, `${route} renders the closing sheet`);
       }
     }
   } catch (error) {
@@ -564,7 +598,7 @@ function printSummary(pages, links, site, outDir) {
   const brokenLinks = links.filter((l) => !l.ok);
   console.log(`\nlinks: ${links.length} same-origin checked, ${brokenLinks.length} broken`);
   for (const l of brokenLinks) console.log(`  ${l.status} ${l.url}${l.final !== l.url ? ` -> ${l.final}` : ""} (from ${l.from.join(", ")})`);
-  console.log(`site: ${site.length} finding(s) across header nav, footer links, /safesock, the /revenue redirect, the home hero, the home calculator and the closing card`);
+  console.log(`site: ${site.length} finding(s) across header nav, footer links, /safesock, the /revenue redirect, the home hero, the home calculator and the closing sheet`);
   for (const finding of site) console.log(`  FAIL site: ${finding.slice(0, 220)}`);
   for (const p of pages) {
     for (const n of names) {
