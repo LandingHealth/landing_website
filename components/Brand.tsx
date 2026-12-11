@@ -21,7 +21,7 @@ function Wordmark({ className }: { className?: string }) {
 }
 
 export default function BrandLockup({
-  markClassName = "h-7",
+  markClassName = "h-6",
   wordmarkClassName = "h-[17px]",
 }: {
   markClassName?: string;
