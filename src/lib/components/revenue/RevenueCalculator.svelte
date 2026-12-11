@@ -1,100 +1,122 @@
 <script lang="ts">
 	import { NumberTicker } from "$lib/components/magic/number-ticker";
-	import { formatDollars, revenueInputs, revenueStreams, rtmCodeGroups, typicalRtmMonth } from "@/lib/revenue";
-	import { calculatorCard, resultCard, resultNumber, resultTitle, resultFormula, totalCard, totalNumber } from "./styles";
-	import { button, buttonSize } from "@/lib/site";
+	import { formatDollars, revenueInputs, revenueStreams, rtmCodeGroups, typicalRtmMonth, type InputKey } from "@/lib/revenue";
+	import { button, buttonSize, focusRing, type } from "@/lib/site";
 	import RangeField from "./RangeField.svelte";
+	import { equation, operator, rowNumber, smallLabel, totalNumber } from "./styles";
 
-	let recoveryPatients = $state<number>(revenueInputs.recoveryPatients.default);
-	let monitoringPerPatient = $state<number>(revenueInputs.monitoringPerPatient.default);
-	let programPatients = $state<number>(revenueInputs.programPatients.default);
-	let programFee = $state<number>(revenueInputs.programFee.default);
-	let homePatients = $state<number>(revenueInputs.homePatients.default);
-	let rtmPerPatient = $state<number>(revenueInputs.rtmPerPatient.default);
+	let inputs = $state<Record<InputKey, number>>({
+		recoveryPatients: revenueInputs.recoveryPatients.default,
+		monitoringPerPatient: revenueInputs.monitoringPerPatient.default,
+		programPatients: revenueInputs.programPatients.default,
+		programFee: revenueInputs.programFee.default,
+		homePatients: revenueInputs.homePatients.default,
+		rtmPerPatient: revenueInputs.rtmPerPatient.default,
+	});
 
-	const result = $derived(
-		revenueStreams({ recoveryPatients, monitoringPerPatient, programPatients, programFee, homePatients, rtmPerPatient }),
-	);
+	const result = $derived(revenueStreams(inputs));
 
-	const column = "grid gap-4 lg:row-span-4 lg:grid-rows-subgrid";
-	const cards = "grid gap-4 lg:row-span-3 lg:grid-rows-subgrid";
-	const streamHeading = "text-xl font-semibold tracking-[-0.015em]";
+	const streams = [
+		{ id: "recovery", name: "In recovery", line: "Your clinic gets paid for the PT’s review of home exercise.", dot: "bg-blue", a: "recoveryPatients", b: "monitoringPerPatient", result: "recovery" },
+		{ id: "after-discharge", name: "After discharge", line: "Patients stay on a paid monthly program.", dot: "bg-orange", a: "programPatients", b: "programFee", result: "afterDischarge" },
+		{ id: "home-monitoring", name: "Home monitoring", line: "RTM payments for patients your clinic monitors at home.", dot: "ring-2 ring-inset ring-blue", a: "homePatients", b: "rtmPerPatient", result: "homeMonitoring" },
+	] as const;
+
+	// One patient's time with the clinic, drawn as a thin strip under the totals. Each span takes the colour of its row's dot.
+	// Home monitoring has no place on the strip.
+	const phases = [
+		{ ...streams[0], start: "First visit", width: "basis-[45%]", arrow: false },
+		{ ...streams[1], start: "Discharge", width: "flex-1", arrow: true },
+	];
+
+	// A load with the #rtm-rates hash, or a hash change to it, opens the rate table. The island mounts after the page loads, so a
+	// load with the hash also scrolls to it.
+	const ratesId = "rtm-rates";
+	let ratesOpen = $state(false);
+	let rates: HTMLDetailsElement | undefined = $state();
+
+	$effect(() => {
+		const targeted = () => window.location.hash === `#${ratesId}`;
+		if (targeted()) {
+			ratesOpen = true;
+			requestAnimationFrame(() => rates?.scrollIntoView({ block: "start" }));
+		}
+		const onHash = () => {
+			if (targeted()) ratesOpen = true;
+		};
+		window.addEventListener("hashchange", onHash);
+		return () => window.removeEventListener("hashchange", onHash);
+	});
 </script>
 
-<div class={totalCard}>
-	<div class="grid gap-10 sm:grid-cols-2 sm:gap-8">
-		<div class="min-w-0">
-			<p class={totalNumber}><NumberTicker value={result.perYear} prefix="$" /></p>
-			<h3 class={resultTitle}>Added revenue per year</h3>
-			<p class={resultFormula} aria-live="polite">{result.perYearFormula}</p>
-		</div>
-		<div class="min-w-0">
-			<p class={totalNumber}><NumberTicker value={result.total} prefix="$" /></p>
-			<h3 class={resultTitle}>Added revenue each month</h3>
-			<p class={resultFormula} aria-live="polite">{result.totalFormula}</p>
-		</div>
-	</div>
-	<p class="{resultFormula} sm:mt-8">Before any costs. An estimate, not a forecast.</p>
+<div class="flex flex-wrap items-end gap-x-12 gap-y-6">
+	<p>
+		<span class="{totalNumber} block"><NumberTicker value={result.perYear} prefix="$" /></span>
+		<span class="{smallLabel} mt-3 block">added revenue a year</span>
+	</p>
+	<p>
+		<span class="{rowNumber} block"><NumberTicker value={result.total} prefix="$" /></span>
+		<span class="{smallLabel} mt-1.5 block">a month in total</span>
+	</p>
 </div>
-<div class="grid gap-10 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-4">
-	<section aria-labelledby="stream-recovery" class={column}>
-		<h3 id="stream-recovery" class={streamHeading}>In recovery</h3>
-		<ul class={cards}>
-			<li class={calculatorCard}><RangeField name="recoveryPatients" bind:value={recoveryPatients} /></li>
-			<li class={calculatorCard}><RangeField name="monitoringPerPatient" bind:value={monitoringPerPatient} /></li>
-			<li class={resultCard}>
-				<p class={resultNumber}><NumberTicker value={result.recovery} prefix="$" /></p>
-				<h4 class={resultTitle}>Monitoring revenue</h4>
-				<p class={resultFormula} aria-live="polite">{result.recoveryFormula}</p>
-			</li>
-		</ul>
-	</section>
-	<section aria-labelledby="stream-after-discharge" class={column}>
-		<h3 id="stream-after-discharge" class={streamHeading}>After discharge</h3>
-		<ul class={cards}>
-			<li class={calculatorCard}><RangeField name="programPatients" bind:value={programPatients} /></li>
-			<li class={calculatorCard}><RangeField name="programFee" bind:value={programFee} /></li>
-			<li class={resultCard}>
-				<p class={resultNumber}><NumberTicker value={result.afterDischarge} prefix="$" /></p>
-				<h4 class={resultTitle}>Program revenue</h4>
-				<p class={resultFormula} aria-live="polite">{result.afterDischargeFormula}</p>
-			</li>
-		</ul>
-	</section>
-	<section aria-labelledby="stream-home-monitoring" class={column}>
-		<h3 id="stream-home-monitoring" class={streamHeading}>Home monitoring</h3>
-		<ul class={cards}>
-			<li class={calculatorCard}><RangeField name="homePatients" bind:value={homePatients} /></li>
-			<li class={calculatorCard}><RangeField name="rtmPerPatient" bind:value={rtmPerPatient} /></li>
-			<li class={resultCard}>
-				<p class={resultNumber}><NumberTicker value={result.homeMonitoring} prefix="$" /></p>
-				<h4 class={resultTitle}>RTM revenue</h4>
-				<p class={resultFormula} aria-live="polite">{result.homeMonitoringFormula}</p>
-			</li>
-		</ul>
-	</section>
+<p class="sr-only" aria-live="polite">{formatDollars(result.total)} a month, {formatDollars(result.perYear)} a year</p>
+
+<ol aria-label="One patient’s time with your clinic" class="mt-10 flex">
+	{#each phases as phase (phase.id)}
+		<li class="{phase.width} min-w-0">
+			<p class="{type.small} font-semibold leading-snug">{phase.name}</p>
+			<div aria-hidden="true" class="relative mt-2 h-3">
+				<span class="absolute inset-y-0 left-0 w-0.5 bg-navy"></span>
+				<span class="absolute top-1/2 left-0 h-1.5 -translate-y-1/2 {phase.dot} {phase.arrow ? 'right-2' : 'right-0'}"></span>
+				{#if phase.arrow}
+					<svg viewBox="0 0 16 20" class="absolute top-1/2 right-0 h-3 w-2.5 -translate-y-1/2 fill-orange"><path d="M0 0 16 10 0 20Z" /></svg>
+				{/if}
+			</div>
+			<p class="{type.label} mt-2 text-slate">{phase.start}</p>
+		</li>
+	{/each}
+</ol>
+
+<div class="mt-8 divide-y divide-hair border-y border-hair">
+	{#each streams as stream (stream.id)}
+		<section aria-labelledby="stream-{stream.id}" class="grid gap-y-4 py-6 xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-x-10">
+			<div>
+				<h3 id="stream-{stream.id}" class="{type.small} flex items-center gap-2 font-semibold leading-snug">
+					<span aria-hidden="true" class="size-2.5 shrink-0 rounded-full {stream.dot}"></span>{stream.name}
+				</h3>
+				<p class="{smallLabel} pl-4.5">{stream.line}</p>
+			</div>
+			<div class={equation}>
+				<RangeField name={stream.a} bind:value={inputs[stream.a]} />
+				<span class={operator} aria-hidden="true">×</span>
+				<RangeField name={stream.b} bind:value={inputs[stream.b]} />
+				<div class="col-span-3 mt-5 flex items-start gap-3 sm:contents">
+					<span class={operator} aria-hidden="true">=</span>
+					<p class="min-w-0 sm:row-span-2 sm:grid sm:grid-rows-subgrid">
+						<span class="{rowNumber} block border-b border-transparent pb-1.5"><NumberTicker value={result[stream.result]} prefix="$" /></span>
+						<span class="{smallLabel} mt-1.5 block">a month</span>
+					</p>
+				</div>
+			</div>
+		</section>
+	{/each}
 </div>
-<section aria-labelledby="rtm-codes" class="{calculatorCard} mt-4">
-	<div class="flex flex-wrap items-end justify-between gap-4">
-		<div>
-			<h3 id="rtm-codes" class={streamHeading}>What RTM pays per patient</h3>
-			<p class="mt-2 text-sm text-slate">Musculoskeletal codes, 2026 Medicare national average. Your payer and locality set the exact rate.</p>
-		</div>
-		<button
-			type="button"
-			class="{button.secondary} {buttonSize.sm} disabled:opacity-50"
-			disabled={rtmPerPatient === typicalRtmMonth}
-			onclick={() => (rtmPerPatient = typicalRtmMonth)}
-		>
-			Use a typical month, {formatDollars(typicalRtmMonth)}
-		</button>
-	</div>
+
+<p class="{type.caption} mt-6 max-w-3xl leading-normal text-mute">
+	The figures are estimates before any costs, not forecasts. The calculator uses only the numbers entered here and no data from Landing
+	or other clinics. Every input, including the monitoring figure, is your clinic’s own estimate, not a Landing rate. Reimbursement depends
+	on the payer and on whether the patient qualifies for RTM. Your clinic sets the program fee, and the fee is not Landing’s pricing.
+</p>
+
+<details id={ratesId} bind:open={ratesOpen} bind:this={rates} class="mt-6 scroll-mt-24">
+	<summary class="{type.small} {focusRing} w-fit cursor-pointer font-medium text-navy underline underline-offset-4">What RTM pays per patient</summary>
+	<p class="{smallLabel} mt-4">Musculoskeletal codes, 2026 Medicare national average. Your payer and locality set the exact rate.</p>
 	<div class="mt-6 grid gap-8 sm:grid-cols-3">
 		{#each rtmCodeGroups as group (group.name)}
 			<div class="min-w-0">
-				<h4 class="text-sm font-semibold">{group.name}</h4>
-				<p class="text-sm text-slate">{group.note}</p>
-				<dl class="mt-3 grid grid-cols-[auto_1fr_auto] gap-x-3 gap-y-2 border-t border-hair pt-3 text-sm">
+				<h4 class="{type.small} font-semibold leading-snug">{group.name}</h4>
+				<p class={smallLabel}>{group.note}</p>
+				<dl class="{type.small} mt-3 grid grid-cols-[auto_1fr_auto] gap-x-3 gap-y-2 border-t border-hair pt-3 leading-snug">
 					{#each group.codes as { code, use, rate } (code)}
 						<dt class="font-semibold tabular-nums">{code}</dt>
 						<dd class="text-slate">{use}</dd>
@@ -104,8 +126,18 @@
 			</div>
 		{/each}
 	</div>
-	<p class="mt-6 text-sm text-slate">
-		A typical month has 16 or more days of data and 20 minutes of PT review, so it bills 98977 and 98980. The first month also bills
-		98975.
-	</p>
-</section>
+	<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+		<button
+			type="button"
+			class="{button.secondary} {buttonSize.sm} disabled:opacity-50"
+			disabled={inputs.rtmPerPatient === typicalRtmMonth}
+			onclick={() => (inputs.rtmPerPatient = typicalRtmMonth)}
+		>
+			Use a typical month, {formatDollars(typicalRtmMonth)}
+		</button>
+		<p class="{smallLabel} max-w-2xl">
+			A typical month has 16 or more days of data and 20 minutes of PT review, so it bills 98977 and 98980. The first month also bills
+			98975.
+		</p>
+	</div>
+</details>

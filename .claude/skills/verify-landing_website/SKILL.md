@@ -19,7 +19,7 @@ That one command builds and launches the site, drives it, collects the evidence,
 
 1. It derives a port in 3100-4899 from a hash of the worktree path, so parallel worktrees never collide. `--port N` overrides it. If the port is already taken, the script exits 2 and drives nothing, because another run may own that instance.
 2. It runs `pnpm build`, unless you pass `--no-build`. Pass `--no-build` only when `.next` was built from the current tree. A stale build verifies old code. The build output goes to `build.log` in the evidence dir.
-3. It starts `pnpm start -p <port>` and logs to `server.log`. The server is ready when `GET /` answers with a status below 500, with a 90 second limit.
+3. It starts `pnpm start -H 127.0.0.1 -p <port>` and logs to `server.log`. The server is ready when `GET /` answers with a status below 500, with a 90 second limit.
 4. It drives every route and writes the report.
 5. It stops the server it started by killing that pid's process tree (`taskkill /T` on Windows, the process group elsewhere). It does this on success, failure, and Ctrl-C alike.
 
@@ -47,7 +47,7 @@ For each route at `desktop` (1440x900, DPR 1) and `mobile` (390x844, DPR 2, touc
 1. Loads the page and waits for `load`.
 2. Scrolls top to bottom in 60%-of-viewport steps. Each `[data-reveal]` element fades in through `components/Reveal.tsx` only after it intersects, and lazy images and videos load only when near the viewport.
 3. Waits for network idle (8s cap) and every `img.complete` (10s cap), scrolls back to the top, and waits 1.5s for the staggered reveal transitions.
-4. Captures `<slug>-<viewport>-viewport.png` (the first screen a visitor sees) and `<slug>-<viewport>-full.png`, with CSS animations frozen so before and after shots compare. The slug is `home` for `/`, and `/resources/x` becomes `resources_x`.
+4. Captures `<slug>-<viewport>-viewport.png` (the first screen a visitor sees) and `<slug>-<viewport>-full.png`, with CSS animations frozen so before and after shots compare. The slug is `home` for `/`, `/resources/x` becomes `resources_x`, and a query joins with an underscore, so `/?tab=two` passed in `--routes` becomes `home_tab-two`.
 5. Records these findings. Each one fails the run.
 
 | Check | Fails when |
@@ -59,10 +59,27 @@ For each route at `desktop` (1440x900, DPR 1) and `mobile` (390x844, DPR 2, touc
 | `images` | An `<img>` has `complete && naturalWidth === 0` |
 | `overflow` | `documentElement.scrollWidth > clientWidth`. The finding names the five widest elements past the edge |
 | `unrevealed` | A `[data-reveal]` element still lacks `data-revealed` after the full scroll, so a visitor never sees it |
+| `retiredColors` | The removed `sun` (`#ffc53d`) or `peach` (`#ffe9dc`) color shows up: `--color-sun` or `--color-peach` is still defined, a class names one of them, or any element computes one of them as its text, background, border, outline, fill, stroke, underline or shadow color. The finding lists up to 10 elements |
+
+It then checks the site-wide claims once, at desktop size with reduced motion, except the reveal hero, which runs with motion on. Each one fails the run as a `site` finding.
+
+| Check | Fails when |
+| --- | --- |
+| Header nav | The `Primary navigation` links are not exactly Product, Getting Started and Resources, in that order and to their own routes |
+| Footer links | The footer has no link to `/safesock` or to `/company`, or it has a link to `/revenue` |
+| SafeSock page | `GET /safesock` answers anything other than 200 |
+| Revenue redirect | `GET /revenue`, with redirects not followed, answers anything other than 307 with a `location` that ends in `/#calculator` |
+| Home hero | The hero section on `/` ends above the bottom of the 1440 × 900 window, the hero holds a `[data-hero-figure]` element, a radio or any input, the hero does not hold exactly one `p` that reads `HERO_LEAD` ("Landing measures each patient’s home exercise video, and Medicare pays your clinic each month for the PT’s review."), the hero's left column does not hold exactly two links or holds a link whose href contains `calculator`, or in a 1440, 1024 or 390px wide window the h1's spans do not sit at three distinct tops or a span is 1.5 times the h1's font size tall or taller, which means it wrapped |
+| Home calculator | `<main>` on `/` holds a `See SafeSock` link, the first top-level `section` after the hero section is not `#calculator`, the last top-level `section` before `[data-closing]` holds no h2 "Awarded by", `#stream-recovery` does not show in `#calculator` within 10s, or the headings in `#calculator` are not, in order, the h2 "How Landing adds revenue to your clinic.", the h3s In recovery, After discharge and Home monitoring, and the h4s Setup, Device supply and Treatment management (`CALCULATOR_HEADINGS`) |
+| Reveal hero | The hero on `/` does not have exactly one `role="slider"`, or once the divider rests, a screenshot of its canvas is blank or the mean colour of a band just left of the divider matches the band just right of it (no channel more than 4 apart) |
+| Product figures | On `/product`, the first `span` in a `p` in `#how-a-video-is-read` does not read 18,439 (`SURFACE_FIGURE`), the `dd` figures in its `dl` are not 43 and 5,952 (`MEASURED_FIGURES`), the two figures or the two labels do not share a top and a height at 1440px, or `<main>` holds an `ol` |
+| Review video | The `PT app exercise review` video on `/` or `/product` does not report `videoWidth` 2236 once its metadata loads |
+| Sample export | On `/product`, `#documentation` does not show two page images each loaded with `naturalWidth` over 1000, or its PDF link does not answer 200 with `application/pdf` |
+| Closing card | `[data-closing]` is missing, doubled, or not the last child of `<main>` on `/`, `/product` or `/getting-started`, or renders on `/company`, `/resources` or `/careers` |
 
 It then gathers every same-origin `<a href>` from all pages, drops the `#fragment`, and fetches each one once. It follows same-origin redirects. A link passes when its final status is below 400. A redirect off-site passes and is noted.
 
-For interaction beyond page load (the phone menu, video expand, the product feature menu, the SafeSock scrub, the application form, the clinic planning calculators), use the recipes in [features/](features/README.md). Each recipe is a short Playwright snippet run against the same port while you hold a server up with `pnpm start -p <port>`.
+For interaction beyond page load (the phone menu, video expand, the product feature menu, the SafeSock scrub, the application form, the revenue calculator on the home page), use the recipes in [features/](features/README.md). Each recipe is a short Playwright snippet run against the same port while you hold a server up with `pnpm start -p <port>`.
 
 ## Evidence
 

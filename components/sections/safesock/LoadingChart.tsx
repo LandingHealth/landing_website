@@ -35,7 +35,13 @@ const isOver = (day: number) => progression.days[day] > phaseOn(day).limit;
 const dayName = (day: number) => (day === today ? "Today" : `Week ${Math.floor(day / 7) + 1}, day ${(day % 7) + 1}`);
 const overCount = progression.days.filter((_, i) => isOver(i)).length;
 
-const axisText = "font-mono text-[11px] font-medium uppercase tracking-[0.04em]";
+const readout = [
+  { value: `${phaseOn(today).limit}%`, label: "of body weight is this week’s limit, set by the PT", over: false },
+  { value: `${progression.days[today]}%`, label: "of body weight on the heaviest step today", over: isOver(today) },
+  { value: `${overCount} of ${progression.days.length}`, label: "days with a step over the limit", over: false },
+];
+
+const axisText = "text-xs font-medium tabular-nums";
 
 function niceTicks([min, max]: [number, number], target: number) {
   const raw = (max - min) / target;
@@ -111,7 +117,7 @@ export default function LoadingChart() {
   const narrow = plotWidthPx < 560;
   const ticks = niceTicks(domain, 5);
   const margin = { top: 22, right: 2, bottom: 28, left: 34 };
-  const plotHeight = narrow ? 170 : 210;
+  const plotHeight = narrow ? 190 : 320;
   const height = plotHeight + margin.top + margin.bottom;
   const plotWidth = plotWidthPx - margin.left - margin.right;
   const edge = (day: number) => margin.left + (day / totalDays) * plotWidth;
@@ -135,16 +141,21 @@ export default function LoadingChart() {
 
   return (
     <figure
-      className="w-full max-w-6xl"
+      className="w-full"
       aria-label={`Weight-bearing progression over ${weeks} weeks, sample patient data. ${overCount} of ${days.length} days so far peaked over the prescribed restriction.`}
     >
-      <div className="rounded-2xl bg-white p-5 shadow-preview sm:p-8">
-        <div ref={measureRef}>
-          <p className="text-base font-semibold text-ink">Weight-bearing progression</p>
-          <p className="mt-1 text-sm text-mute">Daily peak load against the prescribed restriction</p>
-          <p className={`${type.label} mt-4 text-mute sm:mt-5`}>% body weight</p>
+      <dl className="grid gap-x-10 gap-y-6 border-t border-hair pt-6 sm:grid-cols-3">
+          {readout.map(({ value, label, over }) => (
+            <div key={label}>
+              <dd className={`${type.h1} tabular-nums ${over ? "text-attention" : ""}`}>{value}</dd>
+              <dt className={`${type.body} mt-2`}>{label}</dt>
+            </div>
+          ))}
+        </dl>
+        <div ref={measureRef} className="mt-10">
+          <p className={`${type.label} text-mute`}>Heaviest step each day, as % of body weight</p>
           <div
-            className="relative mt-1 rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            className="relative mt-1 rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-attention"
             tabIndex={0}
             role="group"
             aria-label="Daily peak load plot. Use the left and right arrow keys to read each day."
@@ -159,7 +170,7 @@ export default function LoadingChart() {
               onPointerDown={(event) => setActive(dayAt(event))}
               onPointerLeave={(event) => event.pointerType === "mouse" && setActive(null)}
             >
-              <rect x={futureStart} y={margin.top} width={plotWidthPx - margin.right - futureStart} height={plotHeight} className="fill-fog" />
+              <rect x={futureStart} y={margin.top} width={plotWidthPx - margin.right - futureStart} height={plotHeight} className="fill-sky-soft" />
 
               {ticks.map((tick) => (
                 <g key={tick}>
@@ -168,7 +179,7 @@ export default function LoadingChart() {
                     x2={plotWidthPx - margin.right}
                     y1={y(tick)}
                     y2={y(tick)}
-                    className={tick === 0 ? "stroke-ink/35" : "stroke-hair/70"}
+                    className={tick === 0 ? "stroke-navy/35" : "stroke-hair/70"}
                     strokeWidth={1}
                     shapeRendering="crispEdges"
                   />
@@ -178,23 +189,23 @@ export default function LoadingChart() {
                 </g>
               ))}
 
-              <line x1={futureStart} x2={futureStart} y1={margin.top - 14} y2={margin.top + plotHeight} className="stroke-ink/40" strokeWidth={1} shapeRendering="crispEdges" />
-              <text x={futureStart - 6} y={margin.top - 6} textAnchor="end" className={`${axisText} fill-ink`}>
+              <line x1={futureStart} x2={futureStart} y1={margin.top - 14} y2={margin.top + plotHeight} className="stroke-navy/40" strokeWidth={1} shapeRendering="crispEdges" />
+              <text x={futureStart - 6} y={margin.top - 6} textAnchor="end" className={`${axisText} fill-navy`}>
                 Today
               </text>
               <text x={futureStart + 6} y={margin.top - 6} className={`${axisText} fill-mute`}>
                 Planned
               </text>
 
-              <path d={steps} fill="none" className="stroke-ink" strokeWidth={1.5} strokeDasharray="6 4" />
+              <path d={steps} fill="none" className="stroke-navy" strokeWidth={1.5} strokeDasharray="6 4" />
               {phases.map((p) => (
                 <text key={p.fromWeek} x={edge((p.fromWeek - 1) * 7) + 4} y={y(p.limit) - 7} className={`${axisText} fill-slate`}>
-                  {narrow ? `${p.limit}%` : `${p.limit}% · ${p.label}`}
+                  {narrow ? `${p.limit}%` : `${p.limit}%, ${p.label.toLowerCase()}`}
                 </text>
               ))}
 
-              <path ref={lineRef} pathLength={1} d={line} fill="none" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" className="stroke-blue" />
-              {!narrow && days.map((v, i) => !isOver(i) && <circle key={i} cx={x(i)} cy={y(v)} r={2.5} className="fill-blue" />)}
+              <path ref={lineRef} pathLength={1} d={line} fill="none" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" className="stroke-navy" />
+              {!narrow && days.map((v, i) => !isOver(i) && <circle key={i} cx={x(i)} cy={y(v)} r={2.5} className="fill-navy" />)}
               {days.map((v, i) => isOver(i) && <circle key={i} cx={x(i)} cy={y(v)} r={4.5} strokeWidth={2} className="fill-danger stroke-white" />)}
 
               {Array.from({ length: weeks }, (_, w) => (
@@ -205,8 +216,8 @@ export default function LoadingChart() {
 
               {active !== null && (
                 <g>
-                  <line x1={x(active)} x2={x(active)} y1={margin.top} y2={margin.top + plotHeight} className="stroke-ink/40" strokeWidth={1} shapeRendering="crispEdges" />
-                  <circle cx={x(active)} cy={y(days[active])} r={4.5} strokeWidth={2} className={`${isOver(active) ? "fill-danger" : "fill-blue"} stroke-white`} />
+                  <line x1={x(active)} x2={x(active)} y1={margin.top} y2={margin.top + plotHeight} className="stroke-navy/40" strokeWidth={1} shapeRendering="crispEdges" />
+                  <circle cx={x(active)} cy={y(days[active])} r={4.5} strokeWidth={2} className={`${isOver(active) ? "fill-danger" : "fill-navy"} stroke-white`} />
                 </g>
               )}
 
@@ -217,8 +228,8 @@ export default function LoadingChart() {
               <Tooltip
                 heading={dayName(active)}
                 rows={[
-                  { id: "peak", kind: "peak", value: `${days[active]}% BW`, label: isOver(active) ? "Daily peak, over" : "Daily peak" },
-                  { id: "limit", kind: "limit", value: `${phaseOn(active).limit}% BW`, label: `Restriction, ${phaseOn(active).label.toLowerCase()}` },
+                  { id: "peak", kind: "peak", value: `${days[active]}% BW`, label: isOver(active) ? "Heaviest step, over the limit" : "Heaviest step" },
+                  { id: "limit", kind: "limit", value: `${phaseOn(active).limit}% BW`, label: `Limit, ${phaseOn(active).label.toLowerCase()}` },
                 ]}
                 left={x(active)}
                 width={plotWidthPx}
@@ -231,17 +242,17 @@ export default function LoadingChart() {
             {active === null ? "" : `${dayName(active)}. Daily peak ${days[active]}% body weight, restriction ${phaseOn(active).limit}%.`}
           </p>
           <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-slate">
-            <LegendItem label="Daily peak load">
+            <LegendItem label="Heaviest step each day">
               <LineKey kind="peak" />
             </LegendItem>
-            <LegendItem label="Prescribed restriction">
+            <LegendItem label="The PT’s limit">
               <LineKey kind="limit" />
             </LegendItem>
-            <LegendItem label="Day over restriction">
+            <LegendItem label="Day over the limit">
               <span className="size-2.5 rounded-full bg-danger" />
             </LegendItem>
             <LegendItem label="Planned">
-              <span className="size-3 rounded-[3px] bg-fog ring-1 ring-hair ring-inset" />
+              <span className="size-3 rounded-[3px] bg-sky-soft ring-1 ring-hair ring-inset" />
             </LegendItem>
           </ul>
           <div className="sr-only">
@@ -266,7 +277,6 @@ export default function LoadingChart() {
             </table>
           </div>
         </div>
-      </div>
     </figure>
   );
 }
@@ -310,7 +320,7 @@ function Tooltip({
         {rows.map((row) => (
           <li key={row.id} className="flex items-center gap-2 text-sm">
             <LineKey kind={row.kind} />
-            <span className="font-semibold text-ink tabular-nums">{row.value}</span>
+            <span className="font-semibold text-navy tabular-nums">{row.value}</span>
             <span className="text-slate">{row.label}</span>
           </li>
         ))}
@@ -323,9 +333,9 @@ function LineKey({ kind }: { kind: KeyKind }) {
   return (
     <svg width="16" height="8" viewBox="0 0 16 8" aria-hidden="true" className="shrink-0">
       {kind === "limit" ? (
-        <line x1="0" x2="16" y1="4" y2="4" strokeWidth="1.5" strokeDasharray="4 3" className="stroke-ink" />
+        <line x1="0" x2="16" y1="4" y2="4" strokeWidth="1.5" strokeDasharray="4 3" className="stroke-navy" />
       ) : (
-        <line x1="1" x2="15" y1="4" y2="4" strokeWidth="2" strokeLinecap="round" className="stroke-blue" />
+        <line x1="1" x2="15" y1="4" y2="4" strokeWidth="2" strokeLinecap="round" className="stroke-navy" />
       )}
     </svg>
   );

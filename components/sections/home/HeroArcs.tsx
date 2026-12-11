@@ -1,26 +1,41 @@
-const arcs = [
-  "M-40 120 C 180 150, 330 260, 420 420",
-  "M-40 230 C 140 220, 290 300, 360 420",
-  "M-40 330 C 90 330, 200 370, 260 420",
-] as const;
+type Arc = { r: number; stroke: string; width: number; dash?: string; scale?: boolean };
 
-function Side({ className }: { className: string }) {
+// Quarter circles around a corner, outermost first.
+const arcs: ReadonlyArray<Arc> = [
+  { r: 235, stroke: "stroke-orange", width: 3 },
+  { r: 190, stroke: "stroke-blue", width: 2, dash: "8 9", scale: true },
+  { r: 145, stroke: "stroke-blue", width: 2 },
+];
+
+const quarter = (r: number) => `M0 ${r} A${r} ${r} 0 0 0 ${r} 0`;
+
+// A goniometer scale on the outside of the dashed arc: a fine tick every 5 degrees and a longer one every 15.
+function scaleTicks(r: number) {
+  return Array.from({ length: 17 }, (_, index) => {
+    const degrees = (index + 1) * 5;
+    const angle = (degrees * Math.PI) / 180;
+    const outer = r + (degrees % 15 === 0 ? 10 : 6);
+    const point = (radius: number) => `${(radius * Math.cos(angle)).toFixed(2)} ${(radius * Math.sin(angle)).toFixed(2)}`;
+    return `M${point(r + 2)}L${point(outer)}`;
+  }).join("");
+}
+
+function ArcPaths({ arc }: { arc: Arc }) {
   return (
-    <svg viewBox="0 0 420 420" fill="none" className={`absolute top-0 h-[26rem] w-[26rem] ${className}`}>
-      {arcs.map((d) => (
-        <path key={d} d={d} stroke="currentColor" strokeWidth="1" strokeDasharray="6 6" />
-      ))}
-    </svg>
+    <>
+      <path d={quarter(arc.r)} className={arc.stroke} strokeWidth={arc.width} strokeDasharray={arc.dash} />
+      {arc.scale && <path d={scaleTicks(arc.r)} className="stroke-blue/60" strokeWidth={1} />}
+    </>
   );
 }
 
-export default function HeroArcs() {
+// One corner's arcs.
+export function CornerArcs({ className }: { className: string }) {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 hidden overflow-hidden text-hair lg:block">
-      <div className="relative mx-auto h-[26rem] max-w-[1440px]">
-        <Side className="left-0" />
-        <Side className="right-0 -scale-x-100" />
-      </div>
-    </div>
+    <svg aria-hidden viewBox="0 0 320 320" fill="none" className={className}>
+      {arcs.map((arc) => (
+        <ArcPaths key={arc.r} arc={arc} />
+      ))}
+    </svg>
   );
 }

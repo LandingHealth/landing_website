@@ -11,7 +11,7 @@
 - `careers-resume` is the optional `Upload resume` button under the questions (PDF or Word, up to 4 MB). Choosing a file shows its name beside the button; the server action rejects other types or larger files with a `role="alert"` message, and sends the file base64-encoded with the answers.
 - `careers-submit` posts through the `apply` server action (`app/company/actions.ts`, `lib/application.ts`) to `APPLICATION_SHEET_URL`. While it sends, the button reads `Sending...`. On success, a `role="status"` block reading "Thanks. We got your application." replaces the form. On failure, a `role="alert"` paragraph says "We couldn't send your application. Please try again..." and the typed values stay.
 - `careers-honeypot` is a hidden `website` field (`#apply-website`) that sits 10000px off screen. If a bot fills it, the action reports success without sending.
-- `careers-cta` is the shared closing call-out (see the README).
+- The page ends at its last section, then the footer. It has no closing card (see the README).
 
 ## How to get to it (user POV)
 

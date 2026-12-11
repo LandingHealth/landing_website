@@ -25,7 +25,7 @@ export default function ShareLink() {
     <button
       type="button"
       onClick={copy}
-      className={`${type.small} inline-flex items-center gap-2 rounded-sm text-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink`}
+      className={`${type.small} inline-flex items-center gap-2 rounded-sm text-navy underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-attention`}
     >
       <span aria-live="polite">{copied ? "Link copied" : "Share this page"}</span>
       <Icon name="link" className="size-4" />

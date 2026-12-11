@@ -8,9 +8,9 @@ export type Photo = { src: string; alt: string; width: number; height: number; f
 type Media = { video: Video } | { image: Photo };
 
 const button = {
-  open: "fixed inset-0 z-50 grid cursor-zoom-out place-items-center bg-black/70 [--margin:2rem] sm:[--margin:5rem]",
+  open: "fixed inset-0 z-50 grid cursor-zoom-out place-items-center bg-navy/70 [--margin:2rem] sm:[--margin:5rem]",
   closed:
-    "block size-full cursor-zoom-in rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
+    "block size-full cursor-zoom-in rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-attention",
 };
 const expandedSize = "aspect-(--ratio) w-[min(100vw-var(--margin),(100dvh-var(--margin))*var(--ratio))] rounded-xl object-contain";
 

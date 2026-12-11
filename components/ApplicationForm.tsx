@@ -43,7 +43,7 @@ export default function ApplicationForm() {
           validate={kind === "email" ? emailError : undefined}
           className="relative gap-1.5 pb-6"
         >
-          <Label className="font-medium text-ink after:content-none">
+          <Label className="font-medium text-navy after:content-none">
             {prefix}
             {label}
           </Label>
@@ -62,11 +62,11 @@ export default function ApplicationForm() {
         </TextField>
       ))}
       <div className="flex w-full flex-col gap-1.5 pb-6">
-        <span id="apply-resume-label" className="text-sm font-medium text-ink">Resume (optional)</span>
+        <span id="apply-resume-label" className="text-sm font-medium text-navy">Resume (optional)</span>
         <span className={`${type.caption} leading-snug text-slate`}>PDF or Word, up to 4 MB.</span>
         <div className="mt-1 flex flex-wrap items-center gap-3">
           <label
-            className={`inline-flex h-10 cursor-pointer items-center rounded-[4px] bg-fog/85 px-4 text-[15px] font-medium text-ink ring-1 ring-inset ring-ink/10 hover:bg-hair/50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink`}
+            className={`inline-flex h-10 cursor-pointer items-center rounded-[4px] bg-sky px-4 text-[15px] font-medium text-navy hover:bg-sky-hover has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-attention`}
           >
             Upload resume
             <input
@@ -93,7 +93,7 @@ export default function ApplicationForm() {
       <Button
         type="submit"
         isPending={pending}
-        className="mt-2 h-10 rounded-[4px] px-5 text-base [--button-bg-hover:color-mix(in_oklab,var(--color-blue)_90%,transparent)] md:h-10"
+        className="mt-2 h-10 rounded-[4px] px-5 text-base md:h-10"
       >
         {({ isPending }) => (
           <>
