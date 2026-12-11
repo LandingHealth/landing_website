@@ -17,9 +17,9 @@
 	const result = $derived(revenueStreams(inputs));
 
 	const streams = [
-		{ id: "recovery", name: "In recovery", line: "The clinic gets paid for the PT’s review of home exercise.", dot: "bg-blue", a: "recoveryPatients", b: "monitoringPerPatient", result: "recovery" },
+		{ id: "recovery", name: "In recovery", line: "Your clinic gets paid for the PT’s review of home exercise.", dot: "bg-blue", a: "recoveryPatients", b: "monitoringPerPatient", result: "recovery" },
 		{ id: "after-discharge", name: "After discharge", line: "Patients stay on a paid monthly program.", dot: "bg-orange", a: "programPatients", b: "programFee", result: "afterDischarge" },
-		{ id: "home-monitoring", name: "Home monitoring", line: "RTM payments for patients the clinic monitors at home.", dot: "ring-2 ring-inset ring-blue", a: "homePatients", b: "rtmPerPatient", result: "homeMonitoring" },
+		{ id: "home-monitoring", name: "Home monitoring", line: "RTM payments for patients your clinic monitors at home.", dot: "ring-2 ring-inset ring-blue", a: "homePatients", b: "rtmPerPatient", result: "homeMonitoring" },
 	] as const;
 
 	// One patient's time with the clinic, drawn as a thin strip under the totals. Each span takes the colour of its row's dot.
@@ -61,7 +61,7 @@
 </div>
 <p class="sr-only" aria-live="polite">{formatDollars(result.total)} a month, {formatDollars(result.perYear)} a year</p>
 
-<ol aria-label="One patient’s time with the clinic" class="mt-10 flex">
+<ol aria-label="One patient’s time with your clinic" class="mt-10 flex">
 	{#each phases as phase (phase.id)}
 		<li class="{phase.width} min-w-0">
 			<p class="{type.small} font-semibold leading-snug">{phase.name}</p>
@@ -104,8 +104,8 @@
 
 <p class="{type.caption} mt-6 max-w-3xl leading-normal text-mute">
 	The figures are estimates before any costs, not forecasts. The calculator uses only the numbers entered here and no data from Landing
-	or other clinics. Every input, including the monitoring figure, is the clinic’s own estimate, not a Landing rate. Reimbursement depends
-	on the payer and on whether the patient qualifies for RTM. The clinic sets the program fee, and the fee is not Landing’s pricing.
+	or other clinics. Every input, including the monitoring figure, is your clinic’s own estimate, not a Landing rate. Reimbursement depends
+	on the payer and on whether the patient qualifies for RTM. Your clinic sets the program fee, and the fee is not Landing’s pricing.
 </p>
 
 <details id={ratesId} bind:open={ratesOpen} bind:this={rates} class="mt-6 scroll-mt-24">

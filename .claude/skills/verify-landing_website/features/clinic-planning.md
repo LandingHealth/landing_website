@@ -5,7 +5,7 @@
 ## Sub-features
 
 - `plan-totals` sits on top. The yearly total in `h1` size reads over "added revenue a year", and the monthly total reads over "a month in total". Both are number tickers. A visually hidden `aria-live="polite"` line reads "<monthly> a month, <yearly> a year", which is "$12,000 a month, $144,000 a year" at the defaults.
-- `plan-strip` is the phase strip, an `ol` named "One patient’s time with the clinic". "In recovery" is blue and starts at "First visit". "After discharge" is orange, starts at "Discharge" and ends in an arrowhead.
+- `plan-strip` is the phase strip, an `ol` named "One patient’s time with your clinic". "In recovery" is blue and starts at "First visit". "After discharge" is orange, starts at "Discharge" and ends in an arrowhead.
 - `plan-streams` is one ruled panel of three `section`s, each labelled by its h3: `#stream-recovery` "In recovery", `#stream-after-discharge` "After discharge" and `#stream-home-monitoring` "Home monitoring". Each row multiplies two inputs and shows its monthly result over "a month".
   - In recovery multiplies `Patients using Landing in recovery` (default 40, 1 to 500) by `Reimbursement per patient each month` (default $100, $0 to $300).
   - After discharge multiplies `Patients on your program after discharge` (default 40, 1 to 500) by `Monthly program fee per patient` (default $100, $25 to $1,000).

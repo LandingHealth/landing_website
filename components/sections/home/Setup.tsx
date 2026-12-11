@@ -2,14 +2,14 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
 import { ehrNames, focusRing, type } from "@/lib/site";
 
-const steps = ["Landing sets up the clinic", "The clinic adds its patients", "PTs review home exercise videos"] as const;
+const steps = ["Landing sets up your clinic", "Your clinic adds its patients", "PTs review home exercise videos"] as const;
 
 // From sm the steps sit at equal thirds on one blue line that runs the full content width. On phones the line turns vertical, because three columns do not fit the step names.
 export default function Setup() {
   return (
     <Sheet tone="sky" round="top">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-10">
-        <SectionHeading align="left" title="Setting up your clinic." lead="The clinic installs no software and buys no new hardware." />
+        <SectionHeading align="left" title="Setting up your clinic." lead="Your clinic installs no software and buys no new hardware." />
         <p className="flex shrink-0 items-baseline gap-3">
           <span className={type.display}>15</span>
           <span className={type.lead}>minutes</span>
@@ -31,7 +31,7 @@ export default function Setup() {
 
       <div className="mt-12 flex flex-col gap-6 border-t border-hair pt-6 sm:flex-row sm:items-baseline sm:justify-between lg:mt-16">
         <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-          <p className={type.lead}>Landing works alongside the clinic’s EHR</p>
+          <p className={type.lead}>Landing works alongside your clinic’s EHR</p>
           <ul className={`${type.lead} flex flex-wrap gap-x-5 gap-y-1 font-medium`}>
             {ehrNames.map((name) => (
               <li key={name}>{name}</li>

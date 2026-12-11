@@ -86,7 +86,7 @@ const patientData: Part = {
       label: "Not yet published",
       body: (
         <>
-          Landing has not yet published a patient privacy notice or a list of the service providers that handle patient data. If your clinic needs either, ask us during your security review. For what happens to a clinic’s data after it leaves Landing, see{" "}
+          Landing has not yet published a patient privacy notice or a list of the service providers that handle patient data. If your clinic needs either, ask us during your security review. For what happens to your clinic’s data after your clinic leaves Landing, see{" "}
           <a href="/security#retention" className={proseLink}>
             Retention and deletion
           </a>{" "}

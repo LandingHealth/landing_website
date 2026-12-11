@@ -56,7 +56,7 @@ const CALCULATOR_HEADINGS = [
   "h4 Treatment management",
 ];
 // The one lead sentence under the home h1, with its curly apostrophes.
-const HERO_LEAD = "Landing measures each patient’s home exercise video, and Medicare pays the clinic each month for the PT’s review.";
+const HERO_LEAD = "Landing measures each patient’s home exercise video, and Medicare pays your clinic each month for the PT’s review.";
 
 function parseArgs(argv) {
   const args = { build: true, doctor: false, routes: null, out: null, port: null, concurrency: 4 };

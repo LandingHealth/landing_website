@@ -38,7 +38,7 @@ export default function Home() {
         <SectionHeading
           align="center"
           title="How Landing adds revenue to your clinic."
-          lead="A clinic gets paid for monitoring patients in recovery and for a monthly program after discharge."
+          lead="Your clinic gets paid for monitoring patients in recovery and for a monthly program after discharge."
         />
         <div className="mt-12 lg:mt-16">
           <RevenueCalculator />

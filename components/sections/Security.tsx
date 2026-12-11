@@ -83,8 +83,8 @@ const topics: readonly Topic[] = [
       },
       { label: "File versions", body: "Storage keeps earlier versions of each video and document for at least 30 days." },
       {
-        label: "When a clinic leaves",
-        body: "Our policy is to delete a clinic’s data within 30 days after its agreement with Landing ends. Backups age out after that.",
+        label: "When your clinic leaves",
+        body: "Our policy is to delete your clinic’s data within 30 days after the agreement with Landing ends. Backups age out after that.",
       },
       {
         label: "Audit log",

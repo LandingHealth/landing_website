@@ -10,7 +10,7 @@ import { container, demoHref, ehrNames, type } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Getting started | Landing",
-  description: "What a clinic needs to start on Landing, how setup works, and how Landing sits alongside your EHR.",
+  description: "What your clinic needs to start on Landing, how setup works, and how Landing sits alongside your EHR.",
 };
 
 const before = [{ title: "Your PTs’ names and emails" }, { title: "Your patients’ details" }, { title: "A browser" }] as const;
@@ -18,8 +18,8 @@ const before = [{ title: "Your PTs’ names and emails" }, { title: "Your patien
 const alongside = [
   { title: "Home Program Summary", body: "A summary of the prescribed home exercise program and the patient’s adherence across sessions." },
   { title: "Evaluation", body: "Your clinic measurements next to the camera readings." },
-  { title: "Landing runs in the browser", body: "Patients record home exercise on a phone or a laptop. The clinic installs no software and buys no new hardware." },
-  { title: "Your workflow stays put", body: "Notes, billing, and scheduling stay in the clinic’s EHR." },
+  { title: "Landing runs in the browser", body: "Patients record home exercise on a phone or a laptop. Your clinic installs no software and buys no new hardware." },
+  { title: "Your workflow stays put", body: "Notes, billing, and scheduling stay in your clinic’s EHR." },
 ] as const;
 
 type Step = { title: string; visual: ReactNode };
@@ -51,7 +51,7 @@ export default function GettingStartedPage() {
           as="h1"
           align="center"
           title="Start using Landing at your clinic"
-          lead="Setup takes three steps and about 15 minutes, and Landing does the first step for the clinic."
+          lead="Setup takes three steps and about 15 minutes, and Landing does the first step for your clinic."
         />
         <div data-header-cta className="mt-10 flex justify-center">
           <ButtonLink href={demoHref} variant="primary">Book a setup demo</ButtonLink>
@@ -83,7 +83,7 @@ export default function GettingStartedPage() {
             align="left"
             onDark
             title="Landing works alongside your EHR"
-            lead={`Patient data moves seamlessly into the clinic’s existing EHR, so the EHR stays the system of record. Landing works with ${ehrNames.join(", ")} and more.`}
+            lead={`Patient data moves seamlessly into your clinic’s existing EHR, so the EHR stays the system of record. Landing works with ${ehrNames.join(", ")} and more.`}
           />
           <ul className="divide-y divide-white/25">
             {alongside.map(({ title, body }) => (

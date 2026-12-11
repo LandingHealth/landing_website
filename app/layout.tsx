@@ -14,7 +14,7 @@ const katagami = localFont({
   display: "swap",
 });
 
-const description = "Landing is clinic software that turns home exercise into reviewed care the clinic gets paid for, without adding hours to the PT’s week.";
+const description = "Landing is clinic software that turns home exercise into reviewed care your clinic gets paid for, without adding hours to the PT’s week.";
 
 export const metadata: Metadata = {
   title: "Landing Health",

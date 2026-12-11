@@ -25,7 +25,7 @@ export default function Documentation() {
         <div>
           <h2 className={type.h3}>Documentation</h2>
           <p className={`${type.body} mt-3 text-pretty`}>
-            Landing exports a Home Program Summary for each patient as a PDF, ready to attach to the chart in the clinic’s EHR.
+            Landing exports a Home Program Summary for each patient as a PDF, ready to attach to the chart in your clinic’s EHR.
           </p>
           <ul className={`${type.body} mt-6 divide-y divide-hair border-y border-hair text-balance`}>
             {holds.map((line) => (
