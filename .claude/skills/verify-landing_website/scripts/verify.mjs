@@ -36,7 +36,7 @@ const REVIEW_VIDEO_WIDTH = 2236;
 
 // The closing sheet renders last in <main> on the pages that sell, and nowhere else. It ends on the footer with no space between.
 const CLOSING_ROUTES = ["/", "/product", "/getting-started"];
-const NO_CLOSING_ROUTES = ["/company", "/resources", "/careers"];
+const NO_CLOSING_ROUTES = ["/resources", "/careers"];
 
 const NAVIGATION = [
   ["Product", "/product"],
@@ -293,8 +293,8 @@ async function checkLinks(urls, origin) {
   return results;
 }
 
-// Site-wide claims that a per-page check cannot see: header and footer links, the SafeSock page, the /revenue redirect,
-// the home hero, the calculator on the home page, and which pages end on the closing sheet.
+// Site-wide claims that a per-page check cannot see: header and footer links, the /safesock, /company and /revenue
+// redirects, the home hero, the calculator on the home page, and which pages end on the closing sheet.
 async function checkSite(browser, baseUrl) {
   const findings = [];
   const expect = (ok, message) => {
@@ -310,13 +310,11 @@ async function checkSite(browser, baseUrl) {
       .evaluateAll((links) => links.map((a) => `${a.textContent.trim()} ${a.getAttribute("href")}`));
     const expected = NAVIGATION.map(([text, href]) => `${text} ${href}`);
     expect(nav.join(", ") === expected.join(", "), `header nav reads ${nav.join(", ")}, not ${expected.join(", ")}`);
-    // /safesock and /company have no header tab, so the footer links are the way to those pages. /revenue is a redirect, so
-    // the footer does not link to it.
-    for (const href of ["/safesock", "/company"]) {
-      expect((await page.locator(`footer a[href="${href}"]`).count()) > 0, `footer has no link to ${href}`);
+    // /safesock, /company and /revenue are redirects, so the footer does not link to them.
+    for (const href of ["/safesock", "/company", "/revenue"]) {
+      const count = await page.locator(`footer a[href="${href}"]`).count();
+      expect(count === 0, `footer links to ${href} ${count} time(s), not 0`);
     }
-    const revenueLinks = await page.locator('footer a[href="/revenue"]').count();
-    expect(revenueLinks === 0, `footer links to /revenue ${revenueLinks} time(s), not 0`);
 
     // The home hero: it fills the first screen, its h1 reads on three lines, and it holds no figure, no radio and no input. Its
     // one control is the reveal divider, which the motion check below counts. The left column holds the h1, one lead
@@ -608,11 +606,18 @@ async function checkSite(browser, baseUrl) {
     await motion.close();
   }
 
-  const safesock = await fetch(baseUrl + "/safesock", { redirect: "manual" }).then(
-    (response) => response.status,
-    (error) => error.message,
-  );
-  expect(safesock === 200, `/safesock returned ${safesock}, not 200`);
+  // /safesock and /company were removed and are temporary redirects to the home page.
+  for (const route of ["/safesock", "/company"]) {
+    const answer = await fetch(baseUrl + route, { redirect: "manual" }).then(
+      (response) => ({ status: response.status, location: response.headers.get("location") ?? "" }),
+      (error) => ({ status: error.message, location: "" }),
+    );
+    const target = answer.location ? new URL(answer.location, baseUrl) : null;
+    expect(
+      answer.status === 307 && target?.pathname === "/" && !target.search && !target.hash,
+      `GET ${route} answered ${answer.status} with location ${JSON.stringify(answer.location)}, not 307 to /`,
+    );
+  }
 
   // /revenue is a temporary redirect to the calculator on the home page.
   const revenue = await fetch(baseUrl + "/revenue", { redirect: "manual" }).then(
@@ -652,7 +657,7 @@ function printSummary(pages, links, site, outDir) {
   const brokenLinks = links.filter((l) => !l.ok);
   console.log(`\nlinks: ${links.length} same-origin checked, ${brokenLinks.length} broken`);
   for (const l of brokenLinks) console.log(`  ${l.status} ${l.url}${l.final !== l.url ? ` -> ${l.final}` : ""} (from ${l.from.join(", ")})`);
-  console.log(`site: ${site.length} finding(s) across header nav, footer links, /safesock, the /revenue redirect, the home hero, the home calculator and the closing sheet`);
+  console.log(`site: ${site.length} finding(s) across header nav, footer links, the /safesock, /company and /revenue redirects, the home hero, the home calculator and the closing sheet`);
   for (const finding of site) console.log(`  FAIL site: ${finding.slice(0, 220)}`);
   for (const p of pages) {
     for (const n of names) {

@@ -66,8 +66,8 @@ It then checks the site-wide claims once, at desktop size with reduced motion, e
 | Check | Fails when |
 | --- | --- |
 | Header nav | The `Primary navigation` links are not exactly Product, Getting Started and Resources, in that order and to their own routes |
-| Footer links | The footer has no link to `/safesock` or to `/company`, or it has a link to `/revenue` |
-| SafeSock page | `GET /safesock` answers anything other than 200 |
+| Footer links | The footer has a link to `/safesock`, `/company` or `/revenue` |
+| Removed pages | `GET /safesock` or `GET /company`, with redirects not followed, answers anything other than 307 with a `location` that resolves to `/` |
 | Revenue redirect | `GET /revenue`, with redirects not followed, answers anything other than 307 with a `location` that ends in `/#calculator` |
 | Home hero | The hero section on `/` ends above the bottom of the 1440 × 900 window, the hero holds a `[data-hero-figure]` element, a radio or any input, the hero does not hold exactly one `p` that reads `HERO_LEAD` ("Landing measures each patient’s home exercise video, and Medicare pays your clinic each month for the PT’s review."), the hero's left column does not hold exactly two links or holds a link whose href contains `calculator`, or in a 1440, 1024 or 390px wide window the h1's spans do not sit at three distinct tops or a span is 1.5 times the h1's font size tall or taller, which means it wrapped |
 | Home calculator | `<main>` on `/` holds a `See SafeSock` link, the first top-level `section` after the hero section is not `#calculator`, the last top-level `section` before `[data-closing]` holds no h2 "Awarded by", `#stream-recovery` does not show in `#calculator` within 10s, or the headings in `#calculator` are not, in order, the h2 "How Landing adds revenue to your clinic.", the h3s In recovery, After discharge and Home monitoring, and the h4s Setup, Device supply and Treatment management (`CALCULATOR_HEADINGS`), `#calculator` does not hold three `[data-share]` spans, or the After discharge span is no wider once the fourth slider (the program fee) is at its maximum |
@@ -77,11 +77,11 @@ It then checks the site-wide claims once, at desktop size with reduced motion, e
 | Product figures | On `/product`, the first `span` in a `p` in `#how-a-video-is-read` does not read 18,439 (`SURFACE_FIGURE`), the `dd` figures in its `dl` are not 43 and 5,952 (`MEASURED_FIGURES`), the two figures or the two labels do not share a top and a height at 1440px, or `<main>` holds an `ol` |
 | Review video | The `PT app exercise review` video on `/` or `/product` does not report `videoWidth` 2236 once its metadata loads |
 | Sample export | On `/product`, `#documentation` does not show two page images each loaded with `naturalWidth` over 1000, or its PDF link does not answer 200 with `application/pdf` |
-| Closing sheet | `[data-closing]` is missing, doubled, or not the last child of `<main>` on `/`, `/product` or `/getting-started`, the navy sheet inside it does not end exactly on the footer's top edge on one of those pages, or `[data-closing]` renders on `/company`, `/resources` or `/careers` |
+| Closing sheet | `[data-closing]` is missing, doubled, or not the last child of `<main>` on `/`, `/product` or `/getting-started`, the navy sheet inside it does not end exactly on the footer's top edge on one of those pages, or `[data-closing]` renders on `/resources` or `/careers` |
 
 It then gathers every same-origin `<a href>` from all pages, drops the `#fragment`, and fetches each one once. It follows same-origin redirects. A link passes when its final status is below 400. A redirect off-site passes and is noted.
 
-For interaction beyond page load (the phone menu, video expand, the product feature menu, the SafeSock scrub, the application form, the revenue calculator on the home page), use the recipes in [features/](features/README.md). Each recipe is a short Playwright snippet run against the same port while you hold a server up with `pnpm start -p <port>`.
+For interaction beyond page load (the phone menu, video expand, the product feature menu, the application form, the revenue calculator on the home page), use the recipes in [features/](features/README.md). Each recipe is a short Playwright snippet run against the same port while you hold a server up with `pnpm start -p <port>`.
 
 ## Evidence
 

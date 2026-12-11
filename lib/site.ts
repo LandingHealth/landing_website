@@ -31,12 +31,10 @@ export const footerColumns: ReadonlyArray<ReadonlyArray<FooterLink>> = [
     { label: "Product", href: "/product" },
     { label: "Getting Started", href: "/getting-started" },
     { label: "Resources", href: "/resources" },
-    { label: "Company", href: "/company" },
     { label: "Careers", href: "/careers" },
     { label: "Referral", href: "/referral" },
     { label: "Security", href: "/security" },
     { label: "Privacy", href: "/privacy" },
-    { label: "SafeSock", href: "/safesock" },
   ],
   [
     { label: "Email", href: contactHref },

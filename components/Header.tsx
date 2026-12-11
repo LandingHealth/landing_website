@@ -12,7 +12,7 @@ import { contactHref, demoHref, focusRing, navigation } from "@/lib/site";
 const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
 // Pages whose hero holds its own demo button (marked data-header-cta). Listed so the server render already hides the header copy.
-const heroCtaPaths = new Set(["/", "/product", "/getting-started", "/safesock"]);
+const heroCtaPaths = new Set(["/", "/product", "/getting-started"]);
 
 function useHeroCtaVisible(pathname: string) {
   const [observed, setObserved] = useState<{ pathname: string; visible: boolean } | null>(null);

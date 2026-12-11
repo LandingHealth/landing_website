@@ -41,19 +41,17 @@ Each feature file starts with an H1 and one paragraph on what the visitor sees. 
 Every page shares the announcement bar, header and footer from `app/layout.tsx`. The three pages that sell also end on the closing sheet. The components are below.
 
 - **Announcement bar** (`components/AnnouncementBar.tsx`) is a blue strip above the header, 40px tall, and not sticky. It reads "New article: <title>" with a `Read more →` link. The text and target come from `announcement` in `lib/site.ts`, which names the first entry of `resources` in `lib/resources.ts`. Setting `announcement` to `null` removes the bar.
-- **Header** (`components/Header.tsx`) is sticky with a bottom hairline. It has a home link named `Landing Health home` on the left, then on the right a `Primary navigation` nav at 1024px and wider (Product, Getting Started, Resources) and a `Book a demo` button that opens Calendly. On `/`, `/product`, `/getting-started` and `/safesock` the header button is hidden and inert while the hero's own button row (`data-header-cta`) is on screen, and slides in once you scroll past it. Below 1024px the nav collapses into an icon button named `Menu`. It opens a popover dialog named `Menu` that holds `Phone navigation` with the three links. SafeSock and Company have no header tab, and the footer links to both. The home feature file holds the menu recipe.
-- **Footer** (`components/Footer.tsx`) is navy with a hairline on top: `© <year> Landing Health` on the left and a `Footer` nav of two untitled columns. The first has Product, Getting Started, Resources, Company, Careers, Referral, Security, Privacy, and SafeSock; the second has Contact (mailto) and LinkedIn.
+- **Header** (`components/Header.tsx`) is sticky with a bottom hairline. It has a home link named `Landing Health home` on the left, then on the right a `Primary navigation` nav at 1024px and wider (Product, Getting Started, Resources) and a `Book a demo` button that opens Calendly. On `/`, `/product` and `/getting-started` the header button is hidden and inert while the hero's own button row (`data-header-cta`) is on screen, and slides in once you scroll past it. Below 1024px the nav collapses into an icon button named `Menu`. It opens a popover dialog named `Menu` that holds `Phone navigation` with the three links. The home feature file holds the menu recipe.
+- **Footer** (`components/Footer.tsx`) is navy with a hairline on top: `© <year> Landing Health` on the left and a `Footer` nav of two untitled columns. The first has Product, Getting Started, Resources, Careers, Referral, Security, and Privacy; the second has Contact (mailto) and LinkedIn.
 - **Closing sheet** (`components/ui/CtaSheet.tsx`, `[data-closing]`) renders last in `<main>` on `/`, `/product` and `/getting-started` only. Every other page ends at its own last section, then the footer. It is a navy sheet as wide as the page with rounded top corners, on a section in the tone of the sheet above (white, or sky on `/product`). The navy sheet ends flush on the navy footer, and the footer's top hairline is the only divider, so the two read as one navy block. The navy sheet holds the h2 "Monitor home exercise and get paid for the monitoring in one system" in white and one orange `Book a demo` button (to Calendly). From 640px, thin blue and orange arcs sit clipped inside its top left and bottom right corners. The `site` check in `verify.mjs` asserts where it renders.
 
 ## Features
 
 - [Home](./home.md) covers `/`, the hero, the `#calculator` sheet, the session section, the PT review row, setup, the award marquee, and the phone menu.
 - [Product](./product.md) covers `/product` and the FeatureTour sticky menu (`#home-exercise`, `#pt-review`, `#progress`).
-- [SafeSock](./safesock.md) covers `/safesock`.
 - [Getting started](./getting-started.md) covers `/getting-started` and the three setup steps.
 - [Clinic planning](./clinic-planning.md) covers the revenue calculator at `/#calculator` on the home page, and the `/revenue` and `/resources/clinic-planning` redirects to it.
 - [Resources and articles](./resources-articles.md) covers `/resources`, the flyer PDF, and the six article pages.
-- [Company](./company.md) covers `/company`: mission, four ideas, awards, careers and contact.
 - [Security](./security.md) covers `/security`, its jump links, and the five topic lists.
 - [Careers](./careers.md) covers `/careers`, the open roles, and the application form at `#apply`.
 - [Privacy](./privacy.md) covers `/privacy` and its three jump links.
@@ -61,7 +59,7 @@ Every page shares the announcement bar, header and footer from `app/layout.tsx`.
 
 ## Redirects
 
-`next.config.mjs` redirects `/apply` to `/careers#apply` (307), `/schedule` to Calendly (307), `/revenue` to `/#calculator` (307), and, permanently (308), `/resources/clinic-planning` to `/revenue`, `/devices` to `/safesock`, `/integration` to `/getting-started`, `/about` to `/company`, and `/team` to `/careers`. `verify.mjs` checks only links that pages render. After you touch the redirects, run `curl -sI http://127.0.0.1:<port>/about` for each one and read the status and `location` header.
+`next.config.mjs` redirects `/apply` to `/careers#apply` (307), `/schedule` to Calendly (307), `/revenue` to `/#calculator` (307), `/safesock` and `/company` to `/` (307), and, permanently (308), `/resources/clinic-planning` to `/revenue`, `/devices` and `/about` to `/`, `/integration` to `/getting-started`, and `/team` to `/careers`. `verify.mjs` checks only links that pages render. After you touch the redirects, run `curl -sI http://127.0.0.1:<port>/about` for each one and read the status and `location` header.
 
 ## Scripts
 

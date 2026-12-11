@@ -2,7 +2,7 @@
 
 import { Button, Description, FieldError, Form, Input, Label, Spinner, TextArea, TextField } from "@heroui/react";
 import { useActionState, useState } from "react";
-import { apply } from "@/app/company/actions";
+import { apply } from "@/app/careers/actions";
 import { applicationFields, emailPattern, emptyApplication, resumeAccept, type ApplyState } from "@/lib/application";
 import { type } from "@/lib/site";
 
