@@ -66,7 +66,7 @@ export default function ProductPage() {
 
       <Documentation />
 
-      <CtaSheet />
+      <CtaSheet above="sky" />
     </main>
   );
 }
