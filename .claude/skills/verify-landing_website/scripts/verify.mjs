@@ -64,8 +64,8 @@ const CALCULATOR_HEADINGS = [
   "h4 Device supply",
   "h4 Treatment management",
 ];
-// The one lead sentence under the home h1, with its curly apostrophes.
-const HERO_LEAD = "Landing measures each patient’s home exercise video, and Medicare pays your clinic each month for the PT’s review.";
+// The two-sentence lead under the home h1, with its curly apostrophes.
+const HERO_LEAD = "Patients film their home exercises on their phone. Landing measures each video, and Medicare pays your clinic each month for the PT’s review.";
 
 function parseArgs(argv) {
   const args = { build: true, doctor: false, routes: null, out: null, port: null, concurrency: 4 };
@@ -326,8 +326,8 @@ async function checkSite(browser, baseUrl) {
     }
 
     // The home hero: it fills the first screen, its h1 reads on three lines, and it holds no figure, no radio and no input. Its
-    // one control is the reveal divider, which the motion check below counts. The left column holds the h1, one lead
-    // sentence and the two buttons, and no link to the calculator, which is the next section down.
+    // one control is the reveal divider, which the motion check below counts. The left column holds the h1, the lead
+    // and the two buttons, and no link to the calculator, which sits further down the page.
     const hero = page.locator("main [data-hero-reveal]");
     const [heroBottom, windowHeight] = await hero.evaluate((el) => [Math.round(el.closest("section").getBoundingClientRect().bottom + window.scrollY), window.innerHeight]);
     expect(heroBottom >= windowHeight, `the hero section on / ends at ${heroBottom}px in a ${windowHeight}px window, so the next section shows on the first screen`);
@@ -361,7 +361,7 @@ async function checkSite(browser, baseUrl) {
     }
     await page.setViewportSize(VIEWPORTS.desktop.viewport);
 
-    // The home page has no SafeSock row. The section right under the hero is #calculator, with its h2 and the calculator. The
+    // The home page has no SafeSock row. The section right under the hero is the session sheet, found by its h2, and #calculator comes after the review row. The
     // last section before the closing sheet holds the Awarded by marquee. Sections nested in a section, such as the
     // calculator's stream rows, do not count. The calculator mounts after load, so its headings appear once the first stream
     // heading does.
@@ -373,11 +373,13 @@ async function checkSite(browser, baseUrl) {
       const closing = sections.findIndex((section) => section.matches("[data-closing]"));
       const beforeClosing = closing > 0 ? sections[closing - 1] : null;
       return {
-        afterHero: hero >= 0 && sections[hero + 1] ? sections[hero + 1].id || "(no id)" : "(none)",
+        afterHero: hero >= 0 && sections[hero + 1] ? sections[hero + 1].querySelector("h2")?.textContent.trim() ?? "(no h2)" : "(none)",
+        calculatorAfterReview: sections.findIndex((section) => section.id === "calculator") === sections.findIndex((section) => [...section.querySelectorAll("h2")].some((h2) => h2.textContent.trim() === "The PT’s review starts at Landing’s flags")) + 1,
         awardsBeforeClosing: Boolean(beforeClosing && [...beforeClosing.querySelectorAll("h2")].some((h2) => h2.textContent.trim() === "Awarded by")),
       };
     });
-    expect(order.afterHero === "calculator", `the section after the hero on / has the id ${order.afterHero}, not calculator`);
+    expect(order.afterHero === "How Landing analyzes a home exercise video.", `the section after the hero on / has the h2 ${order.afterHero}, not the session h2`);
+    expect(order.calculatorAfterReview, "#calculator on / is not the section right after the PT review row");
     expect(order.awardsBeforeClosing, `the last section before [data-closing] on / holds no h2 "Awarded by"`);
 
     // The setup section is a timeline. Three numbered rings sit centered on one blue line that starts at the first ring and

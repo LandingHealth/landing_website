@@ -63,7 +63,7 @@ export default function Home() {
         <div className={row}>
           <div className="text-center">
             <h2 className={type.h3}>The PT’s review starts at Landing’s flags</h2>
-            <p className={`${type.body} mt-4 text-pretty`}>The PT jumps to each flagged rep and marks it correct or incorrect. The PT makes the final call.</p>
+            <p className={`${type.body} mx-auto mt-4 text-pretty`}>The PT jumps to each flagged rep and marks it correct or incorrect. The PT makes the final call.</p>
           </div>
           <div className="lg:col-span-3">
             <DemoClip name="exerciseReview" />
