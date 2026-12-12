@@ -361,10 +361,10 @@ async function checkSite(browser, baseUrl) {
     }
     await page.setViewportSize(VIEWPORTS.desktop.viewport);
 
-    // The home page has no SafeSock row. The section right under the hero is the session sheet, found by its h2, and #calculator comes after the review row. The
-    // last section before the closing sheet holds the Awarded by marquee. Sections nested in a section, such as the
-    // calculator's stream rows, do not count. The calculator mounts after load, so its headings appear once the first stream
-    // heading does.
+    // The home page has no SafeSock row. The section right under the hero is the session sheet, found by its h2, and
+    // #calculator comes right after the review row. The last section before the closing sheet holds the Awarded by marquee.
+    // Sections nested in a section, such as the calculator's stream rows, do not count. The calculator mounts after load,
+    // so its headings appear once the first stream heading does.
     const safesockRow = await page.locator("main a", { hasText: "See SafeSock" }).count();
     expect(safesockRow === 0, `<main> on / holds ${safesockRow} "See SafeSock" link(s), not 0`);
     const order = await page.locator("main").evaluate((main) => {
