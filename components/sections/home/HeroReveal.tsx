@@ -14,7 +14,7 @@ export default function HeroReveal() {
         </h1>
         {/* The panel's strip gives the amount. The codes and the payer note sit in the calculator's rate table, the next section down. */}
         <p style={delay(80)} className={`${type.lead} mt-6 max-w-xl text-pretty motion-safe:animate-rise`}>
-          Landing measures each patient’s home exercise video, and Medicare pays your clinic each month for the PT’s review.
+          Patients film their home exercises on their phone. Landing measures each video, and Medicare pays your clinic each month for the PT’s review.
         </p>
         <div data-header-cta style={delay(160)} className="mt-8 flex w-full max-w-sm flex-col gap-3 motion-safe:animate-rise sm:w-auto sm:max-w-none sm:flex-row">
           <ButtonLink href={demoHref} variant="primary">Book a demo</ButtonLink>

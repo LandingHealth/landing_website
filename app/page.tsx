@@ -19,6 +19,7 @@ const textLink = `inline-block py-0.5 rounded-sm font-medium text-navy underline
 const heroHeight = announcement ? "min-h-[calc(100svh-105px)]" : "min-h-[calc(100svh-65px)]";
 
 const sessionRows: readonly { title: string; figure?: Figure }[] = [
+  { title: "The patient films each exercise at home on their phone" },
   { title: "Landing finds the body in each video", figure: bodySurface },
   { title: "Landing counts the reps and measures the joints", figure: bodyMeasures },
   { title: "Landing flags each possible mistake for the PT to review" },
@@ -32,18 +33,6 @@ export default function Home() {
           <HeroReveal />
         </div>
       </section>
-
-      {/* White under the white hero, so this sheet has no rounded top to show. */}
-      <Sheet id="calculator" tone="white">
-        <SectionHeading
-          align="center"
-          title="How Landing adds revenue to your clinic."
-          lead="Your clinic gets paid for monitoring patients in recovery and for a monthly program after discharge."
-        />
-        <div className="mt-12 lg:mt-16">
-          <RevenueCalculator />
-        </div>
-      </Sheet>
 
       <Sheet tone="sky" round="top">
         <SectionHeading align="center" title="How Landing analyzes a home exercise video." />
@@ -72,10 +61,25 @@ export default function Home() {
 
       <Sheet tone="white" round="top">
         <div className={row}>
-          <h2 className={`${type.h3} text-center`}>The PT’s review starts at Landing’s flags</h2>
+          <div className="text-center">
+            <h2 className={type.h3}>The PT’s review starts at Landing’s flags</h2>
+            <p className="mt-4 text-pretty text-slate">The PT jumps to each flagged rep and marks it correct or incorrect. The PT makes the final call.</p>
+          </div>
           <div className="lg:col-span-3">
             <DemoClip name="exerciseReview" />
           </div>
+        </div>
+      </Sheet>
+
+      {/* White under the white review sheet, so this sheet has no rounded top to show. */}
+      <Sheet id="calculator" tone="white">
+        <SectionHeading
+          align="center"
+          title="How Landing adds revenue to your clinic."
+          lead="Your clinic gets paid for monitoring patients in recovery and for a monthly program after discharge."
+        />
+        <div className="mt-12 lg:mt-16">
+          <RevenueCalculator />
         </div>
       </Sheet>
 

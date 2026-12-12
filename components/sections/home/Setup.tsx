@@ -42,7 +42,7 @@ export default function Setup() {
         <p className="mt-3 flex lg:mt-0 lg:h-7 lg:items-center">
           <span data-setup-figure className="flex items-baseline gap-3 whitespace-nowrap">
             <span className={type.display}>15</span>
-            <span className={type.lead}>minutes</span>
+            <span className={type.lead}>minutes to start</span>
           </span>
         </p>
       </div>
