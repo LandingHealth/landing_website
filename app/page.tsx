@@ -11,7 +11,7 @@ import Sheet from "@/components/ui/Sheet";
 import { type Figure, bodyMeasures, bodySurface, meshLoop } from "@/lib/reading";
 import { announcement, container, focusRing, type } from "@/lib/site";
 
-// The review row copies the step rows on /getting-started: a heading in the first quarter, the visual across the other three.
+// The review row copies the step rows on /getting-started: a heading and one line in the first quarter, the visual across the other three.
 const row = "grid items-center gap-6 lg:grid-cols-4 lg:gap-x-10";
 const textLink = `inline-block py-0.5 rounded-sm font-medium text-navy underline-offset-4 hover:underline ${focusRing}`;
 
