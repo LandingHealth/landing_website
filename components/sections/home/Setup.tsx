@@ -42,7 +42,11 @@ export default function Setup() {
         <p className="mt-3 flex lg:mt-0 lg:h-7 lg:items-center">
           <span data-setup-figure className="flex items-baseline gap-3 whitespace-nowrap">
             <span className={type.display}>15</span>
-            <span className={type.lead}>minutes</span>
+            {/* "to start" hangs under "minutes" so the figure stays one line tall and narrow enough for the steps at lg. */}
+            <span className={`${type.lead} relative`}>
+              minutes
+              <span className="absolute top-full left-0">to start</span>
+            </span>
           </span>
         </p>
       </div>
