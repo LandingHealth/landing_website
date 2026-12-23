@@ -557,44 +557,24 @@ async function checkSite(browser, baseUrl) {
         expect(closing.count === 0, `${route} renders the closing sheet`);
       }
 
-      // The footer has no top border and holds two rows of links. On a page that ends in the closing sheet, the sheet and
-      // the footer each draw the same half circle of arcs on the right edge from 640px and clip their own part.
+      // The footer has no top border and holds two rows of links. The closing sheet and the footer
+      // share one color and hold no drawing.
       for (const width of [1440, 1024, 768, 390]) {
         await page.setViewportSize({ width, height: VIEWPORTS.desktop.viewport.height });
         const join = await page.evaluate(() => {
           const footer = document.querySelector("footer");
           const sheet = document.querySelector("[data-closing] > div");
-          const shown = (name) => {
-            const part = document.querySelector(`[data-join-arcs="${name}"]`);
-            return part && getComputedStyle(part).display !== "none" ? part.getBoundingClientRect() : null;
-          };
-          const [upper, lower] = [shown("sheet"), shown("footer")];
           const rows = new Map();
           for (const item of footer.querySelectorAll("ul:first-of-type > li")) {
             const top = Math.round(item.getBoundingClientRect().top);
             rows.set(top, (rows.get(top) ?? 0) + 1);
           }
-          const found = {
+          return {
             border: getComputedStyle(footer).borderTopWidth,
             rows: [...rows.values()],
             sameColor: sheet ? getComputedStyle(sheet).backgroundColor === getComputedStyle(footer).backgroundColor : null,
-            parts: [Boolean(upper), Boolean(lower)],
+            drawings: document.querySelectorAll("[data-closing] svg, footer svg").length,
             sideways: document.documentElement.scrollWidth - window.innerWidth,
-          };
-          if (!upper || !lower || !sheet) return found;
-          // The outer arc's radius is 235 of the 320 units in the box that CornerArcs draws in.
-          const [x, y, radius] = [upper.right, (upper.top + upper.bottom) / 2, (upper.width * 235) / 320];
-          const clear = (rect) =>
-            Math.hypot(x - Math.min(Math.max(x, rect.left), rect.right), y - Math.min(Math.max(y, rect.top), rect.bottom)) - radius;
-          const heading = document.createRange();
-          heading.selectNodeContents(sheet.querySelector("h2"));
-          return {
-            ...found,
-            apart: Math.max(...["left", "top", "width", "height"].map((side) => Math.abs(upper[side] - lower[side]))),
-            fromRightEdge: Math.round(window.innerWidth - x),
-            belowFooter: Math.round(y + radius - footer.getBoundingClientRect().bottom),
-            toLinks: Math.round(Math.min(...[...footer.querySelectorAll("a")].map((a) => clear(a.getBoundingClientRect())))),
-            toHeading: Math.round(Math.min(...[...heading.getClientRects()].map(clear))),
           };
         });
         const where = `${route} at ${width}px`;
@@ -602,20 +582,9 @@ async function checkSite(browser, baseUrl) {
         expect(width < 1024 || join.rows.length === 1, `the footer's page links on ${where} take ${join.rows.length} rows, not 1`);
         expect(!join.rows.includes(1), `the footer on ${where} leaves one page link alone on a row`);
         expect(join.sideways <= 0, `${where} scrolls sideways by ${join.sideways}px`);
-        const wanted = CLOSING_ROUTES.includes(route) && width >= 640;
-        expect(
-          join.parts[0] === wanted && join.parts[1] === wanted,
-          `${where} shows the join arcs in the sheet ${join.parts[0]} and in the footer ${join.parts[1]}, not both ${wanted}`,
-        );
+        expect(join.drawings === 0, `the closing sheet and the footer on ${where} hold ${join.drawings} drawings, not 0`);
         if (CLOSING_ROUTES.includes(route)) {
           expect(join.sameColor === true, `the closing sheet and the footer on ${where} differ in background color`);
-        }
-        if (wanted && join.parts[0] && join.parts[1]) {
-          expect(join.apart <= 0.5, `the two parts of the join arcs on ${where} sit ${join.apart}px apart, not 0`);
-          expect(join.fromRightEdge === 0, `the join circle's middle on ${where} is ${join.fromRightEdge}px from the right edge, not 0`);
-          expect(join.belowFooter <= 0, `the join circle on ${where} passes the footer's bottom edge by ${join.belowFooter}px`);
-          expect(join.toLinks >= 24, `the join circle on ${where} comes within ${join.toLinks}px of a footer link, under 24`);
-          expect(join.toHeading >= 24, `the join circle on ${where} comes within ${join.toHeading}px of the heading, under 24`);
         }
       }
       await page.setViewportSize(VIEWPORTS.desktop.viewport);
