@@ -216,8 +216,20 @@ async function inspect(page) {
           )
         : [];
     const links = [...document.querySelectorAll("a[href]")].map((a) => a.href);
-    // The sun and peach colors were removed. A leftover shows as a theme variable, a utility class, or a computed color.
-    const retired = { sun: "255, 197, 61", peach: "255, 233, 220" };
+    // Colors from earlier palettes. A leftover shows as a theme variable, a utility class, or a computed color. It
+    // reads styles, not pixels, so it does not see the colors inside recordings.
+    const retired = {
+      sun: "255, 197, 61",
+      peach: "255, 233, 220",
+      navy: "12, 14, 50",
+      sky: "220, 235, 244",
+      "sky-soft": "238, 245, 249",
+      "sky-hover": null,
+      orange: "234, 101, 43",
+      "orange-hover": "240, 122, 69",
+      attention: "164, 71, 30",
+      blue: "47, 128, 237",
+    };
     const colorProps = ["color", "backgroundColor", "borderTopColor", "borderRightColor", "borderBottomColor", "borderLeftColor", "outlineColor", "fill", "stroke", "textDecorationColor", "boxShadow"];
     const retiredColors = [];
     const rootStyle = getComputedStyle(docEl);
@@ -228,7 +240,7 @@ async function inspect(page) {
       const style = getComputedStyle(el);
       const classes = typeof el.className === "string" ? el.className : (el.getAttribute("class") ?? "");
       for (const [name, rgb] of Object.entries(retired)) {
-        const prop = colorProps.find((p) => style[p]?.includes(rgb));
+        const prop = rgb && colorProps.find((p) => style[p]?.includes(rgb));
         const utility = new RegExp(`(^|[\\s:])[a-z-]+-${name}(/\\d+)?(?=\\s|$)`).test(classes);
         if (prop || utility) retiredColors.push(`${describe(el)} uses ${name} ${prop ? `in ${prop}` : "in its classes"}`);
       }
@@ -382,7 +394,7 @@ async function checkSite(browser, baseUrl) {
     expect(order.calculatorAfterReview, "#calculator on / is not the section right after the PT review row");
     expect(order.awardsBeforeClosing, `the last section before [data-closing] on / holds no h2 "Awarded by"`);
 
-    // The setup section is a timeline. Three numbered rings sit centered on one blue line that starts at the first ring and
+    // The setup section is a timeline. Three numbered rings sit centered on one line that starts at the first ring and
     // ends in an arrowhead at the 15 minutes figure. From 1024px the line runs across and passes the middle of the digits.
     // Below 1024px the line runs down and the figure sits under the arrowhead.
     for (const width of [1440, 1024, 390, 320]) {
