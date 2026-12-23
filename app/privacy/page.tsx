@@ -75,6 +75,18 @@ const patientData: Part = {
       body: "Clinic staff join by invitation, and patients are added by their PT or by a surgeon. Therapists see only their own patients. A surgeon sees nothing from a patient’s record until the patient approves the surgeon. A surgeon linked by the patient can see the patient’s progress, including pain scores, plan changes, and the form mistakes the patient’s therapist confirmed. Linked surgeons can also see surgeon reports, referrals, and the messages and notes therapists write for surgeons. Surgeons cannot open home exercise videos. Landing reviewers see patient names and home exercise videos in Landing’s review queue, and Landing staff with admin access can see clinic data. Landing doesn’t send clinic, therapist, or patient records to Google.",
     },
     {
+      label: "Text messages",
+      body: (
+        <>
+          A patient can choose to give Landing Health a mobile number for text reminders. Landing Health uses the number only to send the reminders, through Amazon Web Services and the patient’s mobile carrier. Landing Health does not share mobile numbers, text message opt-in data, or consent with third parties or affiliates for marketing or promotional purposes. See the{" "}
+          <a href="/terms" className={proseLink}>
+            text message terms
+          </a>
+          .
+        </>
+      ),
+    },
+    {
       label: "Deleting data",
       body: (
         <>

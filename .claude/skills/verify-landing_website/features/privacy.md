@@ -5,7 +5,7 @@
 ## Sub-features
 
 - `privacy-jump` is `<nav aria-label="On this page">` (`components/sections/trust/TrustPage.tsx`) with three numbered links, each showing a label and a scope note. They are `This website` (`#website`), `Patient and clinic data in Landing` (`#patient-data`), and `Google connections in the admin dashboard` (`#google`).
-- `privacy-parts` renders the three sections as `<section id=... aria-labelledby=...>`. Each has a number, an h2, its scope line, and a ruled `<dl>` of rows. The Google part also shows "Updated October 29, 2026". The website part has 4 rows, the patient part 5, and the Google part 9.
+- `privacy-parts` renders the three sections as `<section id=... aria-labelledby=...>`. Each has a number, an h2, its scope line, and a ruled `<dl>` of rows. The Google part also shows "Updated October 29, 2026". The website part has 4 rows, the patient part 6, and the Google part 9.
 - `privacy-contact` is the `#contact` section, which has an email link and no entry in the jump nav.
 - The page ends at its last section, then the footer. It has no closing sheet (see the README).
 
@@ -37,7 +37,7 @@ Preconditions:
   ```
 
   Each link ends with its section just under the sticky header (`scroll-mt-24`).
-- **Row counts.** Assert `page.locator("dl > div").count()` is 18 across the three parts.
+- **Row counts.** Assert `page.locator("dl > div").count()` is 19 across the three parts.
 
 ## Gotchas
 
