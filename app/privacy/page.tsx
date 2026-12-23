@@ -238,7 +238,7 @@ export default function PrivacyPage() {
         meta="Updated December 23, 2026"
         jumpLinks={parts.map(({ id, title, scope }) => ({ id, label: title, note: scope }))}
       />
-      <Sheet tone="sky" round="both">
+      <Sheet tone="tint" round="both">
         {parts.map(({ id, title, scope, updated, rows }, index) => (
           <TrustSection
             key={id}

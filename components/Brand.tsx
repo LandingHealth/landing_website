@@ -5,7 +5,7 @@ const WORDMARK = "M166.83 5.37L152.93 5.37L152.93 79.07L198.02 79.07L198.02 65.8
 function Mark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 117.27 94.7" aria-hidden className={className}>
-      <path className="fill-orange" d={MARK} />
+      <path className="fill-brand" d={MARK} />
     </svg>
   );
 }

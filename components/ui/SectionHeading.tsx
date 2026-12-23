@@ -12,22 +12,20 @@ export default function SectionHeading({
   lead,
   align = "center",
   as: Heading = "h2",
-  onDark = false,
   className = "",
 }: {
   title: ReactNode;
   lead?: ReactNode;
   align?: keyof typeof layout;
   as?: "h1" | "h2";
-  onDark?: boolean;
   className?: string;
 }) {
   const { root, text } = layout[align];
   return (
-    <div className={`${root} ${onDark ? "text-white" : ""} ${className}`}>
+    <div className={`${root} ${className}`}>
       <div className={text}>
         <Heading className={Heading === "h1" ? type.h1 : type.h2}>{title}</Heading>
-        {lead && <p className={`${onDark ? type.leadOnDark : type.lead} ${Heading === "h1" ? "mt-6" : "mt-4"} max-w-2xl text-pretty ${align === "center" ? "mx-auto" : ""}`}>{lead}</p>}
+        {lead && <p className={`${type.lead} ${Heading === "h1" ? "mt-6" : "mt-4"} max-w-2xl text-pretty ${align === "center" ? "mx-auto" : ""}`}>{lead}</p>}
       </div>
     </div>
   );

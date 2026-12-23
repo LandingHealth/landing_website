@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import ButtonLink from "@/components/ButtonLink";
 import DemoVideo, { DemoClip } from "@/components/sections/product/DemoVideo";
 import CtaSheet from "@/components/ui/CtaSheet";
-import DarkCard from "@/components/ui/DarkCard";
+import BlueCard from "@/components/ui/BlueCard";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
 import { container, demoHref, ehrNames, type } from "@/lib/site";
@@ -59,10 +59,10 @@ export default function GettingStartedPage() {
       </Sheet>
 
       <div className={`${container} pb-16 lg:pb-20`}>
-        <DarkCard title="What your clinic needs" items={before} />
+        <BlueCard title="What your clinic needs" items={before} />
       </div>
 
-      <Sheet tone="sky" round="top">
+      <Sheet tone="tint" round="top">
         <SectionHeading
           align="center"
           title="Setup in three steps"
@@ -77,20 +77,19 @@ export default function GettingStartedPage() {
         </ol>
       </Sheet>
 
-      {/* The wider space under the navy card keeps it apart from the navy closing sheet. */}
+      {/* The wider space under the blue card keeps it apart from the charcoal closing sheet. */}
       <Sheet round="top" bleed className={`${container} flex min-h-[calc(100svh-4.25rem)] flex-col pt-4 pb-12 sm:pt-6 sm:pb-16`}>
-        <div className="grid flex-1 content-center items-center gap-4 rounded-3xl bg-navy px-5 py-5 text-white sm:gap-10 sm:p-12 lg:grid-cols-2 lg:gap-x-20 lg:p-16">
+        <div className="grid flex-1 content-center items-center gap-4 blue-fill rounded-3xl px-5 py-5 sm:gap-10 sm:p-12 lg:grid-cols-2 lg:gap-x-20 lg:p-16">
           <SectionHeading
             align="left"
-            onDark
             title="Landing works alongside your EHR"
             lead={`Patient data moves seamlessly into your clinic’s existing EHR, so the EHR stays the system of record. Landing works with ${ehrNames.join(", ")} and more.`}
           />
-          <ul className="divide-y divide-white/25">
+          <ul className="divide-y divide-hair">
             {alongside.map(({ title, body }) => (
               <li key={title} className="py-2.5 first:pt-0 last:pb-0 sm:py-7">
                 <h3 className={`${type.h3} max-sm:!text-lg`}>{title}</h3>
-                <p className={`${type.bodyOnDark} mt-0.5 max-sm:!text-sm max-sm:leading-[1.4] sm:mt-2`}>{body}</p>
+                <p className={`${type.body} mt-0.5 max-sm:!text-sm max-sm:leading-[1.4] sm:mt-2`}>{body}</p>
               </li>
             ))}
           </ul>
