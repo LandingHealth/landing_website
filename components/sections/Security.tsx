@@ -27,7 +27,7 @@ const topics: readonly Topic[] = [
       },
       {
         label: "Private network",
-        body: "The database sits in a private network with no route to or from the internet, and it accepts connections only from Landing’s backend. The backend can’t be reached from the internet either.",
+        body: "The database sits in a private network with no route to or from the internet, and it accepts connections only from Landing’s backend.",
       },
       {
         label: "File storage",
