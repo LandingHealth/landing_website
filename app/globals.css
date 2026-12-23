@@ -26,7 +26,7 @@
   --border: var(--color-hair);
   --separator: var(--color-hair);
 
-  --danger: var(--color-error);
+  --danger: var(--color-red);
 
   --field-background: var(--color-white);
   --field-foreground: var(--color-ink);
@@ -48,7 +48,11 @@
   --color-tint-strong: #e0ecfe;
   --color-tint-hover: color-mix(in oklab, var(--color-tint-strong), var(--color-action) 10%);
   --color-ink: #000000;
-  --color-error: #c90d23;
+  /* Charcoal is the closing sheet and the footer. */
+  --color-charcoal: #262626;
+  --color-red: #ff0033;
+  /* Red is 3.96:1 on white, so error text takes a darker step of the same hue. */
+  --color-error: #d50129;
   --color-ready: #157a46;
   /* Secondary text and rules are ink at an opacity. */
   --color-slate: color-mix(in oklab, var(--color-ink) 75%, transparent);

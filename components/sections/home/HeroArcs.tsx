@@ -2,7 +2,7 @@ type Arc = { r: number; stroke: string; width: number; dash?: string; scale?: bo
 
 // Quarter circles around a corner, outermost first.
 const arcs: ReadonlyArray<Arc> = [
-  { r: 235, stroke: "stroke-brand", width: 3 },
+  { r: 235, stroke: "stroke-red", width: 3 },
   { r: 190, stroke: "stroke-white/75", width: 2, dash: "8 9", scale: true },
   { r: 145, stroke: "stroke-brand", width: 2 },
 ];

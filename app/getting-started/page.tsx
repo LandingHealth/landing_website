@@ -77,7 +77,7 @@ export default function GettingStartedPage() {
         </ol>
       </Sheet>
 
-      {/* The wider space under the blue card keeps it apart from the black closing sheet. */}
+      {/* The wider space under the blue card keeps it apart from the charcoal closing sheet. */}
       <Sheet round="top" bleed className={`${container} flex min-h-[calc(100svh-4.25rem)] flex-col pt-4 pb-12 sm:pt-6 sm:pb-16`}>
         <div className="grid flex-1 content-center items-center gap-4 blue-fill rounded-3xl px-5 py-5 sm:gap-10 sm:p-12 lg:grid-cols-2 lg:gap-x-20 lg:p-16">
           <SectionHeading

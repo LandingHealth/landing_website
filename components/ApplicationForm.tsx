@@ -54,7 +54,7 @@ export default function ApplicationForm() {
             <Input maxLength={max} autoComplete={autoComplete} className={`${fieldText} h-11`} />
           )}
           {/* Absolute so the error clearing on blur does not shift the button out from under the pointer. */}
-          <FieldError className={`${type.caption} absolute inset-x-0 bottom-1.5 h-3.5 px-0 leading-[14px] data-visible:h-3.5`}>
+          <FieldError className={`${type.caption} absolute inset-x-0 bottom-1.5 h-3.5 px-0 leading-[14px] data-visible:h-3.5 text-error`}>
             {({ validationDetails }) =>
               validationDetails.valueMissing ? "This field is required." : "Enter a valid email address."
             }
@@ -86,7 +86,7 @@ export default function ApplicationForm() {
         <input id="apply-website" type="text" name="website" tabIndex={-1} autoComplete="off" />
       </div>
       {state.error && (
-        <p role="alert" className="mb-3 text-sm font-medium text-danger">
+        <p role="alert" className="mb-3 text-sm font-medium text-error">
           {state.error}
         </p>
       )}
