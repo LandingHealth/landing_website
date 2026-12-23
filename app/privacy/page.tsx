@@ -34,10 +34,10 @@ const website: Part = {
       body: (
         <div className="space-y-4">
           <p>
-            This site can use PostHog to learn which pages people visit and how they use the site. It runs only when the site is set up with a PostHog key. When it is off, the site sends nothing to PostHog.
+            This website uses PostHog to measure which pages visitors open, what visitors click, how fast pages load, and which errors occur. Session recording is turned off.
           </p>
           <p>
-            When it is on, your browser sends this data to <code className={`${type.small} font-mono`}>/ingest</code> on this site’s own address, which passes it to PostHog’s US servers. PostHog keeps an anonymous identifier in your browser, in a cookie or local storage, so it can tell repeat visits apart. This site does not send PostHog your name or email.
+            A visitor’s browser sends the analytics data to <code className={`${type.small} font-mono`}>/ingest</code> on this website’s own address, and the website passes the data to PostHog’s US servers. PostHog keeps an anonymous identifier in a cookie and in local storage in the visitor’s browser to tell repeat visits apart. This website does not send PostHog a visitor’s name or email.
           </p>
         </div>
       ),
@@ -86,7 +86,7 @@ const patientData: Part = {
       label: "Not yet published",
       body: (
         <>
-          Landing has not yet published a patient privacy notice or a list of the service providers that handle patient data. If your clinic needs either, ask us during your security review. For what happens to your clinic’s data after your clinic leaves Landing, see{" "}
+          Landing has not yet published a patient privacy notice. Schedule 1 of the Business Associate Agreement Landing signs with your clinic lists the service providers that handle patient data for Landing. For what happens to your clinic’s data after your clinic leaves Landing, see{" "}
           <a href="/security#retention" className={proseLink}>
             Retention and deletion
           </a>{" "}
@@ -235,7 +235,7 @@ export default function PrivacyPage() {
       <TrustHero
         title="Privacy policy"
         lead="Landing Health runs this website and the Landing app for physical therapy clinics. This policy has three parts, and each one says what it covers."
-        meta="Updated November 25, 2026"
+        meta="Updated December 23, 2026"
         jumpLinks={parts.map(({ id, title, scope }) => ({ id, label: title, note: scope }))}
       />
       <Sheet tone="sky" round="both">

@@ -1,6 +1,6 @@
 # Privacy
 
-`/privacy` (title `Privacy policy | Landing`) is a long static policy with the h1 "Privacy policy" and the meta line "Updated November 25, 2026". It has three parts, each with its own scope line, and a closing Contact section. An "On this page" nav of three jump links sits under the hero.
+`/privacy` (title `Privacy policy | Landing`) is a long static policy with the h1 "Privacy policy" and the meta line "Updated December 23, 2026". It has three parts, each with its own scope line, and a closing Contact section. An "On this page" nav of three jump links sits under the hero.
 
 ## Sub-features
 
