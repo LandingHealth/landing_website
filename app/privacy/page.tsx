@@ -72,7 +72,7 @@ const patientData: Part = {
     },
     {
       label: "Who can see it",
-      body: "Clinic staff join by invitation, and patients are added by their PT. Therapists see only their own patients. A surgeon linked by the patient can see the patient’s progress, including pain scores, plan changes, and the form mistakes the patient’s therapist confirmed. Linked surgeons can also see surgeon reports, referrals, and the messages and notes therapists write for surgeons. Surgeons cannot open home exercise videos. Landing reviewers see patient names and home exercise videos in Landing’s review queue, and Landing staff with admin access can see clinic data. Landing doesn’t send clinic, therapist, or patient records to Google.",
+      body: "Clinic staff join by invitation, and patients are added by their PT or by a surgeon. Therapists see only their own patients. A surgeon sees nothing from a patient’s record until the patient approves the surgeon. A surgeon linked by the patient can see the patient’s progress, including pain scores, plan changes, and the form mistakes the patient’s therapist confirmed. Linked surgeons can also see surgeon reports, referrals, and the messages and notes therapists write for surgeons. Surgeons cannot open home exercise videos. Landing reviewers see patient names and home exercise videos in Landing’s review queue, and Landing staff with admin access can see clinic data. Landing doesn’t send clinic, therapist, or patient records to Google.",
     },
     {
       label: "Deleting data",
