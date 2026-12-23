@@ -4,11 +4,12 @@ import EncryptionLock from "@/components/EncryptionLock";
 import IngestionToAws from "@/components/IngestionToAws";
 import LoadingDots from "@/components/LoadingDots";
 import NetworkFeed from "@/components/NetworkFeed";
+import { proseLink } from "@/components/sections/trust/TrustPage";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
-import { contactHref, container, type } from "@/lib/site";
+import { contactEmail, contactHref, container, type } from "@/lib/site";
 
-type Item = { label: string; body: string };
+type Item = { label: string; body: ReactNode };
 type Topic = { id: string; title: string; art?: ReactNode; items: readonly Item[] };
 
 const topics: readonly Topic[] = [
@@ -35,7 +36,7 @@ const topics: readonly Topic[] = [
       },
       {
         label: "Malware scanning",
-        body: "Amazon GuardDuty scans every uploaded patient document for malware. Download links stay blocked until the scan comes back clean.",
+        body: "Amazon GuardDuty scans every uploaded patient document and home exercise video for malware. Download links stay blocked until the scan comes back clean.",
       },
     ],
   },
@@ -52,11 +53,11 @@ const topics: readonly Topic[] = [
       },
       {
         label: "Passwords and two-step",
-        body: "Passwords need at least 12 characters. Two-step verification with an authenticator app is available.",
+        body: "Passwords need at least 12 characters. Two-step verification with an authenticator app is available, and Landing staff with admin access must use two-step verification.",
       },
       {
         label: "Roles",
-        body: "Each person’s role is stored in Landing’s database, and therapists see only their own patients. Landing staff with admin access can also see clinic data. The backend rejects sign-in tokens issued to a different Landing app.",
+        body: "Landing’s backend checks a person’s role on every request for patient data, and therapists see only their own patients. Landing staff with admin access can also see clinic data. The backend rejects sign-in tokens issued to a different Landing app.",
       },
     ],
   },
@@ -79,16 +80,19 @@ const topics: readonly Topic[] = [
     items: [
       {
         label: "Backups",
-        body: "The database is backed up automatically, with at least seven days of history. Deletion protection keeps the database from being removed by mistake.",
+        body: "The database is backed up automatically, with 35 days of history. Deletion protection keeps the database from being removed by mistake.",
       },
-      { label: "File versions", body: "Storage keeps earlier versions of each video and document for at least 30 days." },
+      {
+        label: "File versions",
+        body: "Storage keeps earlier versions of each video and document for 35 days, unless a deletion request removes the earlier versions sooner.",
+      },
       {
         label: "When your clinic leaves",
         body: "Our policy is to delete your clinic’s data within 30 days after the agreement with Landing ends. Backups age out after that.",
       },
       {
         label: "Audit log",
-        body: "AWS CloudTrail records every upload, download, and deletion of a patient document, and Landing keeps those records for at least one year. CloudTrail can show whether a record was changed after it was written. The log covers patient documents. It does not record every time someone views a video.",
+        body: "AWS CloudTrail records every upload, download, and deletion of a patient document or home exercise video, and Landing keeps those records for at least six years. CloudTrail can show whether a record was changed after it was written.",
       },
     ],
   },
@@ -102,6 +106,32 @@ const topics: readonly Topic[] = [
         body: "Landing has a Business Associate Agreement with AWS that covers Landing’s AWS accounts. It is an agreement between Landing and AWS, not between AWS and your clinic.",
       },
       { label: "Your clinic", body: "For the agreement Landing signs with your clinic, ask us during your security review." },
+    ],
+  },
+  {
+    id: "report",
+    title: "Report a security problem",
+    items: [
+      {
+        label: "Where to report",
+        body: (
+          <>
+            Landing receives reports of security problems by email at{" "}
+            <a href={contactHref} className={proseLink}>
+              {contactEmail}
+            </a>
+            .
+          </>
+        ),
+      },
+      {
+        label: "What to include",
+        body: "A useful security report names the affected page or app, the steps that show the problem, and the date the problem appeared.",
+      },
+      {
+        label: "What to leave out",
+        body: "Security reports should leave out patient names, patient videos, and any other patient information.",
+      },
     ],
   },
 ];
@@ -118,7 +148,7 @@ export default function SecuritySection() {
           as="h1"
           align="center"
           title="How Landing protects patient data"
-          lead="Landing is in its pilot stage. The controls on this page run in Landing’s current environment, and Landing’s production environment is built to the same or stricter settings."
+          lead="The controls on this page run in Landing’s production environment, the live system for clinics and patients."
         />
       </section>
 

@@ -6,6 +6,7 @@
 
 - `sec-jump` is `<nav aria-label="On this page">` with six numbered links: `Data storage` (`#storage`), `Access controls` (`#access`), `Encryption` (`#encryption`), `Retention and deletion` (`#retention`), `Agreements` (`#agreements`), and `Security reviews` (`#reviews`).
 - `sec-topics` renders the five topic sections with 5, 5, 3, 3, and 2 rows, 18 `<dt>` in all. The first row reads "Where data lives".
+- `sec-report` is `#report`, the "Report a security problem" topic after `#agreements`. `public/.well-known/security.txt` links to it, so keep the id.
 - `sec-reviews` is `#reviews`, with a paragraph and an `Email us` button that opens the contact mailto.
 - The page ends at its last section, then the footer. It has no closing sheet (see the README).
 
@@ -27,4 +28,4 @@ Preconditions:
 
 - The section number and title column is sticky at 1024px and wider (`lg:sticky lg:top-24`). A full-page screenshot shows it only at its first position.
 - The jump link names start with a number, so match with a regex.
-- The page states what is in place and what is not, such as "does not record every time someone views a video". Do not soften or extend those claims in a style change.
+- The page states what is in place and what is not, such as "Our policy is to delete your clinic’s data". Do not soften or extend those claims in a style change.

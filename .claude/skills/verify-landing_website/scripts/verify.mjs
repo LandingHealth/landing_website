@@ -10,6 +10,8 @@ import { chromium } from "playwright";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 const worktreeName = path.basename(root);
 const isWindows = process.platform === "win32";
+// Windows installs pnpm as a .cmd file, which only cmd.exe can run.
+const pnpm = (...args) => (isWindows ? ["cmd.exe", ["/d", "/s", "/c", "pnpm", ...args]] : ["pnpm", args]);
 
 const VIEWPORTS = {
   desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
@@ -33,6 +35,17 @@ const MEASURED_FIGURES = ["43", "5,952"];
 
 // The desktop PT review cut is 2236 px wide, twice its largest display width at 1280.
 const REVIEW_VIDEO_WIDTH = 2236;
+
+// The headers next.config.mjs puts on a production answer. Change both together.
+const SECURITY_HEADERS = {
+  "content-security-policy":
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+  "strict-transport-security": "max-age=63072000",
+  "x-content-type-options": "nosniff",
+  "x-frame-options": "DENY",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+};
 
 // The closing sheet renders last in <main> on the pages that sell, and nowhere else. It ends on the footer with no space between.
 const CLOSING_ROUTES = ["/", "/product", "/getting-started"];
@@ -131,9 +144,8 @@ function git(...args) {
 
 function startServer(port, logFile) {
   const log = fs.openSync(logFile, "a");
-  return spawn(`pnpm start -H 127.0.0.1 -p ${port}`, {
+  return spawn(...pnpm("start", "-H", "127.0.0.1", "-p", String(port)), {
     cwd: root,
-    shell: true,
     detached: !isWindows,
     stdio: ["ignore", log, log],
     env: { ...process.env, PORT: String(port) },
@@ -789,6 +801,26 @@ async function checkSite(browser, baseUrl) {
     await drag.close();
   }
 
+  // next.config.mjs sends these on every answer, pages and public files alike. A page that breaks the policy logs a console error,
+  // which the page checks above report.
+  for (const route of ["/", "/security", "/.well-known/security.txt"]) {
+    const { headers } = await fetch(baseUrl + route);
+    for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+      expect(headers.get(name) === value, `GET ${route} sends ${name} ${JSON.stringify(headers.get(name))}, not ${JSON.stringify(value)}`);
+    }
+  }
+
+  // RFC 9116: security.txt needs a Contact and one Expires in the future, and its Policy link has to land on the reporting section.
+  const securityTxt = await fetch(baseUrl + "/.well-known/security.txt");
+  const securityFields = (await securityTxt.text()).trim().split(/\r?\n/).map((line) => line.split(/: (.*)/).slice(0, 2));
+  const field = (name) => securityFields.filter(([key]) => key === name).map(([, value]) => value);
+  expect(securityTxt.status === 200 && /^text\/plain; charset=utf-8$/i.test(securityTxt.headers.get("content-type") ?? ""), `security.txt answered ${securityTxt.status} ${securityTxt.headers.get("content-type")}, not 200 text/plain; charset=utf-8`);
+  expect(field("Expires").length === 1 && new Date(field("Expires")[0]) > new Date(), `security.txt has Expires ${JSON.stringify(field("Expires"))}, not one date in the future`);
+  const policy = new URL(field("Policy")[0] ?? "/", baseUrl);
+  const securityPage = await fetch(baseUrl + policy.pathname).then((response) => response.text());
+  const reporting = securityPage.match(new RegExp(`<section id="${policy.hash.slice(1) || "report"}".*?</section>`, "s"))?.[0] ?? "";
+  expect(field("Contact").length === 1 && reporting.includes(`href="${field("Contact")[0]}"`), `security.txt gives Contact ${JSON.stringify(field("Contact"))}, which ${policy.pathname}${policy.hash} does not link to`);
+
   // /safesock and /company were removed and are temporary redirects to the home page.
   for (const route of ["/safesock", "/company"]) {
     const answer = await fetch(baseUrl + route, { redirect: "manual" }).then(
@@ -903,7 +935,7 @@ async function main() {
 
   if (args.build) {
     console.log("pnpm build ...");
-    const build = spawnSync("pnpm build", { cwd: root, shell: true, encoding: "utf8" });
+    const build = spawnSync(...pnpm("build"), { cwd: root, encoding: "utf8" });
     fs.writeFileSync(path.join(outDir, "build.log"), (build.stdout ?? "") + (build.stderr ?? ""));
     if (build.status !== 0) {
       console.error(`pnpm build failed (exit ${build.status}); see ${path.join(outDir, "build.log")}`);

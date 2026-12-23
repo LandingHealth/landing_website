@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # This repo is public, so its jobs stay on GitHub's own runners and never on Landing's.
+    # Playwright 1.57 cannot install Chromium on ubuntu-latest, which is now 26.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --prod
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm check:svelte
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Build the site and check every page in a browser
+        run: node .claude/skills/verify-landing_website/scripts/verify.mjs --out "$RUNNER_TEMP/verify"
+      - name: Scan the new commits for secrets
+        if: ${{ !cancelled() }}
+        env:
+          GITLEAKS_LOG_OPTS: ${{ github.event_name == 'push' && format('{0}..{1}', github.event.before, github.sha) || '' }}
+        run: .github/security-scan.sh secrets
+      - name: Scan the code with Semgrep
+        if: ${{ !cancelled() }}
+        env:
+          SEMGREP_RULES: p/default p/typescript p/react p/nextjs p/nodejs p/github-actions p/dockerfile
+        run: .github/security-scan.sh code
+      - name: Scan the lockfiles for known vulnerabilities
+        if: ${{ !cancelled() }}
+        run: .github/security-scan.sh deps
