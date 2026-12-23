@@ -10,7 +10,7 @@ const dot: Record<Tone, string> = {
 };
 
 const rows: { label: string; status: string; tone: Tone }[] = [
-  { label: "Backups", status: "7 days", tone: "on" },
+  { label: "Backups", status: "35 days", tone: "on" },
   { label: "Landing services", status: "Allowed", tone: "on" },
   { label: "Internet", status: "No route", tone: "off" },
 ];

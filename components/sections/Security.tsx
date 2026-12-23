@@ -36,7 +36,7 @@ const topics: readonly Topic[] = [
       },
       {
         label: "Malware scanning",
-        body: "Amazon GuardDuty scans every uploaded patient document for malware. Download links stay blocked until the scan comes back clean.",
+        body: "Amazon GuardDuty scans every uploaded patient document and home exercise video for malware. Download links stay blocked until the scan comes back clean.",
       },
     ],
   },
