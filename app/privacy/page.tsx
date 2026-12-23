@@ -185,7 +185,7 @@ const google: Part = {
           <p>
             A copy of a Drive file stays on its note until someone removes it, and a task keeps its Drive link until someone changes it. Disconnecting Google doesn’t remove either one.
           </p>
-          <p>Deleted data can stay in Landing’s database backups, and earlier versions of files stay in storage for 30 days.</p>
+          <p>Deleted data can stay in Landing’s database backups for up to 35 days, and earlier versions of files can stay in storage for up to 35 days.</p>
         </div>
       ),
     },
