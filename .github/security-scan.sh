@@ -93,7 +93,8 @@ code() {
     rules+=(--config "$rule")
   done
   enter_head_with_base_scan_configs
-  "$tools/semgrep/bin/semgrep" scan --metrics=off --disable-version-check --error "${rules[@]}" .
+  # The default output prints the matched source line, so a secret would reach the job log. --vim prints the place, rule and message.
+  "$tools/semgrep/bin/semgrep" scan --metrics=off --disable-version-check --error --vim "${rules[@]}" .
 }
 
 deps() {

@@ -10,6 +10,8 @@ import { chromium } from "playwright";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 const worktreeName = path.basename(root);
 const isWindows = process.platform === "win32";
+// Windows installs pnpm as a .cmd file, which only cmd.exe can run.
+const pnpm = (...args) => (isWindows ? ["cmd.exe", ["/d", "/s", "/c", "pnpm", ...args]] : ["pnpm", args]);
 
 const VIEWPORTS = {
   desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
@@ -142,9 +144,8 @@ function git(...args) {
 
 function startServer(port, logFile) {
   const log = fs.openSync(logFile, "a");
-  return spawn(`pnpm start -H 127.0.0.1 -p ${port}`, {
+  return spawn(...pnpm("start", "-H", "127.0.0.1", "-p", String(port)), {
     cwd: root,
-    shell: true,
     detached: !isWindows,
     stdio: ["ignore", log, log],
     env: { ...process.env, PORT: String(port) },
@@ -953,7 +954,7 @@ async function main() {
 
   if (args.build) {
     console.log("pnpm build ...");
-    const build = spawnSync("pnpm build", { cwd: root, shell: true, encoding: "utf8" });
+    const build = spawnSync(...pnpm("build"), { cwd: root, encoding: "utf8" });
     fs.writeFileSync(path.join(outDir, "build.log"), (build.stdout ?? "") + (build.stderr ?? ""));
     if (build.status !== 0) {
       console.error(`pnpm build failed (exit ${build.status}); see ${path.join(outDir, "build.log")}`);
