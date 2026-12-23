@@ -49,15 +49,15 @@ const topics: readonly Topic[] = [
       { label: "Clinic staff", body: "Staff join by invitation only. There is no open sign-up for clinic accounts." },
       {
         label: "Patients",
-        body: "Patients are added by their PT and get an email with a temporary password at the address on their record. Landing links an account to a patient only through that invited email.",
+        body: "Patients are added by their PT or by a surgeon, and get an email with a temporary password at the address on their record. Landing links an account to a patient only through that invited email. A surgeon sees nothing from a patient’s record until the patient approves the surgeon.",
       },
       {
         label: "Passwords and two-step",
-        body: "Passwords need at least 12 characters. Two-step verification with an authenticator app is available, and Landing staff with admin access must use two-step verification.",
+        body: "Passwords need at least 12 characters. Two-step verification with an authenticator app is available, and Landing reviewers and Landing staff with admin access must use two-step verification.",
       },
       {
         label: "Roles",
-        body: "Landing’s backend checks a person’s role on every request for patient data, and therapists see only their own patients. Landing staff with admin access can also see clinic data. The backend rejects sign-in tokens issued to a different Landing app.",
+        body: "Landing’s backend checks a person’s role on every request for patient data, and therapists see only their own patients. A surgeon linked by the patient can see the patient’s progress but cannot open home exercise videos. Landing reviewers see patient names and home exercise videos in Landing’s review queue. Landing staff with admin access can also see clinic data. The backend rejects sign-in tokens issued to a different Landing app.",
       },
     ],
   },
