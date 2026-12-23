@@ -26,7 +26,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={katagami.variable}>
-      <body className="bg-white font-sans text-navy antialiased">
+      <body className="bg-white font-sans text-ink antialiased">
         <Reveal />
         <AnnouncementBar />
         <Header />

@@ -47,9 +47,8 @@ const buttonBase =
   "inline-flex items-center justify-center rounded-[4px] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2";
 
 export const button = {
-  primary: `${buttonBase} bg-accent text-accent-foreground hover:bg-accent-hover focus-visible:outline-attention`,
-  secondary: `${buttonBase} bg-sky text-navy hover:bg-sky-hover focus-visible:outline-attention`,
-  onDark: `${buttonBase} bg-white/10 text-white ring-1 ring-inset ring-white/25 hover:bg-white/20 focus-visible:outline-white`,
+  primary: `${buttonBase} bg-accent text-accent-foreground hover:bg-accent-hover active:bg-deep focus-visible:outline-focus`,
+  secondary: `${buttonBase} bg-tint-strong text-ink hover:bg-tint-hover focus-visible:outline-focus`,
 } as const;
 
 export const buttonSize = {
@@ -63,7 +62,7 @@ export type ButtonVariant = keyof typeof button;
 export const gutter = "px-4 sm:px-10 lg:px-20";
 export const container = `mx-auto w-full max-w-[1440px] ${gutter}`;
 export const sectionPad = "py-16 lg:py-20";
-export const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-attention";
+export const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 export const type = {
   display: "font-medium text-[clamp(4rem,2.4rem+6.5vw,8rem)] leading-[0.9] tracking-[-0.03em] tabular-nums",
@@ -75,9 +74,7 @@ export const type = {
   h2: "font-medium text-[clamp(2rem,1.5rem+1.6vw,2.5rem)] leading-[1.1] tracking-[-0.015em] text-balance",
   h3: "font-medium text-2xl leading-[1.2] tracking-[-0.01em]",
   lead: "text-lg leading-[1.35] text-slate sm:text-xl sm:leading-[1.2]",
-  leadOnDark: "text-lg leading-[1.35] text-white/85 sm:text-xl sm:leading-[1.2]",
   body: "max-w-prose text-base leading-[1.45] text-slate",
-  bodyOnDark: "max-w-prose text-base leading-[1.45] text-white/85",
   label: "text-[13px] font-medium leading-[1.3]",
   prose: "text-base leading-[1.6] sm:text-[17px]",
   small: "text-[15px]",

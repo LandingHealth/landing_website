@@ -262,7 +262,7 @@ export default function RevealPanel() {
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerCancel}
       style={{ "--split": `${split}%` } as CSSProperties}
-      className="relative aspect-4/3 w-full cursor-ew-resize touch-pan-y overflow-hidden rounded-xl bg-navy select-none"
+      className="relative aspect-4/3 w-full cursor-ew-resize touch-pan-y overflow-hidden rounded-xl bg-black select-none"
     >
       <video
         ref={videoRef}
@@ -289,7 +289,7 @@ export default function RevealPanel() {
         aria-valuenow={Math.round(split)}
         aria-orientation="horizontal"
         onKeyDown={onKeyDown}
-        className={`absolute top-1/2 grid size-11 -translate-1/2 touch-none place-items-center rounded-full bg-white text-navy ${focusRing}`}
+        className={`absolute top-1/2 grid size-11 -translate-1/2 touch-none place-items-center rounded-full bg-white text-ink ${focusRing} focus-visible:-outline-offset-4`}
         style={handleAt}
       >
         <span className="flex">
@@ -300,13 +300,13 @@ export default function RevealPanel() {
       {/* Two lines each at every width: what the video is, then what it pays. Below sm the left tag sits in the top corner, because the two do not fit side by side on a phone. */}
       <p
         ref={leftTagRef}
-        className={`${type.label} pointer-events-none absolute top-3 left-3 rounded-md sm:top-auto sm:bottom-3 bg-navy/80 px-2 py-1 whitespace-nowrap text-white transition-opacity duration-200 ${split < leftTagFrom ? "opacity-0" : ""}`}
+        className={`${type.label} pointer-events-none absolute top-3 left-3 rounded-md sm:top-auto sm:bottom-3 bg-ink/80 px-2 py-1 whitespace-nowrap text-white transition-opacity duration-200 ${split < leftTagFrom ? "opacity-0" : ""}`}
       >
         Home video today <span className="block">pays $0</span>
       </p>
       <p
         ref={rightTagRef}
-        className={`${type.label} pointer-events-none absolute right-3 bottom-3 rounded-md bg-navy/80 px-2 py-1 whitespace-nowrap text-white transition-opacity duration-200 ${split > rightTagUpTo ? "opacity-0" : ""}`}
+        className={`${type.label} pointer-events-none absolute right-3 bottom-3 rounded-md bg-ink/80 px-2 py-1 whitespace-nowrap text-white transition-opacity duration-200 ${split > rightTagUpTo ? "opacity-0" : ""}`}
       >
         Measured and reviewed home video <span className="block">pays {formatDollars(typicalRtmMonth)} per patient each month</span>
       </p>

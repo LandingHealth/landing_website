@@ -122,7 +122,7 @@ export default function SecuritySection() {
         />
       </section>
 
-      <Sheet tone="sky" round="top" className="flex flex-col gap-20 lg:gap-28">
+      <Sheet tone="tint" round="top" className="flex flex-col gap-20 lg:gap-28">
         {topics.map(({ id, title, art, items }) => {
           const cell = cellWidth(items.length + (art ? 1 : 0));
           return (

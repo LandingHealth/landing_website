@@ -16,11 +16,11 @@ const holds = [
 // Both pages are 1240 x 1605 WebP renders of the sample PDF. They are served as they are, so the small print stays sharp.
 const page = { width: 1240, height: 1605 } as const;
 const pageWidth = "w-[min(82%,40rem)]";
-const paper = "h-auto rounded-md border border-navy/20 bg-white";
+const paper = "h-auto rounded-md border border-ink/20 bg-white";
 
 export default function Documentation() {
   return (
-    <Sheet tone="sky" round="top" id="documentation">
+    <Sheet tone="tint" round="top" under="blue" id="documentation">
       <div className="grid items-center gap-10 lg:grid-cols-4 lg:gap-x-10">
         <div>
           <h2 className={type.h3}>Documentation</h2>
@@ -35,7 +35,7 @@ export default function Documentation() {
             ))}
           </ul>
           <p className="mt-6">
-            <a href={samplePdf} className={`rounded-sm font-medium text-navy underline-offset-4 hover:underline ${focusRing}`}>
+            <a href={samplePdf} className={`rounded-sm font-medium text-link underline-offset-4 hover:underline ${focusRing}`}>
               Open the sample PDF <span aria-hidden>→</span>
             </a>
           </p>

@@ -3,10 +3,10 @@ import { type } from "@/lib/site";
 type SessionStatus = "inProgress" | "notStarted" | "complete" | "overdue";
 
 const sessionChip: Record<SessionStatus, { label: string; className: string }> = {
-  inProgress: { label: "In progress", className: "border-transparent bg-sky" },
-  notStarted: { label: "Not started", className: "border-navy/20" },
-  complete: { label: "Complete", className: "border-transparent bg-navy/10" },
-  overdue: { label: "Overdue", className: "border-attention/40 bg-attention/10" },
+  inProgress: { label: "In progress", className: "border-transparent bg-tint-strong" },
+  notStarted: { label: "Not started", className: "border-ink/20" },
+  complete: { label: "Complete", className: "border-transparent bg-ink/10" },
+  overdue: { label: "Overdue", className: "border-red bg-red/10" },
 };
 
 const patient = { name: "Daniel Ortiz", nextVisit: "Next visit Thu, Nov 5" };

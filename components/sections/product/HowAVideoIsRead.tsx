@@ -9,11 +9,11 @@ import { type } from "@/lib/site";
 // The section carries no steps and no rules. Home links to this id.
 export default function HowAVideoIsRead() {
   return (
-    <Sheet round="top" id="how-a-video-is-read">
+    <Sheet tone="blue" round="top" under="tint" id="how-a-video-is-read">
       <SectionHeading align="center" title="What Landing measures in each home video" className="mb-12 lg:mb-16" />
       <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-x-16">
         <figure className="lg:col-span-7">
-          <LoopVideo {...meshLoop} className="block aspect-video h-auto w-full rounded-xl bg-navy" />
+          <LoopVideo {...meshLoop} className="block aspect-video h-auto w-full rounded-xl bg-black" />
           <figcaption className={`${type.caption} mt-3 text-slate`}>The tracked body from one home video, recorded by Landing staff.</figcaption>
         </figure>
         <div className="lg:col-span-5">

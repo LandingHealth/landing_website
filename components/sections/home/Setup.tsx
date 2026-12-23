@@ -4,12 +4,12 @@ import { ehrNames, focusRing, type } from "@/lib/site";
 
 const steps = ["Landing sets up your clinic", "Your clinic adds its patients", "PTs review home exercise videos"] as const;
 
-// The three steps sit on one blue line that starts at step 1 and ends in an arrowhead at the 15 minutes figure, so the section
+// The three steps sit on one line that starts at step 1 and ends in an arrowhead at the 15 minutes figure, so the section
 // reads as a timeline with a start and an end. From lg the line runs across. Below lg the line runs down, because the step names
 // and the figure do not fit side by side. The steps sit at equal distances and carry no time of their own.
 export default function Setup() {
   return (
-    <Sheet tone="sky" round="top">
+    <Sheet tone="blue" round="top">
       <SectionHeading align="left" title="Setting up your clinic." lead="Your clinic installs no software and buys no new hardware." />
 
       <div data-setup-timeline className="mt-10 lg:mt-22 lg:grid lg:grid-cols-[1fr_auto]">
@@ -17,19 +17,19 @@ export default function Setup() {
           <span
             aria-hidden
             data-setup-line
-            className="absolute top-3.5 bottom-2 left-3.25 w-0.5 bg-blue lg:top-3.25 lg:right-6 lg:bottom-auto lg:left-3.5 lg:h-0.5 lg:w-auto"
+            className="absolute top-3.5 bottom-2 left-3.25 w-0.5 bg-brand lg:top-3.25 lg:right-6 lg:bottom-auto lg:left-3.5 lg:h-0.5 lg:w-auto"
           />
           <span
             aria-hidden
             data-setup-arrow
-            className="absolute bottom-2 left-3.5 size-3 -translate-x-1/2 rotate-45 border-r-2 border-b-2 border-blue lg:top-3.5 lg:right-6 lg:bottom-auto lg:left-auto lg:translate-x-0 lg:-translate-y-1/2 lg:border-t-2 lg:border-b-0"
+            className="absolute bottom-2 left-3.5 size-3 -translate-x-1/2 rotate-45 border-r-2 border-b-2 border-brand lg:top-3.5 lg:right-6 lg:bottom-auto lg:left-auto lg:translate-x-0 lg:-translate-y-1/2 lg:border-t-2 lg:border-b-0"
           />
           <ol className="flex flex-col gap-7 lg:grid lg:grid-cols-3 lg:gap-0">
             {steps.map((step, index) => (
               <li key={step} className="flex items-start gap-4 lg:block">
                 <span
                   aria-hidden
-                  className={`relative grid size-7 shrink-0 place-items-center rounded-full bg-sky-soft leading-none font-medium text-navy tabular-nums ring-2 ring-blue ring-inset ${type.small}`}
+                  className={`relative grid size-7 shrink-0 place-items-center rounded-full bg-action leading-none font-medium text-ink tabular-nums ring-2 ring-brand ring-inset ${type.small}`}
                 >
                   {index + 1}
                 </span>
@@ -60,7 +60,7 @@ export default function Setup() {
             ))}
           </ul>
         </div>
-        <a href="/getting-started" className={`shrink-0 rounded-sm font-medium text-navy underline-offset-4 hover:underline ${focusRing}`}>
+        <a href="/getting-started" className={`shrink-0 rounded-sm font-medium text-link underline-offset-4 hover:underline ${focusRing}`}>
           See how setup works <span aria-hidden>→</span>
         </a>
       </div>
