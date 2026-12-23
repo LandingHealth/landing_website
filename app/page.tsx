@@ -13,7 +13,7 @@ import { announcement, container, focusRing, type } from "@/lib/site";
 
 // The review row copies the step rows on /getting-started: a heading and one line in the first quarter, the visual across the other three.
 const row = "grid items-center gap-6 lg:grid-cols-4 lg:gap-x-10";
-const textLink = `inline-block py-0.5 rounded-sm font-medium text-navy underline-offset-4 hover:underline ${focusRing}`;
+const textLink = `inline-block py-0.5 rounded-sm font-medium text-link underline-offset-4 hover:underline ${focusRing}`;
 
 // The hero fills the first screen under the header (65px) and the announcement bar (40px), so the next sheet starts below the fold.
 const heroHeight = announcement ? "min-h-[calc(100svh-105px)]" : "min-h-[calc(100svh-65px)]";
@@ -34,11 +34,11 @@ export default function Home() {
         </div>
       </section>
 
-      <Sheet tone="sky" round="top">
+      <Sheet tone="tint" round="top">
         <SectionHeading align="center" title="How Landing analyzes a home exercise video." />
         <div className="mt-12 grid items-center gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-x-12">
           <figure className="lg:col-span-7">
-            <LoopVideo {...meshLoop} className="block aspect-video h-auto w-full rounded-xl bg-navy" />
+            <LoopVideo {...meshLoop} className="block aspect-video h-auto w-full rounded-xl bg-black" />
             <figcaption className={`${type.caption} mt-3 text-slate`}>A test recording by Landing staff, not a patient.</figcaption>
           </figure>
           <div className="lg:col-span-5">
@@ -85,7 +85,7 @@ export default function Home() {
 
       <Setup />
 
-      <Sheet tone="white" round="top">
+      <Sheet tone="white" round="top" under="blue">
         <Awards />
       </Sheet>
 

@@ -1,5 +1,5 @@
 // Ported from Uiverse.io by ClawHack1 (MIT).
-const colors = ["bg-orange", "bg-navy", "bg-ready", "bg-attention"] as const;
+const colors = ["bg-brand", "bg-deep", "bg-ink", "bg-mute"] as const;
 const stagger = 250;
 
 export default function LoadingDots() {

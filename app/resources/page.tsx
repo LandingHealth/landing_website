@@ -30,7 +30,7 @@ export default function ResourcesPage() {
         />
       </Sheet>
 
-      <Sheet tone="sky" round="top" className="lg:grid lg:grid-cols-4 lg:items-start lg:gap-x-10">
+      <Sheet tone="tint" round="top" className="lg:grid lg:grid-cols-4 lg:items-start lg:gap-x-10">
         <SectionHeading align="left" title="Plan your clinic’s first steps." className="lg:col-span-2" />
         <ul data-guides className="mt-8 border-b border-hair sm:mt-10 lg:col-span-2 lg:mt-0">
           {guides.map((guide) => (

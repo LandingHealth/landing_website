@@ -25,10 +25,10 @@ function FooterLinks({ links }: { links: (typeof footerLinks)["pages"] }) {
 // From lg the page links sit in one row like the header links, and the right padding keeps the row clear of the half circle
 // at the join. Below lg a width limit wraps the page links into rows of four and three, or three and four on a phone, so no
 // link sits alone on a row. The copyright line shares the last row with the contact links. The footer has no top border, so the
-// footer continues the navy closing sheet on the pages that end in one.
+// footer continues the black closing sheet on the pages that end in one.
 export default function Footer() {
   return (
-    <footer className="relative isolate overflow-hidden bg-navy px-4 pt-6 pb-16 text-white sm:px-6">
+    <footer className="relative isolate overflow-hidden bg-ink px-4 pt-6 pb-16 text-white sm:px-6">
       <JoinArcs part="footer" />
       <nav aria-label="Footer" className="flex max-w-md flex-col gap-8 sm:gap-6 lg:max-w-none lg:pr-60">
         <ul className={rowClass}>

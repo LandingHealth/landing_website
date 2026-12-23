@@ -17,9 +17,9 @@
 	const result = $derived(revenueStreams(inputs));
 
 	const streams = [
-		{ id: "recovery", name: "In recovery", line: "Your clinic gets paid for the PT’s review of home exercise.", fill: "bg-blue", rule: "border-blue", a: "recoveryPatients", b: "monitoringPerPatient", result: "recovery" },
-		{ id: "after-discharge", name: "After discharge", line: "Patients stay on a paid monthly program.", fill: "bg-orange", rule: "border-orange", a: "programPatients", b: "programFee", result: "afterDischarge" },
-		{ id: "home-monitoring", name: "Home monitoring", line: "RTM payments for patients your clinic monitors at home.", fill: "bg-navy", rule: "border-navy", a: "homePatients", b: "rtmPerPatient", result: "homeMonitoring" },
+		{ id: "recovery", name: "In recovery", line: "Your clinic gets paid for the PT’s review of home exercise.", fill: "bg-brand", rule: "border-brand", a: "recoveryPatients", b: "monitoringPerPatient", result: "recovery" },
+		{ id: "after-discharge", name: "After discharge", line: "Patients stay on a paid monthly program.", fill: "bg-deep", rule: "border-deep", a: "programPatients", b: "programFee", result: "afterDischarge" },
+		{ id: "home-monitoring", name: "Home monitoring", line: "RTM payments for patients your clinic monitors at home.", fill: "bg-ink", rule: "border-ink", a: "homePatients", b: "rtmPerPatient", result: "homeMonitoring" },
 	] as const;
 
 	// Each stream's share of the monthly total. The share is the width of the stream's span on the bar under the totals.
@@ -88,7 +88,7 @@
 				{stream.name}
 			</p>
 			<div aria-hidden="true" class="relative mt-2 h-3">
-				<span class="absolute inset-y-0 left-0 w-0.5 bg-navy"></span>
+				<span class="absolute inset-y-0 left-0 w-0.5 bg-ink"></span>
 				<span class="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 {stream.fill}"></span>
 			</div>
 			<p aria-hidden="true" class="{type.label} invisible mt-2 whitespace-nowrap text-slate @min-[6.75rem]:visible">
@@ -128,7 +128,7 @@
 </p>
 
 <details id={ratesId} bind:open={ratesOpen} bind:this={rates} class="mt-6 scroll-mt-24">
-	<summary class="{type.small} {focusRing} w-fit cursor-pointer font-medium text-navy underline underline-offset-4">What RTM pays per patient</summary>
+	<summary class="{type.small} {focusRing} w-fit cursor-pointer font-medium text-link underline underline-offset-4">What RTM pays per patient</summary>
 	<p class="{smallLabel} mt-4">Musculoskeletal codes, 2026 Medicare national average. Your payer and locality set the exact rate.</p>
 	<div class="mt-6 grid gap-8 sm:grid-cols-3">
 		{#each rtmCodeGroups as group (group.name)}

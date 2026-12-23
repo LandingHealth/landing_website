@@ -2,11 +2,12 @@ import type { ReactNode } from "react";
 import { container, sectionPad } from "@/lib/site";
 
 const tones = {
-  white: { sheet: "bg-white", under: "bg-sky-soft" },
-  sky: { sheet: "bg-sky-soft [--reveal-mask:var(--color-sky-soft)]", under: "bg-white" },
+  white: { sheet: "bg-white", under: "bg-tint" },
+  tint: { sheet: "bg-tint [--reveal-mask:var(--color-tint)]", under: "bg-white" },
+  blue: { sheet: "blue-fill [--reveal-mask:var(--color-action)]", under: "bg-white" },
 } as const;
 
-const surfaces = { white: "bg-white", sky: "bg-sky-soft" } as const satisfies Record<keyof typeof tones, string>;
+const surfaces = { white: "bg-white", tint: "bg-tint", blue: "bg-action" } as const satisfies Record<keyof typeof tones, string>;
 
 const corners = {
   top: "rounded-t-3xl sm:rounded-t-[2.5rem]",

@@ -58,7 +58,7 @@ export default function ProductPage() {
         </div>
       </Sheet>
 
-      <Sheet tone="sky" round="top">
+      <Sheet tone="tint" round="top">
         <FeatureTour features={features} label="Product features" />
       </Sheet>
 
@@ -66,7 +66,7 @@ export default function ProductPage() {
 
       <Documentation />
 
-      <CtaSheet above="sky" />
+      <CtaSheet above="tint" />
     </main>
   );
 }

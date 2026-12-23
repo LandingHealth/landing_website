@@ -2,9 +2,9 @@ type Arc = { r: number; stroke: string; width: number; dash?: string; scale?: bo
 
 // Quarter circles around a corner, outermost first.
 const arcs: ReadonlyArray<Arc> = [
-  { r: 235, stroke: "stroke-orange", width: 3 },
-  { r: 190, stroke: "stroke-blue", width: 2, dash: "8 9", scale: true },
-  { r: 145, stroke: "stroke-blue", width: 2 },
+  { r: 235, stroke: "stroke-brand", width: 3 },
+  { r: 190, stroke: "stroke-white/75", width: 2, dash: "8 9", scale: true },
+  { r: 145, stroke: "stroke-brand", width: 2 },
 ];
 
 const quarter = (r: number) => `M0 ${r} A${r} ${r} 0 0 0 ${r} 0`;
@@ -24,7 +24,7 @@ function ArcPaths({ arc }: { arc: Arc }) {
   return (
     <>
       <path d={quarter(arc.r)} className={arc.stroke} strokeWidth={arc.width} strokeDasharray={arc.dash} />
-      {arc.scale && <path d={scaleTicks(arc.r)} className="stroke-blue/60" strokeWidth={1} />}
+      {arc.scale && <path d={scaleTicks(arc.r)} className="stroke-white/50" strokeWidth={1} />}
     </>
   );
 }

@@ -1,6 +1,6 @@
 import ApplicationForm from "@/components/ApplicationForm";
 import ButtonLink from "@/components/ButtonLink";
-import DarkCard from "@/components/ui/DarkCard";
+import BlueCard from "@/components/ui/BlueCard";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
 import { container, focusRing, type } from "@/lib/site";
@@ -93,10 +93,10 @@ export default function CareersSection() {
       </section>
 
       <div className={`${container} pb-16 lg:pb-20`}>
-        <DarkCard title="Remote, with hours that fit." items={expectations} />
+        <BlueCard title="Remote, with hours that fit." items={expectations} />
       </div>
 
-      <Sheet tone="sky" round="top" id="apply">
+      <Sheet tone="tint" round="top" id="apply">
         <SectionHeading title="Apply" />
         <div className="mx-auto mt-10 max-w-2xl rounded-3xl bg-white p-6 sm:p-10">
           <ApplicationForm />
