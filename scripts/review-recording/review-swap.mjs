@@ -40,7 +40,7 @@ function resolvePath(root, path) {
   let v = root;
   for (const seg of path) {
     if (isEl(v)) v = { type: v[1], key: v[2], props: v[3] }[seg];
-    else v = v[seg];
+    else v = v[seg]; // nosemgrep: javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop - the loop only reads, and never assigns to an object
   }
   return v;
 }
