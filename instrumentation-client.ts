@@ -8,5 +8,6 @@ if (key) {
     ui_host: "https://us.posthog.com",
     defaults: "2026-08-30",
     person_profiles: "identified_only",
+    disable_session_recording: true,
   });
 }
