@@ -9,8 +9,6 @@ export const flyerHref = "/landing-clinic-flyer.pdf";
 
 export const demo = { heading: "Monitor home exercise and get paid for the monitoring in one system" } as const;
 
-export const ehrNames = ["Jane", "WebPT", "Prompt", "Raintree"] as const;
-
 export const linkedinHref = "https://www.linkedin.com/company/landinghealth/posts/?feedView=all";
 export const contactEmail = "pragat@getlandinghealth.com";
 export const contactHref = `mailto:${contactEmail}`;
