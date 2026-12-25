@@ -1,6 +1,6 @@
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
-import { focusRing, type } from "@/lib/site";
+import { ehrNames, focusRing, type } from "@/lib/site";
 
 const steps = ["Landing sets up your clinic", "Your clinic adds its patients", "PTs review home exercise videos"] as const;
 
@@ -52,7 +52,14 @@ export default function Setup() {
       </div>
 
       <div className="mt-12 flex flex-col gap-6 border-t border-hair pt-6 sm:flex-row sm:items-baseline sm:justify-between lg:mt-16">
-        <p className={type.lead}>Export a PDF for your clinic’s existing EHR</p>
+        <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
+          <p className={type.lead}>Landing works alongside your clinic’s EHR</p>
+          <ul className={`${type.lead} flex flex-wrap gap-x-5 gap-y-1 font-medium`}>
+            {ehrNames.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        </div>
         <a href="/getting-started" className={`shrink-0 rounded-sm font-medium text-link underline-offset-4 hover:underline ${focusRing}`}>
           See how setup works <span aria-hidden>→</span>
         </a>
