@@ -6,7 +6,7 @@ import CtaSheet from "@/components/ui/CtaSheet";
 import BlueCard from "@/components/ui/BlueCard";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
-import { container, demoHref, type } from "@/lib/site";
+import { container, demoHref, ehrNames, type } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Getting started | Landing",
@@ -83,7 +83,7 @@ export default function GettingStartedPage() {
           <SectionHeading
             align="left"
             title="Landing works alongside your EHR"
-            lead="Export a PDF for your clinic’s existing EHR. The EHR stays the system of record."
+            lead={`Patient data moves seamlessly into your clinic’s existing EHR, so the EHR stays the system of record. Landing works with ${ehrNames.join(", ")} and more.`}
           />
           <ul className="divide-y divide-hair">
             {alongside.map(({ title, body }) => (
