@@ -5,22 +5,17 @@ export type BlueCardItem = { title: string; body?: string };
 
 export default function BlueCard({
   title,
-  body,
   items,
   numbered = false,
-  className = "",
 }: {
   title: string;
-  body?: string;
   items: readonly BlueCardItem[];
   numbered?: boolean;
-  className?: string;
 }) {
   return (
-    <div className={`blue-fill rounded-3xl px-6 py-10 max-sm:rounded-2xl sm:p-12 lg:grid lg:grid-cols-2 lg:gap-x-20 lg:p-16 ${className}`}>
+    <div className="blue-fill rounded-3xl px-6 py-10 max-sm:rounded-2xl sm:p-12 lg:grid lg:grid-cols-2 lg:gap-x-20 lg:p-16">
       <div className="flex flex-col items-start">
         <h2 className={type.h2}>{title}</h2>
-        {body && <p className={`${type.body} mt-3`}>{body}</p>}
       </div>
       <ol className="mt-10 divide-y divide-hair max-sm:flex max-sm:flex-col max-sm:gap-6 max-sm:divide-y-0 lg:mt-0">
         {items.map(({ title: itemTitle, body: itemBody }, index) => (

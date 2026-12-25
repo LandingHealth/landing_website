@@ -8,20 +8,6 @@ The dashboard preview and the SafeSock demo video use sample data. Neither shows
 
 `components/SvelteIsland.tsx` mounts Svelte 5 components inside React. The two calculators on `/revenue` use it, through `components/RevenueCalculator.tsx`. Svelte, Motion SV, and the Svelte webpack loader are installed.
 
-For example, in a React client component:
-
-```tsx
-"use client";
-
-import SvelteIsland from "@/components/SvelteIsland";
-
-const loadAnimation = () => import("$lib/components/animation/Ready.svelte");
-
-export default function AnimationExample() {
-  return <SvelteIsland load={loadAnimation} props={{ label: "Hello" }} />;
-}
-```
-
 Run `pnpm check:svelte` to check Svelte components.
 
 ## Run locally

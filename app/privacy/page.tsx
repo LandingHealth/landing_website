@@ -1,20 +1,12 @@
 import type { Metadata } from "next";
 import Sheet from "@/components/ui/Sheet";
-import { proseLink, RuledRows, TrustHero, TrustSection, type TrustRow } from "@/components/sections/trust/TrustPage";
-import { contactHref, type } from "@/lib/site";
+import { Email, proseLink, RuledRows, TrustHero, TrustSection, type TrustRow } from "@/components/sections/trust/TrustPage";
+import { type } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy policy | Landing",
   description: "How Landing handles data from this website, patient and clinic data in the Landing app, and Google connections in the admin dashboard.",
 };
-
-const contactEmail = contactHref.replace(/^mailto:/, "");
-
-const Email = () => (
-  <a href={contactHref} className={proseLink}>
-    {contactEmail}
-  </a>
-);
 
 const list = "list-disc space-y-2 pl-5";
 

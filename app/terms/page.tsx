@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
 import Sheet from "@/components/ui/Sheet";
-import { proseLink, RuledRows, TrustHero, TrustSection, type TrustRow } from "@/components/sections/trust/TrustPage";
-import { contactEmail, contactHref, type } from "@/lib/site";
+import { Email, proseLink, RuledRows, TrustHero, TrustSection, type TrustRow } from "@/components/sections/trust/TrustPage";
+import { type } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Text message terms | Landing",
   description: "The terms for text message reminders from Landing Health: who gets them, how often, what they cost, and how to stop them.",
 };
-
-const Email = () => (
-  <a href={contactHref} className={proseLink}>
-    {contactEmail}
-  </a>
-);
 
 type Part = { id: string; title: string; scope: string; rows: readonly TrustRow[] };
 

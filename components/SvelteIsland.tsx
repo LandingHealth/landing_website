@@ -6,11 +6,9 @@ import type { Component } from "svelte";
 export default function SvelteIsland<Props extends Record<string, unknown>>({
   load,
   props,
-  className,
 }: {
   load: () => Promise<{ default: Component<Props> }>;
   props: Props;
-  className?: string;
 }) {
   const target = useRef<HTMLDivElement>(null);
 
@@ -35,5 +33,5 @@ export default function SvelteIsland<Props extends Record<string, unknown>>({
     };
   }, [load, props]);
 
-  return <div ref={target} className={className} />;
+  return <div ref={target} />;
 }

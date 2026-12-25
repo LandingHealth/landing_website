@@ -1,41 +1,22 @@
 <script lang="ts">
-	import type { ClassValue } from "svelte/elements";
 	import { untrack } from "svelte";
 	import { useInView } from "motion-sv";
 
 	interface NumberTickerProps {
 		value: number;
-		startValue?: number;
-		delay?: number;
-		decimalPlaces?: number;
-		class?: ClassValue;
 		prefix?: string;
-		suffix?: string;
 	}
 
-	let {
-		value,
-		startValue = 0,
-		delay = 0,
-		decimalPlaces = 0,
-		class: className,
-		prefix = "",
-		suffix = "",
-	}: NumberTickerProps = $props();
+	let { value, prefix = "" }: NumberTickerProps = $props();
 
 	const duration = 900;
 
 	let spanRef: HTMLSpanElement | null = $state(null);
-	let displayed = $state(untrack(() => startValue));
+	let displayed = $state(0);
 	let started = false;
 	let lastChange = -Infinity;
 
-	const formatter = $derived(
-		new Intl.NumberFormat("en-US", {
-			minimumFractionDigits: decimalPlaces,
-			maximumFractionDigits: decimalPlaces,
-		})
-	);
+	const formatter = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 
 	const view = useInView(
 		() => spanRef!,
@@ -48,7 +29,6 @@
 
 		const target = value;
 		const from = untrack(() => displayed);
-		const wait = started ? 0 : delay * 1000;
 		// A value that changes again less than 100ms after the last change, as in a slider drag, shows at once. A count
 		// restarted every frame never reaches its first step.
 		const now = performance.now();
@@ -70,7 +50,7 @@
 				if (progress < 1) frame = requestAnimationFrame(step);
 			};
 			frame = requestAnimationFrame(step);
-		}, wait);
+		}, 0);
 
 		return () => {
 			clearTimeout(timer);
@@ -79,4 +59,4 @@
 	});
 </script>
 
-<span bind:this={spanRef} class={["inline-block tabular-nums", className]}>{prefix}{formatter.format(Number(displayed.toFixed(decimalPlaces)))}{suffix}</span>
+<span bind:this={spanRef} class="inline-block tabular-nums">{prefix}{formatter.format(Number(displayed.toFixed(0)))}</span>

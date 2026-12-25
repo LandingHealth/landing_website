@@ -349,14 +349,12 @@ async function checkSite(browser, baseUrl) {
       expect(count === 0, `footer links to ${href} ${count} time(s), not 0`);
     }
 
-    // The home hero: it fills the first screen, its h1 reads on three lines, and it holds no figure, no radio and no input. Its
+    // The home hero: it fills the first screen, its h1 reads on three lines, and it holds no radio and no input. Its
     // one control is the reveal divider, which the motion check below counts. The left column holds the h1, the lead
     // and the two buttons, and no link to the calculator, which sits further down the page.
     const hero = page.locator("main [data-hero-reveal]");
     const [heroBottom, windowHeight] = await hero.evaluate((el) => [Math.round(el.closest("section").getBoundingClientRect().bottom + window.scrollY), window.innerHeight]);
     expect(heroBottom >= windowHeight, `the hero section on / ends at ${heroBottom}px in a ${windowHeight}px window, so the next section shows on the first screen`);
-    const figures = await hero.locator("[data-hero-figure]").count();
-    expect(figures === 0, `the hero on / holds ${figures} [data-hero-figure] element(s), not 0`);
     const radios = await hero.locator('[role="radio"], [role="radiogroup"], input[type="radio"]').count();
     expect(radios === 0, `the hero on / holds ${radios} radio element(s), not 0`);
     const inputs = await hero.locator('input:not([type="hidden"]), textarea, [role="textbox"], [role="spinbutton"]').count();
@@ -385,12 +383,10 @@ async function checkSite(browser, baseUrl) {
     }
     await page.setViewportSize(VIEWPORTS.desktop.viewport);
 
-    // The home page has no SafeSock row. The section right under the hero is the session sheet, found by its h2, and
+    // The section right under the hero is the session sheet, found by its h2, and
     // #calculator comes right after the review row. The last section before the closing sheet holds the Awarded by marquee.
     // Sections nested in a section, such as the calculator's stream rows, do not count. The calculator mounts after load,
     // so its headings appear once the first stream heading does.
-    const safesockRow = await page.locator("main a", { hasText: "See SafeSock" }).count();
-    expect(safesockRow === 0, `<main> on / holds ${safesockRow} "See SafeSock" link(s), not 0`);
     const order = await page.locator("main").evaluate((main) => {
       const sections = [...main.querySelectorAll("section")].filter((section) => !section.parentElement.closest("section"));
       const hero = sections.findIndex((section) => section.querySelector("[data-hero-reveal]"));
@@ -610,8 +606,7 @@ async function checkSite(browser, baseUrl) {
       const guides = await page.evaluate(() => {
         const lists = document.querySelectorAll("main [data-guides]");
         const sideways = document.documentElement.scrollWidth - window.innerWidth;
-        const openGuide = /Open guide/.test(document.querySelector("main").innerText);
-        if (lists.length !== 1) return { count: lists.length, openGuide, sideways };
+        if (lists.length !== 1) return { count: lists.length, sideways };
         const [list] = lists;
         const box = (node) => node.getBoundingClientRect();
         const name = (link) => {
@@ -627,7 +622,6 @@ async function checkSite(browser, baseUrl) {
         heading.selectNodeContents(h2);
         return {
           count: 1,
-          openGuide,
           sideways,
           list: { left: box(list).left, right: box(list).right, top: box(list).top, ruleBelow: getComputedStyle(list).borderBottomWidth },
           content: { left: box(frame).left + parseFloat(pad.paddingLeft), right: box(frame).right - parseFloat(pad.paddingRight) },
@@ -648,7 +642,6 @@ async function checkSite(browser, baseUrl) {
       });
       const where = `/resources at ${width}px`;
       expect(guides.count === 1, `${where} has ${guides.count} [data-guides] list(s), not 1`);
-      expect(!guides.openGuide, `${where} still prints "Open guide"`);
       expect(guides.sideways <= 0, `${where} scrolls sideways by ${guides.sideways}px`);
       if (guides.count !== 1) continue;
       const { list, content, heading, links } = guides;

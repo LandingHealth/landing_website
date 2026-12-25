@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { tick } from "svelte";
-	import { clampInput, parseInput, revenueInputs, type InputKey } from "@/lib/revenue";
+	import { clampInput, revenueInputs, type InputKey } from "@/lib/revenue";
 	import { rowNumber, smallLabel } from "./styles";
 
 	let { name, value = $bindable() }: { name: InputKey; value: number } = $props();
@@ -22,7 +22,7 @@
 		const field = event.currentTarget;
 		text = field.value.replace(/\D/g, "");
 		field.value = text;
-		if (text !== "") value = parseInput(name, text);
+		if (text !== "") value = clampInput(name, Number(text));
 	}
 
 	function commit() {
