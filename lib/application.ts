@@ -40,13 +40,21 @@ export const resumeTypes: Readonly<Record<string, string>> = {
 };
 export const resumeAccept = [...Object.keys(resumeTypes), ...Object.values(resumeTypes)].join(",");
 
+export const sendError =
+  "We couldn’t send your application. Please try again. If it keeps failing, email pragat@getlandinghealth.com.";
+
+export function resumeError(file: File): string | undefined {
+  if (!(file.type in resumeTypes)) return "Please upload your resume as a PDF or Word file.";
+  if (file.size > resumeMaxBytes) return "Please keep your resume under 4 MB.";
+}
+
 export type Resume = { name: string; type: string; data: string };
 
 export async function parseResume(form: FormData): Promise<{ resume?: Resume; error?: string }> {
   const file = form.get("resume");
   if (!(file instanceof File) || file.size === 0) return {};
-  if (!(file.type in resumeTypes)) return { error: "Please upload your resume as a PDF or Word file." };
-  if (file.size > resumeMaxBytes) return { error: "Please keep your resume under 4 MB." };
+  const error = resumeError(file);
+  if (error) return { error };
   const data = Buffer.from(await file.arrayBuffer()).toString("base64");
   return { resume: { name: file.name.slice(0, 200), type: file.type, data } };
 }

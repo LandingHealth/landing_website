@@ -1,9 +1,19 @@
 "use client";
 
 import { Button, Description, FieldError, Form, Input, Label, Spinner, TextArea, TextField } from "@heroui/react";
+import { unstable_rethrow } from "next/navigation";
 import { useActionState, useState } from "react";
 import { apply } from "@/app/careers/actions";
-import { applicationFields, emailPattern, emptyApplication, resumeAccept, type ApplyState } from "@/lib/application";
+import {
+  applicationFields,
+  emailPattern,
+  emptyApplication,
+  parseApplication,
+  resumeAccept,
+  resumeError,
+  sendError,
+  type ApplyState,
+} from "@/lib/application";
 import { type } from "@/lib/site";
 
 const initialState: ApplyState = { status: "editing", values: emptyApplication };
@@ -18,8 +28,25 @@ const fields = applicationFields.map((field, index) => {
 const emailError = (value: string) => (value && !emailPattern.test(value) ? "Enter a valid email address." : null);
 
 export default function ApplicationForm() {
-  const [state, action, pending] = useActionState(apply, initialState);
-  const [resumeName, setResumeName] = useState("");
+  const [resume, setResume] = useState<File | null>(null);
+
+  async function send(previous: ApplyState, form: FormData): Promise<ApplyState> {
+    // React empties the file input after every send, so a second send takes the file from state.
+    if (resume) form.set("resume", resume);
+    const { values } = parseApplication(form);
+    const error = resume && resumeError(resume);
+    if (error) return { status: "editing", values, error };
+    try {
+      return await apply(previous, form);
+    } catch (cause) {
+      unstable_rethrow(cause);
+      console.error("The application did not reach the server.", cause);
+      return { status: "editing", values, error: sendError };
+    }
+  }
+
+  // The prerendered page keeps the server action, so the form also works before its scripts load.
+  const [state, action, pending] = useActionState(typeof window === "undefined" ? apply : send, initialState);
 
   if (state.status === "sent") {
     return (
@@ -75,10 +102,10 @@ export default function ApplicationForm() {
               accept={resumeAccept}
               aria-labelledby="apply-resume-label"
               className="sr-only"
-              onChange={(event) => setResumeName(event.currentTarget.files?.[0]?.name ?? "")}
+              onChange={(event) => setResume(event.currentTarget.files?.[0] ?? null)}
             />
           </label>
-          <span className="text-sm text-slate" aria-live="polite">{resumeName || "No file chosen"}</span>
+          <span className="text-sm text-slate" aria-live="polite">{resume?.name ?? "No file chosen"}</span>
         </div>
       </div>
       <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">

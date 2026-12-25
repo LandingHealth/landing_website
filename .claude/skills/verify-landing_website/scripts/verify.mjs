@@ -2,6 +2,7 @@
 import { spawn, spawnSync, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
+import http from "node:http";
 import net from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -80,6 +81,17 @@ const CALCULATOR_HEADINGS = [
 // The two-sentence lead under the home h1, with its curly apostrophes.
 const HERO_LEAD = "Patients film their home exercises on their phone. Landing measures each video, and Medicare pays your clinic each month for the PT’s review.";
 
+// Made-up answers for the /careers form, keyed by field name.
+const APPLICATION = {
+  name: "Test Applicant",
+  email: "applicant@example.com",
+  interest: "Made-up answer from the verify script.",
+  availability: "10 hours a week.",
+};
+// The form's messages in lib/application.ts. Change both together.
+const RESUME_TOO_BIG = "Please keep your resume under 4 MB.";
+const SEND_FAILED = "We couldn’t send your application. Please try again.";
+
 function parseArgs(argv) {
   const args = { build: true, doctor: false, routes: null, out: null, port: null, concurrency: 4 };
   for (let i = 0; i < argv.length; i++) {
@@ -142,13 +154,29 @@ function git(...args) {
   }
 }
 
-function startServer(port, logFile) {
+// Stands in for the application sheet, so no run can reach the real one.
+async function startSheet() {
+  const sheet = { accept: true, received: [] };
+  const server = http.createServer(async (request, response) => {
+    let body = "";
+    for await (const chunk of request.setEncoding("utf8")) body += chunk;
+    sheet.received.push(JSON.parse(body));
+    response.setHeader("Content-Type", "application/json");
+    response.end(JSON.stringify({ ok: sheet.accept }));
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  sheet.url = `http://127.0.0.1:${server.address().port}`;
+  sheet.stop = () => (server.close(), server.closeAllConnections());
+  return sheet;
+}
+
+function startServer(port, logFile, sheetUrl) {
   const log = fs.openSync(logFile, "a");
   return spawn(...pnpm("start", "-H", "127.0.0.1", "-p", String(port)), {
     cwd: root,
     detached: !isWindows,
     stdio: ["ignore", log, log],
-    env: { ...process.env, PORT: String(port) },
+    env: { ...process.env, PORT: String(port), APPLICATION_SHEET_URL: sheetUrl },
   });
 }
 
@@ -839,6 +867,85 @@ async function checkSite(browser, baseUrl) {
   return findings;
 }
 
+// Sends the /careers form the ways that used to lose a resume or the typed answers.
+async function checkCareersForm(browser, baseUrl, sheet) {
+  const findings = [];
+  const expect = (ok, message) => {
+    if (!ok) findings.push(`careers form: ${message}`);
+  };
+  const pdf = (name, bytes) => ({ name, mimeType: "application/pdf", buffer: Buffer.alloc(bytes, "%PDF-1.4 ") });
+  const small = pdf("small.pdf", 2000);
+  const run = async (name, steps) => {
+    const context = await browser.newContext({ ...VIEWPORTS.desktop, reducedMotion: "reduce" });
+    const page = await context.newPage();
+    page.setDefaultTimeout(30_000);
+    sheet.accept = true;
+    sheet.received = [];
+    const shows = (text) => page.locator("#apply").getByText(text).waitFor().then(() => true, () => false);
+    const send = () => page.getByRole("button", { name: "Submit application" }).click();
+    const expectAnswersKept = async () => {
+      for (const [field, value] of Object.entries(APPLICATION)) {
+        const kept = await page.locator(`#apply [name="${field}"]`).inputValue();
+        expect(kept === value, `${name}: the ${field} field holds "${kept}" after the failed send, not "${value}"`);
+      }
+    };
+    const expectSent = async (resume) => {
+      expect(await shows("Thanks. We got your application."), `${name}: the last send does not show the thank-you message`);
+      const got = sheet.received.at(-1)?.resume;
+      const matches = resume ? got?.name === resume.name && got.data === resume.buffer.toString("base64") : got === null;
+      expect(matches, `${name}: the last send carried ${got ? got.name : "no resume"}, not ${resume ? resume.name : "an application without a resume"}`);
+    };
+    try {
+      await page.goto(baseUrl + "/careers", { waitUntil: "networkidle", timeout: 60_000 });
+      for (const [field, value] of Object.entries(APPLICATION)) await page.locator(`#apply [name="${field}"]`).fill(value);
+      await steps({ context, resume: page.locator('#apply input[type="file"]'), shows, send, expectAnswersKept, expectSent });
+    } catch (error) {
+      expect(false, `${name}: ${error.message}`);
+    } finally {
+      await context.close();
+    }
+  };
+
+  await run("second send", async ({ resume, shows, send, expectAnswersKept, expectSent }) => {
+    sheet.accept = false;
+    await resume.setInputFiles(small);
+    await send();
+    expect(await shows(SEND_FAILED), "second send: a refused send shows no error");
+    await expectAnswersKept();
+    expect(await shows(small.name), "second send: the resume name is gone after the refused send");
+    sheet.accept = true;
+    await send();
+    await expectSent(small);
+  });
+  await run("cleared resume", async ({ resume, shows, send, expectSent }) => {
+    await resume.setInputFiles(small);
+    await resume.setInputFiles([]);
+    expect(await shows("No file chosen"), "cleared resume: the resume name stays after the choice is cleared");
+    await send();
+    await expectSent(null);
+  });
+  await run("6 MB resume", async ({ resume, shows, send, expectAnswersKept, expectSent }) => {
+    await resume.setInputFiles(pdf("large.pdf", 6 * 1024 * 1024));
+    await send();
+    expect(await shows(RESUME_TOO_BIG), `6 MB resume: the form does not show "${RESUME_TOO_BIG}"`);
+    await expectAnswersKept();
+    await resume.setInputFiles(small);
+    await send();
+    await expectSent(small);
+  });
+  await run("cut connection", async ({ context, resume, shows, send, expectAnswersKept, expectSent }) => {
+    await resume.setInputFiles(small);
+    await context.setOffline(true);
+    await send();
+    expect(await shows(SEND_FAILED), "cut connection: the form shows no error");
+    await expectAnswersKept();
+    await context.setOffline(false);
+    await send();
+    await expectSent(small);
+  });
+  return findings;
+}
+
 async function pool(items, size, worker) {
   const results = new Array(items.length);
   let next = 0;
@@ -865,7 +972,7 @@ function printSummary(pages, links, site, outDir) {
   const brokenLinks = links.filter((l) => !l.ok);
   console.log(`\nlinks: ${links.length} same-origin checked, ${brokenLinks.length} broken`);
   for (const l of brokenLinks) console.log(`  ${l.status} ${l.url}${l.final !== l.url ? ` -> ${l.final}` : ""} (from ${l.from.join(", ")})`);
-  console.log(`site: ${site.length} finding(s) across header nav, footer links, the /safesock, /company and /revenue redirects, the home hero, the home calculator, the closing sheet, the /resources guide list and the footer`);
+  console.log(`site: ${site.length} finding(s) across header nav, footer links, the /safesock, /company and /revenue redirects, the home hero, the home calculator, the closing sheet, the /resources guide list, the footer and the careers form`);
   for (const finding of site) console.log(`  FAIL site: ${finding.slice(0, 220)}`);
   for (const p of pages) {
     for (const n of names) {
@@ -936,7 +1043,8 @@ async function main() {
     }
   }
 
-  const server = startServer(port, path.join(outDir, "server.log"));
+  const sheet = await startSheet();
+  const server = startServer(port, path.join(outDir, "server.log"), sheet.url);
   const shutdown = () => stopServer(server);
   process.on("exit", shutdown);
   process.on("SIGINT", () => process.exit(130));
@@ -966,7 +1074,7 @@ async function main() {
     }
     const links = (await checkLinks([...linkSources.keys()].sort(), origin)).map((l) => ({ ...l, from: [...linkSources.get(l.url)] }));
 
-    const site = await checkSite(browser, baseUrl);
+    const site = [...(await checkSite(browser, baseUrl)), ...(await checkCareersForm(browser, baseUrl, sheet))];
     const failures =
       pages.reduce((sum, p) => sum + Object.values(CHECKS).reduce((s, check) => s + check(p).length, 0), 0) + links.filter((l) => !l.ok).length + site.length;
     const report = {
@@ -994,6 +1102,7 @@ async function main() {
   } finally {
     await browser?.close();
     shutdown();
+    sheet.stop();
   }
 }
 

@@ -5,7 +5,7 @@ description: Prove a change to the Landing Health marketing site (Next.js, landi
 
 # Verify landing_website
 
-The surface is the public marketing site, served by `pnpm build` then `pnpm start`. It has no auth, no database, and no seed data. A visitor reads pages, follows links, opens the phone menu, plays videos, and submits the careers application form. `scripts/verify.mjs` drives all of that except form submission, which the careers feature file covers by hand.
+The surface is the public marketing site, served by `pnpm build` then `pnpm start`. It has no auth, no database, and no seed data. A visitor reads pages, follows links, opens the phone menu, plays videos, and submits the careers application form. `scripts/verify.mjs` drives all of that. It sends the form to a stand-in sheet it runs on 127.0.0.1, never to the real one.
 
 Run every command from the worktree root. Node 24 and pnpm 11 are on PATH. Playwright `1.57.0` is a devDependency and uses the chromium headless shell build 1200 already installed in `%LOCALAPPDATA%/ms-playwright`. If it is missing, run `pnpm exec playwright install chromium-headless-shell`.
 
@@ -82,6 +82,7 @@ It then checks the site-wide claims once, at desktop size with reduced motion, e
 | Closing sheet | `[data-closing]` is missing, doubled, or not the last child of `<main>` on `/`, `/product` or `/getting-started`, the charcoal sheet inside it does not end exactly on the footer's top edge on one of those pages, or `[data-closing]` renders on `/resources` or `/careers` |
 | Footer and join | At 1440, 1024, 768 or 390px on `/`, `/product`, `/getting-started`, `/resources` or `/careers`: the footer has a top border, the page links take more than one row at 1024px or wider, one page link sits alone on a row, or the page scrolls sideways. On the three pages with the closing sheet: the charcoal sheet and the footer differ in background color, or either one holds an `svg` |
 | Resource guides | On `/resources` at 1440, 1024, 390 or 320px: `[data-guides]` is missing or doubled, its links are not Getting started, Security, Clinic planning and Clinic flyer (PDF) in that order with the hrefs in `GUIDES`, a link other than the flyer downloads, a row has a fill or rounded corners, a row lacks the 1px rule above it or the list lacks the 1px rule under it, a row is under 36px tall or does not span the list, two rows share a line, the list does not fill the right half of the grid beside the heading at 1024px or wider, the list does not sit under the heading at the full content width below 1024px, or the page scrolls sideways |
+| Careers form | On `/careers` at 1440px, with made-up answers and a stand-in for the application sheet: a second send after a refused one does not carry the resume, a cleared resume still shows its name or is sent, a 6 MB resume does not show "Please keep your resume under 4 MB.", a send with the connection cut does not show "We couldn’t send your application. Please try again.", or a typed answer is gone after any of these failed sends |
 
 It then gathers every same-origin `<a href>` from all pages, drops the `#fragment`, and fetches each one once. It follows same-origin redirects. A link passes when its final status is below 400. A redirect off-site passes and is noted.
 
