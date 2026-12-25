@@ -8,7 +8,6 @@ import { formatPublished, resourceBySlug, type Resource, type Slug } from "@/lib
 import { container, focusRing, type } from "@/lib/site";
 
 const text = type.prose;
-export const body = `mt-5 ${text}`;
 
 const link = `rounded-sm text-link underline decoration-link/40 underline-offset-2 hover:decoration-link ${focusRing}`;
 

@@ -63,11 +63,6 @@ export function clampInput(key: InputKey, value: number): number {
   return Math.min(spec.max, Math.max(spec.min, stepped));
 }
 
-export function parseInput(key: InputKey, raw: string): number {
-  const digits = raw.replace(/\D/g, "");
-  return clampInput(key, digits === "" ? NaN : Number(digits));
-}
-
 export function revenueStreams(inputs: Record<InputKey, number>) {
   const { recoveryPatients, monitoringPerPatient, programPatients, programFee, homePatients, rtmPerPatient } = inputs;
   const recovery = recoveryPatients * monitoringPerPatient;
@@ -81,10 +76,5 @@ export function revenueStreams(inputs: Record<InputKey, number>) {
     homeMonitoring,
     total,
     perYear,
-    recoveryFormula: `${count.format(recoveryPatients)} patients × ${formatDollars(monitoringPerPatient)} = ${formatDollars(recovery)}`,
-    afterDischargeFormula: `${count.format(programPatients)} patients × ${formatDollars(programFee)} = ${formatDollars(afterDischarge)}`,
-    homeMonitoringFormula: `${count.format(homePatients)} patients × ${formatDollars(rtmPerPatient)} = ${formatDollars(homeMonitoring)}`,
-    totalFormula: `${formatDollars(recovery)} + ${formatDollars(afterDischarge)} + ${formatDollars(homeMonitoring)} = ${formatDollars(total)}`,
-    perYearFormula: `${formatDollars(total)} × 12 months = ${formatDollars(perYear)}`,
   };
 }

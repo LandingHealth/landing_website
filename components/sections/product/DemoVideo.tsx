@@ -29,7 +29,7 @@ export function DemoClip({ name }: { name: DemoName }) {
   return (
     <div style={{ "--ratio": ratio } as CSSProperties} className="w-full">
       <ExpandableMedia
-        media={{ video }}
+        video={video}
         title={title}
         className="aspect-(--ratio) w-full rounded-xl border border-hair bg-white shadow-preview max-sm:shadow-none"
       />

@@ -11,7 +11,6 @@ const surfaces = { white: "bg-white", tint: "bg-tint", blue: "bg-action" } as co
 
 const corners = {
   top: "rounded-t-3xl sm:rounded-t-[2.5rem]",
-  bottom: "rounded-b-3xl sm:rounded-b-[2.5rem]",
   both: "rounded-3xl sm:rounded-[2.5rem]",
 } as const;
 
@@ -22,7 +21,6 @@ export default function Sheet({
   round,
   under,
   id,
-  label,
   bleed = false,
   className = "",
   children,
@@ -31,7 +29,6 @@ export default function Sheet({
   round?: keyof typeof corners;
   under?: keyof typeof tones;
   id?: string;
-  label?: string;
   bleed?: boolean;
   className?: string;
   children: ReactNode;
@@ -40,7 +37,6 @@ export default function Sheet({
   const section = (
     <section
       id={id}
-      aria-label={label}
       className={`scroll-mt-[65px] ${tones[tone].sheet} ${round ? corners[round] : ""} ${bleed ? className : sectionPad}`}
     >
       {bleed ? children : <div className={`${container} ${className}`}>{children}</div>}

@@ -183,7 +183,7 @@ The user approved each animation below. Keep its timing, easing, and trigger. A 
 | Press ripple | Every `ButtonLink` | `components/ButtonLink.tsx`, `animate-rippling` |
 | Scroll reveal and line reveal | Sections and rules | `components/Reveal.tsx`, `[data-reveal]` |
 | Feature tour active state | Menu color | `components/ui/FeatureTour.tsx`, a 300ms color transition |
-| Media expand | Click a tile video or image | `components/ExpandableMedia.tsx`, React `ViewTransition` |
+| Media expand | Click a tile video | `components/ExpandableMedia.tsx`, React `ViewTransition` |
 | Looping product videos | Product videos | `components/ExpandableMedia.tsx` |
 | Press scale | HeroUI buttons | HeroUI default |
 | Phone menu | Opening fades the white sheet in over the page in 200ms while the links show at once; closing fades the whole menu out in 200ms. Curve `--ease-framer`, `cubic-bezier(0.44, 0, 0.56, 1)` | `components/Header.tsx`, `.menu-backdrop` in `app/globals.css` |

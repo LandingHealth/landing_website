@@ -1,8 +1,14 @@
 import type { ReactNode } from "react";
 import IndexNumber from "@/components/ui/IndexNumber";
-import { container, focusRing, type } from "@/lib/site";
+import { contactEmail, contactHref, container, focusRing, type } from "@/lib/site";
 
 export const proseLink = `rounded-sm text-link underline decoration-link/40 underline-offset-4 hover:decoration-link ${focusRing}`;
+
+export const Email = () => (
+  <a href={contactHref} className={proseLink}>
+    {contactEmail}
+  </a>
+);
 
 export type JumpLink = { id: string; label: string; note?: string };
 
@@ -49,25 +55,22 @@ export function TrustSection({
   index,
   title,
   aside,
-  art,
   children,
 }: {
   id: string;
   index: number;
   title: string;
   aside?: ReactNode;
-  art?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24 py-12 first:pt-0 last:pb-0 lg:grid lg:grid-cols-4 lg:gap-x-10">
-      <div className={art ? "lg:flex lg:flex-col" : "lg:sticky lg:top-24 lg:self-start"}>
+      <div className="lg:sticky lg:top-24 lg:self-start">
         <IndexNumber index={index} />
         <h2 id={`${id}-title`} className={`${type.h3} mt-3 text-balance`}>{title}</h2>
         {aside}
-        {art && <div className="mt-6 lg:mt-auto lg:pt-6">{art}</div>}
       </div>
-      <div className={`mt-8 min-w-0 lg:col-span-3 lg:mt-0 ${art ? "lg:flex lg:flex-col" : ""}`}>{children}</div>
+      <div className="mt-8 min-w-0 lg:col-span-3 lg:mt-0">{children}</div>
     </section>
   );
 }
