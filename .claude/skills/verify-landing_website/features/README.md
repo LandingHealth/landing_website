@@ -55,6 +55,7 @@ Every page shares the announcement bar, header and footer from `app/layout.tsx`.
 - [Security](./security.md) covers `/security`, its jump links, and the five topic lists.
 - [Careers](./careers.md) covers `/careers`, the open roles, and the application form at `#apply`.
 - [Privacy](./privacy.md) covers `/privacy` and its three jump links.
+- [Text message terms](./terms.md) covers `/terms` and its three jump links.
 - [Referral](./referral.md) covers `/referral`.
 
 ## Redirects
