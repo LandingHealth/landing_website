@@ -818,7 +818,7 @@ async function checkSite(browser, baseUrl) {
   expect(field("Expires").length === 1 && new Date(field("Expires")[0]) > new Date(), `security.txt has Expires ${JSON.stringify(field("Expires"))}, not one date in the future`);
   const policy = new URL(field("Policy")[0] ?? "/", baseUrl);
   const securityPage = await fetch(baseUrl + policy.pathname).then((response) => response.text());
-  const reporting = securityPage.match(new RegExp(`<section id="${policy.hash.slice(1) || "report"}".*?</section>`, "s"))?.[0] ?? "";
+  const reporting = securityPage.split(`<section id="${policy.hash.slice(1) || "report"}"`)[1]?.split("</section>")[0] ?? "";
   expect(field("Contact").length === 1 && reporting.includes(`href="${field("Contact")[0]}"`), `security.txt gives Contact ${JSON.stringify(field("Contact"))}, which ${policy.pathname}${policy.hash} does not link to`);
 
   // /safesock and /company were removed and are temporary redirects to the home page.
