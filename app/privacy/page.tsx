@@ -121,7 +121,7 @@ const google: Part = {
   rows: [
     {
       label: "About this part",
-      body: "People who use the Landing admin dashboard can connect their Google Calendar to it and add files from Google Drive to tasks and notes. The production dashboard does not offer the Google Calendar connection yet. This part covers only the data Landing gets from your Google account through the admin dashboard.",
+      body: "People who use the Landing admin dashboard can connect their Google Calendar to it and add files from Google Drive to tasks and notes. The production dashboard does not offer the Google Calendar connection or Google Drive files yet. This part covers only the data Landing gets from your Google account through the admin dashboard.",
     },
     {
       label: "What Landing reads from Google",
