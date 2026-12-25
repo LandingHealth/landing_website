@@ -30,6 +30,10 @@ const website: Part = {
       body: "This website has no sign-in and no accounts. You can read every page without telling us who you are.",
     },
     {
+      label: "Hosting",
+      body: "Vercel hosts this website.",
+    },
+    {
       label: "Analytics",
       body: (
         <div className="space-y-4">
@@ -113,11 +117,11 @@ const google: Part = {
   id: "google",
   title: "Google connections in the admin dashboard",
   scope: "Data Landing gets from your Google account when you connect Google Calendar or Google Drive to the Landing admin dashboard.",
-  updated: "Updated October 29, 2026",
+  updated: "Updated December 25, 2026",
   rows: [
     {
       label: "About this part",
-      body: "People who use the Landing admin dashboard can connect their Google Calendar to it and add files from Google Drive to tasks and notes. This part covers only the data Landing gets from your Google account through the admin dashboard.",
+      body: "People who use the Landing admin dashboard can connect their Google Calendar to it and add files from Google Drive to tasks and notes. The production dashboard does not offer the Google Calendar connection yet. This part covers only the data Landing gets from your Google account through the admin dashboard.",
     },
     {
       label: "What Landing reads from Google",
@@ -247,7 +251,7 @@ export default function PrivacyPage() {
       <TrustHero
         title="Privacy policy"
         lead="Landing Health runs this website and the Landing app for physical therapy clinics. This policy has three parts, and each one says what it covers."
-        meta="Updated December 23, 2026"
+        meta="Updated December 25, 2026"
         jumpLinks={parts.map(({ id, title, scope }) => ({ id, label: title, note: scope }))}
       />
       <Sheet tone="tint" round="both">
