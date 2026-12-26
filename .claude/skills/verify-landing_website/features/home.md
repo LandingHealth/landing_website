@@ -63,6 +63,6 @@ Preconditions:
 - The calculator mounts client-side through `SvelteIsland`, so until it loads `#calculator` shows only its h2 and its lead. Wait for `#stream-recovery` before you assert on the calculator.
 - The marquee and the hero rise are CSS animations or play once. `verify.mjs` freezes animations for screenshots, so a mid-motion frame never shows up in a diff. If you change motion, check it by eye, and keep it per the Motion section of `DESIGN.md`.
 - The marquee cuts logos at both edges by design. Under reduced motion it stays one row that the visitor scrolls sideways, with the copies hidden.
-- The PT review video autoplays muted, except under reduced motion. A black frame before the poster loads is normal.
+- The PT review video autoplays muted, except under reduced motion. It starts once it is within one screen of the window. A black frame before the poster loads is normal.
 - The menu popover fades in. A screenshot taken right after the links appear shows the hero text through a half-transparent panel. Wait 1s, and the panel is opaque.
 - The reveal panel draws on a canvas, so its footage is not an image in the accessibility tree and a screenshot is the only way to see it. `verify.mjs` waits for the divider to rest, takes a screenshot of the canvas and compares a band of pixels on each side of the divider. The divider's automatic move runs once, so a screenshot within the first 2s catches it mid-move; wait 2.5s for the rest position at 40.

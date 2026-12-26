@@ -36,7 +36,8 @@ export default function Awards() {
           const { width, height } = logoSize(aspectRatio);
           return (
             <li key={name} className="flex shrink-0 items-center">
-              <Image src={src} alt={name} width={width} height={height} loading="eager" />
+              {/* Eager, so no logo pops in as the marquee brings it on screen. Low priority, so the logos load after the hero. */}
+              <Image src={src} alt={name} width={width} height={height} loading="eager" fetchPriority="low" />
             </li>
           );
         })}

@@ -1,6 +1,7 @@
 "use client";
 
 import { startTransition, useEffect, useRef, useState, ViewTransition } from "react";
+import useNear from "@/components/ui/useNear";
 
 export type Video = { src: string; poster: string; phoneSrc?: string };
 
@@ -22,12 +23,13 @@ export default function ExpandableMedia({
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [expanded, setExpanded] = useState(false);
+  const near = useNear(ref);
 
   useEffect(() => {
     const video = ref.current;
-    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!near || !video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     video.play().catch(() => {});
-  }, []);
+  }, [near]);
 
   useEffect(() => {
     if (!expanded) return;
@@ -67,7 +69,7 @@ export default function ExpandableMedia({
             loop
             muted
             playsInline
-            preload="metadata"
+            preload={near ? "metadata" : "none"}
             aria-hidden
           >
             {video.phoneSrc && <source src={video.phoneSrc} media="(max-width: 639.98px)" type="video/mp4" />}

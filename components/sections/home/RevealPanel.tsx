@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { type CSSProperties, type KeyboardEvent, type PointerEvent, useCallback, useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import { formatDollars, typicalRtmMonth } from "@/lib/revenue";
@@ -7,9 +8,10 @@ import { focusRing, type } from "@/lib/site";
 import { create2DRenderer, createWebGLRenderer, type RevealSource } from "./revealRenderer";
 
 // One staff take packed side by side: raw footage in the left 1200 px, the same frames with the tracked body in the right 1200 px.
-const video = { src: "/workspace/mesh-reveal.mp4", poster: "/workspace/mesh-reveal-poster.jpg" };
+const video = { src: "/workspace/mesh-reveal.mp4", poster: "/workspace/mesh-reveal-poster.webp" };
 // Each half is 1200 × 900, the panel's own 4:3, so a half draws whole. This pack carries no angle tags, because the divider would cut them.
 const half = { width: 1200, height: 900 };
+const posterImage = { src: video.poster, width: half.width * 2, height: half.height, unoptimized: true, loading: "eager", fetchPriority: "high", draggable: false } as const;
 
 const restAt = 85;
 const settleAt = 40;
@@ -32,6 +34,7 @@ const handleAt: CSSProperties = { left: "clamp(22px, var(--split), calc(100% - 2
 export default function RevealPanel() {
   const panelRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const posterRef = useRef<HTMLImageElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
   const leftTagRef = useRef<HTMLParagraphElement>(null);
@@ -61,8 +64,9 @@ export default function RevealPanel() {
   useEffect(() => {
     const panel = panelRef.current;
     const canvas = canvasRef.current;
+    const poster = posterRef.current;
     const clip = videoRef.current;
-    if (!panel || !canvas || !clip) return;
+    if (!panel || !canvas || !poster || !clip) return;
     // Reduced motion draws the poster, with the divider in the middle and no automatic move.
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -72,7 +76,6 @@ export default function RevealPanel() {
     let uploaded: RevealSource | null = null;
     let newFrame = false;
 
-    const poster = new Image();
     const source = (): RevealSource | null => {
       if (!reduced && clip.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) return clip;
       if (poster.complete && poster.naturalWidth > 0) return poster;
@@ -121,9 +124,7 @@ export default function RevealPanel() {
     requestPaint.current = schedule;
     if (reduced) settle(stillAt);
 
-    poster.decoding = "async";
-    poster.onload = schedule;
-    poster.src = video.poster;
+    poster.addEventListener("load", schedule);
 
     // The canvas draws at the device pixel ratio so the footage and the mesh lines stay sharp.
     // A new size clears the canvas, so this paints right away instead of on the next frame.
@@ -203,7 +204,7 @@ export default function RevealPanel() {
       clip.removeEventListener("play", onPlay);
       clip.removeEventListener("pause", stopFrames);
       clip.removeEventListener("loadeddata", onLoaded);
-      poster.onload = null;
+      poster.removeEventListener("load", schedule);
       renderer?.dispose();
     };
   }, [settle]);
@@ -264,13 +265,17 @@ export default function RevealPanel() {
       style={{ "--split": `${split}%` } as CSSProperties}
       className="relative aspect-4/3 w-full cursor-ew-resize touch-pan-y overflow-hidden rounded-xl bg-black select-none"
     >
+      {/* The poster in the page's HTML, split at the divider, shows before the script runs. The canvas then covers it with the same picture. */}
+      <Image ref={posterRef} {...posterImage} alt="" className="pointer-events-none absolute inset-y-0 left-0 h-full w-[200%] max-w-none" />
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ clipPath: "inset(0 0 0 var(--split))" }}>
+        <Image {...posterImage} alt="" className="absolute inset-y-0 right-0 h-full w-[200%] max-w-none" />
+      </div>
       <video
         ref={videoRef}
         muted
         loop
         playsInline
-        preload="metadata"
-        poster={video.poster}
+        preload="none"
         aria-hidden
         tabIndex={-1}
         className="pointer-events-none absolute inset-0 size-full opacity-0"

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-// A short muted loop that plays only while it is on screen. Under reduced motion it stays on its poster.
+// A short muted loop that loads and plays only while it is on screen. Under reduced motion it stays on its poster.
 export default function LoopVideo({ src, poster, width, height, className = "" }: { src: string; poster: string; width: number; height: number; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
 
@@ -19,7 +19,7 @@ export default function LoopVideo({ src, poster, width, height, className = "" }
   }, []);
 
   return (
-    <video ref={ref} muted loop playsInline preload="metadata" poster={poster} width={width} height={height} aria-hidden className={className}>
+    <video ref={ref} muted loop playsInline preload="none" poster={poster} width={width} height={height} aria-hidden className={className}>
       <source src={src} type="video/mp4" />
     </video>
   );

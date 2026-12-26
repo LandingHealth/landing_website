@@ -146,7 +146,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-katagami), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-katagami), var(--font-katagami-full), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --animate-marquee: marquee var(--duration) linear infinite;
 }
