@@ -46,7 +46,13 @@ enter_head_with_base_scan_configs() {
     echo "GIT_ATTR_SOURCE needs git 2.40 or later, and this runner has $(git version)" >&2
     exit 1
   fi
-  if ! base=$(git rev-parse -q --verify HEAD^1); then
+  # SCAN_CONFIG_BASE names the commit main was on before a push. HEAD^1 can be inside a push of several commits.
+  if [ -n "${SCAN_CONFIG_BASE:-}" ]; then
+    base=$(git rev-parse -q --verify "$SCAN_CONFIG_BASE^{commit}") || {
+      echo "SCAN_CONFIG_BASE $SCAN_CONFIG_BASE is not a commit in this checkout, so the trusted configs are unknown." >&2
+      exit 1
+    }
+  elif ! base=$(git rev-parse -q --verify HEAD^1); then
     case ${GITHUB_EVENT_NAME:-} in
       pull_request* | merge_group)
         echo "HEAD has no parent in this checkout, so the base branch's configs are unknown. Check out with fetch-depth 2 or more." >&2
@@ -76,10 +82,13 @@ secrets() {
   untar "https://github.com/gitleaks/gitleaks/releases/download/v$GITLEAKS_VERSION/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
     "$GITLEAKS_SHA256" gitleaks
   enter_head_with_base_scan_configs
-  # Without --config, gitleaks lets viper load any .gitleaks.* file, so a branch's .gitleaks.json would win.
-  local config=()
-  [ -f .gitleaks.toml ] && config=(--config .gitleaks.toml)
-  gitleaks git "${config[@]}" --log-opts="${GITLEAKS_LOG_OPTS:-HEAD^1..HEAD}" --ignore-gitleaks-allow --redact --no-banner --verbose .
+  # Always name the config, so no other .gitleaks.* file in the branch can replace the built-in rules.
+  local config=.gitleaks.toml
+  if [ ! -f "$config" ]; then
+    config=$tools/gitleaks-default.toml
+    printf '[extend]\nuseDefault = true\n' >"$config"
+  fi
+  gitleaks git --config "$config" --log-opts="${GITLEAKS_LOG_OPTS:-HEAD^1..HEAD}" --ignore-gitleaks-allow --redact --no-banner --verbose .
 }
 
 code() {

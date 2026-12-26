@@ -16,6 +16,9 @@ jobs:
     # Playwright 1.57 cannot install Chromium on ubuntu-latest, which is now 26.04.
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    # All three scans read their exceptions from the commit main was on before a push.
+    env:
+      SCAN_CONFIG_BASE: ${{ github.event_name == 'push' && github.event.before || '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
