@@ -265,9 +265,9 @@ export default function RevealPanel() {
       style={{ "--split": `${split}%` } as CSSProperties}
       className="relative aspect-4/3 w-full cursor-ew-resize touch-pan-y overflow-hidden rounded-xl bg-black select-none"
     >
-      {/* The poster in the page's HTML, split where the divider rests, shows before the script runs. The canvas then covers it with the same picture. */}
+      {/* The poster in the page's HTML, split at the divider, shows before the script runs. The canvas then covers it with the same picture. */}
       <Image ref={posterRef} {...posterImage} alt="" className="pointer-events-none absolute inset-y-0 left-0 h-full w-[200%] max-w-none" />
-      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ clipPath: `inset(0 0 0 ${split}%)` }}>
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ clipPath: "inset(0 0 0 var(--split))" }}>
         <Image {...posterImage} alt="" className="absolute inset-y-0 right-0 h-full w-[200%] max-w-none" />
       </div>
       <video
