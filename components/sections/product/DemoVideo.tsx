@@ -15,7 +15,7 @@ export const demoVideos = {
     title: "PT app exercise review",
     src: "/workspace/exercise-review-app-zoom.mp4",
     phoneSrc: "/workspace/exercise-review-app-phone.mp4",
-    poster: "/workspace/exercise-review-app-zoom.jpg",
+    poster: "/workspace/exercise-review-app-zoom.webp",
     ratio: "2236/1500",
   },
   clinicSetup: { title: "Adding a clinic site", src: "/integration/clinic-setup-form.mp4", poster: "/integration/clinic-setup-form.jpg", ratio: "1440/460" },
