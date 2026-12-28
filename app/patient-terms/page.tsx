@@ -121,7 +121,7 @@ export default function PatientTermsPage() {
     <main>
       <TrustHero
         title="Patient terms"
-        lead="These terms apply when you use the Landing app. Landing Health provides Landing to your physical therapy clinic. If you use Landing, you agree to these terms."
+        lead="These terms apply when you use the Landing app. Landing Health provides Landing to physical therapy clinics and surgeons. If you use Landing, you agree to these terms."
         jumpLinks={parts.map(({ id, title, scope }) => ({ id, label: title, note: scope }))}
       />
       <Sheet tone="tint" round="both">
