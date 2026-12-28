@@ -20,7 +20,7 @@ const parts: readonly Part[] = [
     rows: [
       {
         label: "How HIPAA applies",
-        body: "If a physical therapy clinic invited you, that clinic is your health care provider. Under HIPAA, the clinic is the covered entity that is responsible for your health information. Landing handles your information for the clinic as its business associate, under a business associate agreement. The clinic’s Notice of Privacy Practices explains your HIPAA rights, such as your right to see and correct your record. If a surgeon invited you and you have no physical therapy clinic on Landing, that agreement does not cover you. Email us with questions about your information.",
+        body: "If a physical therapy clinic invited you, that clinic is your health care provider. Under HIPAA, the clinic is the covered entity that is responsible for your health information. Landing handles your information for the clinic as its business associate, under a business associate agreement. The clinic’s Notice of Privacy Practices explains your HIPAA rights, such as your right to see and correct your record. If a surgeon invited you and you have no physical therapy clinic on Landing, no clinic agreement covers your information. We still protect it in the ways this notice describes. Email us with questions about your information.",
       },
       {
         label: "What we collect",
@@ -94,7 +94,7 @@ const parts: readonly Part[] = [
       },
       {
         label: "How long we keep it",
-        body: "We keep your information while your clinic uses Landing for your care, until you or your clinic delete your account. After a deletion, backups expire within 35 days. Service logs, which hold account IDs and technical events, expire within 13 months. We keep records of who opened your information, and a record of the deletion, for at least 6 years.",
+        body: "We keep your information while you use Landing for your care, until you or your clinic delete your account. After a deletion, backups expire within 35 days. Service logs, which hold account IDs and technical events, expire within 13 months. We keep records of who opened your information, and a record of the deletion, for at least 6 years.",
       },
     ],
   },
@@ -105,7 +105,7 @@ const parts: readonly Part[] = [
     rows: [
       {
         label: "Delete your account",
-        body: "Choose Delete account in the app, or ask your clinic. We then stop new sign-ins and delete your account, your videos, your movement data, your answers, and your progress from our live systems. It takes at least 4 hours. Notes that Landing staff wrote are not part of this automatic deletion. Your clinic may keep its own record of your care outside Landing, as the law requires.",
+        body: "Choose Delete account in the app, or ask your clinic. If you have no clinic on Landing, you can also email us. We then stop new sign-ins and delete your account, your videos, your movement data, your answers, and your progress from our live systems. It takes at least 4 hours. Notes and messages that Landing staff wrote are not part of this automatic deletion. Your clinic may keep its own record of your care outside Landing, as the law requires.",
       },
       {
         label: "Get a copy or a correction",
@@ -136,7 +136,7 @@ export default function PatientPrivacyPage() {
     <main>
       <TrustHero
         title="Patient privacy notice"
-        lead="This notice explains what the Landing app collects about you, what we do with it, who else sees it, and how you can delete it. Read it alongside your clinic’s own privacy notice."
+        lead="This notice explains what the Landing app collects about you, what we do with it, who else sees it, and how you can delete it. If you have a clinic, read it alongside your clinic’s own privacy notice."
         jumpLinks={parts.map(({ id, title, scope }) => ({ id, label: title, note: scope }))}
       />
       <Sheet tone="tint" round="both">
