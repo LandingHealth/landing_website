@@ -103,6 +103,7 @@ export const patientPrivacy: Policy = {
                 <li>The record of who opened your information. We keep it for at least 6 years.</li>
                 <li>Proof that you, or a parent or guardian, agreed to our terms. The proof has the version and the dates, but not the parent or guardian’s name.</li>
                 <li>A log of actions on your account, such as when you approved a surgeon, reported a message, or blocked a PT. The log has dates, ID numbers, and the reason for a report. It does not have your note or the message.</li>
+                <li>A record of each time we gave your information to someone outside your care, if that happened.</li>
                 <li>A record of the deletion.</li>
                 <li>A list of the months when we billed your clinic for you. The list shows an ID number, not your name.</li>
               </ul>

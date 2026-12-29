@@ -16,7 +16,7 @@ const program: PolicyPart = {
     },
     {
       label: "Message frequency",
-      body: "Up to one reminder a day, plus one text that confirms sign-up.",
+      body: "Up to one reminder a day, plus one text each time a patient turns reminders on or changes the mobile number.",
     },
     {
       label: "Cost",
@@ -84,7 +84,7 @@ const limits: PolicyPart = {
 export const textMessageTerms: Policy = {
   title: "Text message terms",
   description: "The terms for text message reminders from Landing Health: who gets them, how often, what they cost, and how to stop them.",
-  lead: "These terms cover the optional text reminders Landing Health sends to physical therapy patients who sign up for them on the Landing patient website.",
+  lead: "Landing Health does not send text reminders to patients yet. These terms apply when the reminders start. They cover the optional text reminders Landing Health sends to physical therapy patients who sign up for them on the Landing patient website.",
   meta: "Updated December 29, 2026",
   parts: [program, choice, limits],
 };
