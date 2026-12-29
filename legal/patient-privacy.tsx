@@ -48,7 +48,7 @@ export const patientPrivacy: Policy = {
         { label: "Your care", body: "We use your information to show your exercise plan, send your videos and messages to your PT, and show your progress to you and your PT." },
         { label: "Videos from the phone app", body: "We send the video to your PT. No software checks how you move in the video. Our staff do not review the video before your PT sees it. We do not use the video to train computer models." },
         { label: "Virus scan and playback", body: "Amazon Web Services (AWS) scans every video for viruses. It also makes a copy that plays on phones and computers, and saves one still picture from the video. These steps do not check how you exercise." },
-        { label: "Support and repairs", body: "Our staff may open your information, including a video, to answer a support request or fix a problem." },
+        { label: "Support and repairs", body: "Our staff may open your information, such as your messages and your plan, to answer a support request or fix a problem. Our staff tools cannot open a video that you send from the phone app. The engineers who run our storage and database still could." },
         { label: "Security and billing", body: "We use technical records to protect accounts. Clinics pay us for the app, so we count the patients who are active at each clinic. You pay us nothing." },
         { label: "No ads and no sale", body: "We do not sell your information, show ads, or track you across other companies’ apps and websites." },
       ],
@@ -60,7 +60,7 @@ export const patientPrivacy: Policy = {
       rows: [
         { label: "PTs at your clinic", body: "Your PTs can see your information, including a PT who has moved you to a list of past patients. The PT who owns your clinic’s account can see every patient at the clinic. Your PT can also share one item with another PT at your clinic, such as a video or your chat." },
         { label: "Your surgeon", body: "A surgeon sees your information only after you approve the surgeon. The surgeon can then see your injury, progress, ratings, questionnaire scores, plan changes, care documents, and what your PT writes to the surgeon about you. If you also send videos from the patient website, the surgeon can see movement measurements from those videos and exercise mistakes that your PT confirmed. The surgeon cannot open your videos." },
-        { label: "Our staff", body: "Some of our staff can open patient information, including videos and messages, for support and repairs. We keep a record each time one of our staff opens your patient record or one of your videos." },
+        { label: "Our staff", body: "Some of our staff can open patient information, including messages, for support and repairs. Our staff tools cannot open a video that you send from the phone app. The engineers who run our storage and database still could. We keep a record each time one of our staff opens your patient record in our staff tools." },
         { label: "Amazon Web Services", body: "AWS stores your information on servers in the United States and sends our account emails. AWS has signed a contract with us, called a Business Associate Agreement, that requires AWS to protect health information." },
         { label: "When the law requires it", body: "We share information if the law requires us to." },
       ],

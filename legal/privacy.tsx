@@ -81,7 +81,7 @@ const patientData: PolicyPart = {
           <li>
             A surgeon sees nothing until the patient approves the surgeon. The surgeon then sees the patient’s progress, pain scores, plan changes, surgeon reports, referrals, exercise mistakes the PT confirmed, and the messages and notes PTs write for surgeons. A surgeon cannot open exercise videos.
           </li>
-          <li>Landing staff with admin access can open patient records and videos to give support or fix a problem. Landing keeps a record each time a staff member opens a patient’s record or video.</li>
+          <li>Landing staff with admin access can open patient records, and videos sent from the patient website, to give support or fix a problem. Landing’s staff tools cannot open videos sent from the phone app, but the engineers who run the storage and database still could. Landing keeps a record each time a staff member opens a patient’s record or video in the staff tools.</li>
           <li>Landing reviewers can open videos from the patient website, as the next part explains.</li>
         </ul>
       ),
