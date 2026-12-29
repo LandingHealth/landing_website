@@ -19,14 +19,16 @@ export const support: Policy = {
     {
       id: "help",
       title: "Common questions",
-      scope: "Who can use the app, signing in, recording an exercise, and sending a video.",
+      scope: "Who can use the app, signing in, sending a video, and reporting or blocking a PT.",
       rows: [
         { label: "Who can use the app?", body: "The app is only for patients who have an invitation from their clinic or surgeon. It is not a do-it-yourself exercise program. Children under 13 may not use the app. If you are 13 to 17, a parent or legal guardian must agree to our terms before you can use it." },
         { label: "How do I get an account?", body: "Your PT or your surgeon invites you, and we email you a temporary password. If you have no invitation, ask your clinic to send one." },
         { label: "I cannot sign in", body: "Use the email address that received the invitation. If you forgot your password, choose the forgotten password link on the sign-in page." },
         { label: "The camera does not open", body: "Open your iPhone’s Settings, choose Landing Health, and turn on Camera." },
         { label: "My video has not been sent", body: "Connect your phone to the internet and open the app. The app sends saved videos on its own. If a video shows Try again, choose it. The app deletes an unsent video if you choose Sign out. It also deletes a video that is still unsent after 14 days, the next time you open the app." },
-        { label: "How do I report a message?", body: <>Choose Report above the message in the app. You can also email <PatientSupportEmail /> with the name of the person who sent the message and the date it was sent.</> },
+        { label: "My message has not been sent", body: "Before a message is sent, software compares it with a simple word list. If the software finds a slur, a threat, or sexual abuse, the message is not sent. Change the words and try again." },
+        { label: "How do I report a PT?", body: <>In a chat, choose Report above the PT’s message. For a comment on a video, choose Report under the comment. Then choose a reason, and add a note if you want to. Your report goes to our team, and we do not tell the PT. You can also email <PatientSupportEmail /> with the PT’s name and the date of the message.</> },
+        { label: "How do I block a PT?", body: "Choose Block in the app. New messages, reactions, and comments from that PT stop. Older messages stay, and you can undo the block. The PT can still see your messages, your plan, and your videos. If you block a PT, call your clinic about your care. In an emergency, call 911." },
       ],
     },
     {

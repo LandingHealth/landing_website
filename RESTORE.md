@@ -2,10 +2,18 @@
 
 ## Before this site goes live
 
-Do not publish until both of these are done.
+Do not publish until all three of these are done.
 
 1. **Patient support mailbox.** The patient pages tell people to write to `support@getlandinghealth.com`. That mailbox does not exist yet. Create it, make sure more than one person reads it, and check that a test message arrives. The address is `patientSupportEmail` in `lib/site.ts`. The phone app must show the same address.
 2. **Company phone number.** The support page has no phone number, because the company does not have one yet. When there is one, add it to `legal/support.tsx`, with the hours when someone answers.
+3. **App and server releases.** The patient pages describe features that are not released yet. Check that patients have each one before you publish:
+   - Videos from the phone app go to the PT with no automatic check, no staff review, and no training.
+   - A patient can report a PT's message or video comment inside the app, and can block a PT and undo the block.
+   - The word check runs on messages and video comments from patients and PTs.
+   - The app and the server refuse a patient under 13.
+   - The app's name on the phone is Landing Health.
+
+   Then find out what happens to a patient's reports and blocks when the patient deletes the account, and add it to "How long we keep it" in `legal/patient-privacy.tsx`. The page does not say it yet.
 
 ## The earlier site
 

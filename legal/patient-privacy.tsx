@@ -36,8 +36,9 @@ export const patientPrivacy: Policy = {
         { label: "Your plan and sessions", body: "Your injury, your exercise plan, and the time you start and finish each session. For each exercise, the sets, repetitions, time, and weight that you enter, or the reason you skipped it." },
         { label: "Your answers about your health", body: "Your ratings for pain, soreness, and difficulty. Your answers to health questionnaires, which can ask about pain and disability." },
         { label: "Documents", body: "Documents that your care team adds." },
-        { label: "Messages and notes", body: "Messages between you and your PT, and the notes you write about a session or an exercise. We record which messages and comments from your PT you have read. If a PT asks to treat you, we keep your answer." },
-        { label: "Your agreement to our terms", body: "Before you use the app, we check whether you are 18 or older. We use the date of birth from your clinic, or we ask you. We keep a record of who agreed to our terms, which version they agreed to, and when. If you are under 18, the record holds the full name of the parent or guardian who agreed. It also says whether that person is your parent or your legal guardian." },
+        { label: "Messages and notes", body: "Messages between you and your PT, and the notes you write about a session or an exercise. We record which messages and comments from your PT you have read." },
+        { label: "Reports and blocks", body: "If you report a PT’s message or comment, we keep the report, the reason you choose, and any note you add. If you block a PT, we keep a record of the block." },
+        { label: "Your agreement to our terms", body: "Before you use the app, we check whether you are 18 or older, 13 to 17, or under 13. We use the date of birth from your clinic, or we ask you. We keep a record of who agreed to our terms, which version they agreed to, and when. If you are under 18, the record holds the full name of the parent or guardian who agreed. It also says whether that person is your parent or your legal guardian." },
         { label: "Technical records", body: "When your phone contacts our servers, we record the time, your account ID, your IP address, and what the app asked for. An IP address is the number that identifies an internet connection." },
         { label: "Sign-in history", body: "Each time you sign in, we record the time, your IP address, the kind of device, and the city and country of your internet connection." },
         { label: "What stays on your phone", body: "A video that has not been sent yet stays on your phone. If you choose Sign out, the app deletes it. If the video is still there after 14 days, the app deletes it the next time you open the app." },
@@ -52,6 +53,8 @@ export const patientPrivacy: Policy = {
         { label: "Your care", body: "We use your information to show your exercise plan, send your videos and messages to your PT, and show your progress to you and your PT." },
         { label: "Videos from the phone app", body: "We send your video to your PT. No software checks how you move in it, and our staff do not review it. We do not use it to train artificial intelligence (AI) or any other software." },
         { label: "Virus scan and playback", body: "Amazon Web Services (AWS), the company that runs our servers, scans every video for viruses. AWS also makes a copy that plays on phones and computers, and saves one still picture from the video as a preview. These steps do not check how you exercise." },
+        { label: "Word check", body: "Before a message or a video comment is sent, software compares it with a simple word list. If the software finds a slur, a threat, or sexual abuse, the message or comment is not sent. The word list is not AI." },
+        { label: "Reports", body: "When you report a PT’s message or comment, our team gets an alert and uses the report to look into abuse." },
         { label: "Support and repairs", body: "We use your information to answer your support requests and to fix problems." },
         { label: "Security", body: "We use technical records and your sign-in history to protect your account, for example when someone else tries to sign in to it." },
         { label: "Billing", body: "You pay us nothing. Clinics pay us for the app. To bill a clinic, we list which of its patients were active each month." },
@@ -64,16 +67,17 @@ export const patientPrivacy: Policy = {
       scope: "The people and companies that can reach your information.",
       rows: [
         { label: "PTs at your clinic", body: "Every PT at your clinic who has you as a patient in Landing Health can see your information. This includes a PT who treated you in the past. The PT who runs your clinic’s Landing Health account can see every patient at the clinic. Your PT can also share one item with another PT at your clinic, such as a video or your chat." },
+        { label: "A PT you report or block", body: "We do not tell a PT that you reported them. A PT you block can still see your messages, your plan, and your videos. That PT also learns that a message to you was not delivered." },
         {
           label: "Your surgeon",
           body: (
             <>
-              A surgeon sees your information only after you approve the surgeon. The surgeon can then see your injury, progress, ratings, questionnaire scores, plan changes, care documents, and what your PT writes to the surgeon about you. The surgeon cannot open your videos. If you also use the patient website, the surgeon can see more. Our company privacy policy lists{" "}
+              A surgeon sees your information only after you approve the surgeon. The surgeon can then see your injury, progress, ratings, questionnaire scores, plan changes, care documents, and what your PT writes to the surgeon about you. The surgeon cannot open your videos or your messages with your PT. If you also use the patient website, the surgeon can see more. Our company privacy policy lists{" "}
               <a href="/privacy#patient-data" className={proseLink}>what a surgeon can see</a>.
             </>
           ),
         },
-        { label: "Our staff", body: "Some of our staff can open patient information, including messages, for support and repairs. Our staff tools cannot open a video that you send from the phone app. A few engineers who run our storage and database could still reach the file, for example to repair the system. We keep a record each time one of our staff opens your patient record in our staff tools." },
+        { label: "Our staff", body: "Some of our staff can open patient information, including messages and reports, for support, repairs, and work on abuse. Our staff tools cannot open a video that you send from the phone app. A few engineers who run our storage and database could still reach the file, for example to repair the system. We keep a record each time one of our staff opens your patient record in our staff tools." },
         { label: "Amazon Web Services", body: "AWS stores your information on servers in the United States and sends our account emails. AWS has signed a contract with us that requires AWS to protect health information." },
         { label: "Google", body: "Google hosts our email. If you email us, Google stores your message." },
         { label: "When the law requires it", body: "We share information if the law requires us to." },
