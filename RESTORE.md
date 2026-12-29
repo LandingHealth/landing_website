@@ -48,6 +48,20 @@ To remove it, go back to your checkout and run `git worktree remove --force ../e
    pnpm start
    ```
 
-## Bring back one page
+## Bring back the articles only
 
-Pass the path of the page to `git restore --source=a80d7c677` instead of `.`. An article also needs `lib/resources.ts` and `components/Article.tsx`. Then remove the redirect for that address from `next.config.mjs`. The redirects are temporary, so browsers do not remember them.
+1. Restore the articles and the files that they use.
+
+   ```bash
+   git restore --source=a80d7c677 --staged --worktree -- app/resources lib/resources.ts components/Article.tsx components/ShareLink.tsx components/ui/BackLink.tsx components/Icon.tsx public/resources
+   ```
+
+2. In `lib/site.ts`, add the `prose` size back to `type`. The value is `"text-base leading-[1.6] sm:text-[17px]"`.
+
+3. In `next.config.mjs`, remove the three redirects that start with `/resources`. The redirects are temporary, so browsers do not remember them.
+
+4. In `lib/site.ts`, add Resources to `navigation` and to `footerLinks`.
+
+5. Delete `.next`, then run `pnpm typecheck` and `pnpm build`.
+
+For any other page, restore its path the same way. `pnpm typecheck` names each file that is still missing.
