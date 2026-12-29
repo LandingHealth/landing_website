@@ -1,14 +1,17 @@
 import type { ReactNode } from "react";
 import IndexNumber from "@/components/ui/IndexNumber";
-import { contactEmail, contactHref, container, focusRing, type } from "@/lib/site";
+import { contactEmail, container, focusRing, patientSupportEmail, type } from "@/lib/site";
 
 export const proseLink = `rounded-sm text-link underline decoration-link/40 underline-offset-4 hover:decoration-link ${focusRing}`;
 
-export const Email = () => (
-  <a href={contactHref} className={proseLink}>
-    {contactEmail}
+const emailLink = (address: string) => (
+  <a href={`mailto:${address}`} className={proseLink}>
+    {address}
   </a>
 );
+
+export const Email = () => emailLink(contactEmail);
+export const PatientSupportEmail = () => emailLink(patientSupportEmail);
 
 export type JumpLink = { id: string; label: string; note?: string };
 

@@ -12,6 +12,10 @@ export const demo = { heading: "See how Landing would work at your clinic" } as 
 export const linkedinHref = "https://www.linkedin.com/company/landinghealth/posts/?feedView=all";
 export const contactEmail = "pragat@getlandinghealth.com";
 export const contactHref = `mailto:${contactEmail}`;
+export const patientSupportEmail = "support@getlandinghealth.com";
+
+// The phone app opens these pages. They run no analytics and show no offers to clinics.
+export const patientPages: readonly string[] = ["/patient-privacy", "/patient-terms", "/support"];
 
 export type Announcement = { text: string; shortText: string; href: string; action: string };
 

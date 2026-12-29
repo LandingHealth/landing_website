@@ -7,7 +7,7 @@ import { type CSSProperties, useEffect, useState, useSyncExternalStore } from "r
 import BrandLockup from "@/components/Brand";
 import ButtonLink from "@/components/ButtonLink";
 import Icon from "@/components/Icon";
-import { contactHref, demoHref, focusRing, navigation } from "@/lib/site";
+import { contactHref, demoHref, focusRing, navigation, patientPages, patientSupportEmail } from "@/lib/site";
 
 const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
@@ -48,6 +48,7 @@ const menuTrigger = (
 );
 
 function PhoneMenu({ pathname }: { pathname: string }) {
+  const forPatients = patientPages.includes(pathname);
   const [open, setOpen] = useState(false);
   const [top, setTop] = useState(0);
 
@@ -89,8 +90,8 @@ function PhoneMenu({ pathname }: { pathname: string }) {
                 })}
               </nav>
               <div className="mt-auto flex flex-col gap-3 p-2">
-                <ButtonLink href={contactHref} variant="secondary" className="max-sm:h-[39px]">Contact</ButtonLink>
-                <ButtonLink href={demoHref} variant="primary" className="max-sm:h-[39px]">Book a demo</ButtonLink>
+                <ButtonLink href={forPatients ? `mailto:${patientSupportEmail}` : contactHref} variant="secondary" className="max-sm:h-[39px]">Contact</ButtonLink>
+                {!forPatients && <ButtonLink href={demoHref} variant="primary" className="max-sm:h-[39px]">Book a demo</ButtonLink>}
               </div>
             </div>
           </Drawer.Dialog>
@@ -158,15 +159,17 @@ export default function Header() {
               );
             })}
           </nav>
-          <div
-            inert={heroCtaVisible}
-            className={`overflow-hidden transition-[max-width,opacity] duration-700 ease-out motion-reduce:transition-none ${heroCtaVisible ? "max-w-0 opacity-0" : "max-w-48 opacity-100"}`}
-          >
-            {/* The space before the button sits inside the wrapper, so the space closes with the button. */}
-            <div className="lg:pl-10">
-              <ButtonLink href={demoHref} variant="primary" size="sm" className="whitespace-nowrap">Book a demo</ButtonLink>
+          {!patientPages.includes(pathname) && (
+            <div
+              inert={heroCtaVisible}
+              className={`overflow-hidden transition-[max-width,opacity] duration-700 ease-out motion-reduce:transition-none ${heroCtaVisible ? "max-w-0 opacity-0" : "max-w-48 opacity-100"}`}
+            >
+              {/* The space before the button sits inside the wrapper, so the space closes with the button. */}
+              <div className="lg:pl-10">
+                <ButtonLink href={demoHref} variant="primary" size="sm" className="whitespace-nowrap">Book a demo</ButtonLink>
+              </div>
             </div>
-          </div>
+          )}
           {phone ? <PhoneMenu pathname={pathname} /> : <DropdownMenu pathname={pathname} />}
         </div>
       </div>
