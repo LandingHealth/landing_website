@@ -26,7 +26,7 @@ const parts: readonly PolicyPart[] = [
       { label: "Getting an account", body: "A physical therapist or surgeon invites each patient, and Landing Health emails a temporary password. A patient without an invitation should ask the clinic to send one." },
       { label: "Signing in", body: "Use the email address that received the invitation. Choose the forgotten password link on the sign-in page to set a new password." },
       { label: "The camera does not open", body: "Open the iPhone’s Settings, choose Landing, and turn on Camera." },
-      { label: "A video has not been sent", body: "Connect the phone to the internet and open the Landing app. The app sends saved recordings on its own. Choose Try again on any video that shows the button. The phone deletes an unsent recording after 14 days or when the patient signs out." },
+      { label: "A video has not been sent", body: "Connect the phone to the internet and open the Landing app. The app sends saved recordings on its own. Choose Try again on any video that shows the button. The phone deletes an unsent recording after 14 days or when the patient signs out from the Account menu." },
     ],
   },
   {
