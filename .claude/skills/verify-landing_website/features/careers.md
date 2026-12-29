@@ -1,11 +1,10 @@
 # Careers
 
-`/careers` (title `Careers | Landing`) has the h1 "Help build the between-visit layer for physical therapy.", an `Apply now` button, an "Open roles" list (two full-time, three internships, all remote), "What each role does", a dark "Remote, with hours that fit." card, and the application form in the `#apply` section under the heading "Apply".
+`/careers` (title `Careers | Landing`) has the h1 "Help PTs and patients stay in touch between visits", an `Apply now` button, an "Open roles" list (two full-time, two internships, all remote), a blue "Remote, with hours that fit." card, and the application form in the `#apply` section under the heading "Apply".
 
 ## Sub-features
 
-- `careers-roles` lists five roles, each with department, employment, and location, and a link named `Apply for <role title>` that goes to `#apply`. The roles are Founding Operations Lead, Founding Account Executive, Founding Electrical Engineering Intern, Hardware Engineering Intern, and Computer Vision Research Assistant.
-- `careers-process` shows the two numbered steps "Fill in one form" and "We read it", and the "Your information" note.
+- `careers-roles` lists four roles, each with department, employment, and location, and a link named `Apply for <role title>` that goes to `#apply`. The roles are Founding Operations Lead, Founding Account Executive, Founding Electrical Engineering Intern, and Hardware Engineering Intern.
 - `careers-form` is `components/ApplicationForm.tsx` inside `#apply`. It has four required fields, `Full name`, `Email address`, "1. What interests you about joining Landing Health?" and "2. How many hours per week could you contribute, and when could you start?". The first textarea has a hint that says to name the role. The button is `Submit application`.
 - `careers-validate` validates on blur and on submit. An empty field shows "This field is required." and a bad email shows "Enter a valid email address."
 - `careers-resume` is the optional `Upload resume` button under the questions (PDF or Word, up to 4 MB). Choosing a file shows its name beside the button; sending another type or a larger file shows a `role="alert"` message. The form checks the file before it sends, because Next.js rejects a request over `bodySizeLimit` before the server action runs, and the server action checks it again. The form keeps the chosen file until it is replaced or cleared, so a second send carries it too. The server action sends the file base64-encoded with the answers.

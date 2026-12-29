@@ -30,13 +30,6 @@ const CHECKS = {
   retiredColors: (p) => p.retiredColors,
 };
 
-// /product prints these as they stand in lib/reading.ts: the body surface figure, then the two figures under it. Change both together.
-const SURFACE_FIGURE = "18,439";
-const MEASURED_FIGURES = ["43", "5,952"];
-
-// The desktop PT review cut is 2236 px wide, twice its largest display width at 1280.
-const REVIEW_VIDEO_WIDTH = 2236;
-
 // The headers next.config.mjs puts on a production answer. Change both together.
 const SECURITY_HEADERS = {
   "content-security-policy":
@@ -50,36 +43,28 @@ const SECURITY_HEADERS = {
 
 // The closing sheet renders last in <main> on the pages that sell, and nowhere else. It ends on the footer with no space between.
 const CLOSING_ROUTES = ["/", "/product", "/getting-started"];
-const NO_CLOSING_ROUTES = ["/resources", "/careers"];
-
-// The guide links on /resources in page order: each link's name, then its href. The last one downloads. Change them with
-// `guides` in app/resources/page.tsx.
-const GUIDES = [
-  ["Getting started", "/getting-started"],
-  ["Security", "/security"],
-  ["Clinic planning", "/#calculator"],
-  ["Clinic flyer (PDF)", "/landing-clinic-flyer.pdf"],
-];
+const NO_CLOSING_ROUTES = ["/support", "/careers"];
 
 const NAVIGATION = [
   ["Product", "/product"],
   ["Getting Started", "/getting-started"],
-  ["Resources", "/resources"],
+  ["Security", "/security"],
 ];
 
-// The headings in the #calculator sheet on / in page order: the sheet's h2, the stream names in RevenueCalculator.svelte, then
-// the rate groups from rtmCodeGroups in lib/revenue.ts. Change them together.
-const CALCULATOR_HEADINGS = [
-  "h2 How Landing adds revenue to your clinic.",
-  "h3 In recovery",
-  "h3 After discharge",
-  "h3 Home monitoring",
-  "h4 Setup",
-  "h4 Device supply",
-  "h4 Treatment management",
+// The h2 of each home section in page order. Change them with app/page.tsx.
+const HOME_SECTIONS = ["What patients do in Landing", "What PTs do in Landing", "Setting up your clinic", "Awarded by"];
+// The lead under the home h1.
+const HERO_LEAD = "The PT builds the home exercise plan. The patient films the exercises on a phone and sends the video. The PT watches it and writes back.";
+
+// The temporary redirects in next.config.mjs, from a removed page to the page that replaced it. Change both together.
+const REDIRECTS = [
+  ["/safesock", "/"],
+  ["/company", "/"],
+  ["/revenue", "/getting-started"],
+  ["/resources", "/product"],
+  ["/resources/clinic-planning", "/getting-started"],
+  ["/resources/recovery-world-model", "/product"],
 ];
-// The two-sentence lead under the home h1, with its curly apostrophes.
-const HERO_LEAD = "Patients film their home exercises on their phone. Landing measures each video, and Medicare pays your clinic each month for the PT’s review.";
 
 // Made-up answers for the /careers form, keyed by field name.
 const APPLICATION = {
@@ -354,8 +339,8 @@ async function checkLinks(urls, origin) {
   return results;
 }
 
-// Site-wide claims that a per-page check cannot see: header and footer links, the /safesock, /company and /revenue
-// redirects, the home hero, the calculator on the home page, which pages end on the closing sheet, and the footer.
+// Site-wide claims that a per-page check cannot see: header and footer links, the redirects from removed pages, the home
+// hero, the order of the home sections, which pages end on the closing sheet, and the footer.
 async function checkSite(browser, baseUrl) {
   const findings = [];
   const expect = (ok, message) => {
@@ -363,7 +348,6 @@ async function checkSite(browser, baseUrl) {
   };
   const context = await browser.newContext({ ...VIEWPORTS.desktop, reducedMotion: "reduce" });
   const page = await context.newPage();
-  const squash = (text) => (text ?? "").replace(/\s+/g, " ").trim();
   try {
     await page.goto(baseUrl + "/", { waitUntil: "load", timeout: 60_000 });
     const nav = await page
@@ -371,28 +355,21 @@ async function checkSite(browser, baseUrl) {
       .evaluateAll((links) => links.map((a) => `${a.textContent.trim()} ${a.getAttribute("href")}`));
     const expected = NAVIGATION.map(([text, href]) => `${text} ${href}`);
     expect(nav.join(", ") === expected.join(", "), `header nav reads ${nav.join(", ")}, not ${expected.join(", ")}`);
-    // /safesock, /company and /revenue are redirects, so the footer does not link to them.
-    for (const href of ["/safesock", "/company", "/revenue"]) {
+    // Removed pages are redirects, so the footer does not link to them.
+    for (const [href] of REDIRECTS) {
       const count = await page.locator(`footer a[href="${href}"]`).count();
       expect(count === 0, `footer links to ${href} ${count} time(s), not 0`);
     }
 
-    // The home hero: it fills the first screen, its h1 reads on three lines, and it holds no radio and no input. Its
-    // one control is the reveal divider, which the motion check below counts. The left column holds the h1, the lead
-    // and the two buttons, and no link to the calculator, which sits further down the page.
-    const hero = page.locator("main [data-hero-reveal]");
+    // The home hero: it fills the first screen, its h1 reads on three lines, and its left column holds the h1, the lead and
+    // the two buttons.
+    const hero = page.locator("main [data-hero]");
     const [heroBottom, windowHeight] = await hero.evaluate((el) => [Math.round(el.closest("section").getBoundingClientRect().bottom + window.scrollY), window.innerHeight]);
     expect(heroBottom >= windowHeight, `the hero section on / ends at ${heroBottom}px in a ${windowHeight}px window, so the next section shows on the first screen`);
-    const radios = await hero.locator('[role="radio"], [role="radiogroup"], input[type="radio"]').count();
-    expect(radios === 0, `the hero on / holds ${radios} radio element(s), not 0`);
-    const inputs = await hero.locator('input:not([type="hidden"]), textarea, [role="textbox"], [role="spinbutton"]').count();
-    expect(inputs === 0, `the hero on / holds ${inputs} input(s), not 0`);
     const leads = await hero.locator("p").evaluateAll((ps, text) => ps.filter((p) => p.textContent.replace(/\s+/g, " ").trim() === text).length, HERO_LEAD);
     expect(leads === 1, `the hero on / holds ${leads} <p> element(s) that read "${HERO_LEAD}", not 1`);
     const leftLinks = await hero.locator(":scope > div:first-child").locator("a[href], [role='link']").evaluateAll((links) => links.map((a) => a.getAttribute("href") ?? ""));
     expect(leftLinks.length === 2, `the hero's left column on / holds ${leftLinks.length} link(s) (${JSON.stringify(leftLinks)}), not the 2 buttons`);
-    const toCalculator = leftLinks.filter((href) => href.includes("calculator"));
-    expect(toCalculator.length === 0, `the hero's left column on / has ${toCalculator.length} link(s) to the calculator (${JSON.stringify(toCalculator)}), not 0`);
     // The h1 holds three block spans, so it reads on three lines at every width: three span tops, and no span taller than
     // one line, since a span that wraps grows to two.
     for (const width of [1440, 1024, 390]) {
@@ -411,24 +388,12 @@ async function checkSite(browser, baseUrl) {
     }
     await page.setViewportSize(VIEWPORTS.desktop.viewport);
 
-    // The section right under the hero is the session sheet, found by its h2, and
-    // #calculator comes right after the review row. The last section before the closing sheet holds the Awarded by marquee.
-    // Sections nested in a section, such as the calculator's stream rows, do not count. The calculator mounts after load,
-    // so its headings appear once the first stream heading does.
-    const order = await page.locator("main").evaluate((main) => {
-      const sections = [...main.querySelectorAll("section")].filter((section) => !section.parentElement.closest("section"));
-      const hero = sections.findIndex((section) => section.querySelector("[data-hero-reveal]"));
-      const closing = sections.findIndex((section) => section.matches("[data-closing]"));
-      const beforeClosing = closing > 0 ? sections[closing - 1] : null;
-      return {
-        afterHero: hero >= 0 && sections[hero + 1] ? sections[hero + 1].querySelector("h2")?.textContent.trim() ?? "(no h2)" : "(none)",
-        calculatorAfterReview: sections.findIndex((section) => section.id === "calculator") === sections.findIndex((section) => [...section.querySelectorAll("h2")].some((h2) => h2.textContent.trim() === "The PT’s review starts at Landing’s flags")) + 1,
-        awardsBeforeClosing: Boolean(beforeClosing && [...beforeClosing.querySelectorAll("h2")].some((h2) => h2.textContent.trim() === "Awarded by")),
-      };
-    });
-    expect(order.afterHero === "How Landing analyzes a home exercise video.", `the section after the hero on / has the h2 ${order.afterHero}, not the session h2`);
-    expect(order.calculatorAfterReview, "#calculator on / is not the section right after the PT review row");
-    expect(order.awardsBeforeClosing, `the last section before [data-closing] on / holds no h2 "Awarded by"`);
+    const headings = await page.locator("main").evaluate((main) =>
+      [...main.querySelectorAll("section")]
+        .filter((section) => !section.querySelector("[data-hero]") && !section.matches("[data-closing]"))
+        .map((section) => section.querySelector("h2")?.textContent.trim() ?? "(no h2)"),
+    );
+    expect(headings.join(" | ") === HOME_SECTIONS.join(" | "), `the sections on / after the hero are ${JSON.stringify(headings)}, not ${JSON.stringify(HOME_SECTIONS)}`);
 
     // The setup section is a timeline. Three numbered rings sit centered on one line that starts at the first ring and
     // ends in an arrowhead at the 15 minutes figure. From 1024px the line runs across and passes the middle of the digits.
@@ -483,37 +448,6 @@ async function checkSite(browser, baseUrl) {
       expect(timeline.sideways === 0, `${at} scrolls sideways by ${timeline.sideways}px`);
     }
     await page.setViewportSize(VIEWPORTS.desktop.viewport);
-    const calculator = page.locator("main #calculator");
-    const mounted = await calculator.locator("#stream-recovery").waitFor({ timeout: 10_000 }).then(
-      () => true,
-      () => false,
-    );
-    expect(mounted, "#calculator on / shows no #stream-recovery heading within 10s, so the calculator did not mount");
-    const headings = (await calculator.locator("h1, h2, h3, h4, h5, h6").evaluateAll((els) => els.map((el) => [el.tagName.toLowerCase(), el.textContent]))).map(
-      ([tag, text]) => `${tag} ${squash(text)}`,
-    );
-    expect(
-      headings.join(" | ") === CALCULATOR_HEADINGS.join(" | "),
-      `#calculator on / holds the headings ${JSON.stringify(headings)}, not ${JSON.stringify(CALCULATOR_HEADINGS)}`,
-    );
-
-    // The share bar has one span per stream, and a span's width follows its stream's share of the monthly total. The fourth
-    // slider is the program fee, so raising it to its maximum widens the After discharge span.
-    const shareWidths = () =>
-      calculator.locator("[data-share]").evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width)));
-    const sharesBefore = await shareWidths();
-    expect(sharesBefore.length === 3, `#calculator on / holds ${sharesBefore.length} share bar span(s), not 3`);
-    await calculator.locator('input[type="range"]').nth(3).evaluate((input) => {
-      input.value = input.max;
-      input.dispatchEvent(new Event("input", { bubbles: true }));
-    });
-    await page.waitForFunction((before) => document.querySelector('[data-share="after-discharge"]')?.getBoundingClientRect().width > before, sharesBefore[1] ?? 0, { timeout: 5_000 }).catch(() => {});
-    const sharesAfter = await shareWidths();
-    expect(
-      sharesAfter[1] > sharesBefore[1],
-      `the After discharge span on / is ${sharesAfter[1]}px wide once the program fee is at its maximum, not wider than ${sharesBefore[1]}px`,
-    );
-
     // While the header's Book a demo button is hidden, the logo and the last link's text sit the same distance from the window's edges.
     await page.locator("header div[inert]").waitFor({ state: "attached", timeout: 5_000 }).catch(() => {});
     const edges = await page.evaluate(() => {
@@ -530,50 +464,6 @@ async function checkSite(browser, baseUrl) {
       edges.markHeight === 24 && edges.wordmarkHeight === 17,
       `the header logo on / has a ${edges.markHeight}px mark and a ${edges.wordmarkHeight}px wordmark, not 24px and 17px`,
     );
-
-    // Home and /product play the sharp desktop review cut, not the phone cut or an older 1x file.
-    for (const route of ["/", "/product"]) {
-      await page.goto(baseUrl + route, { waitUntil: "load", timeout: 60_000 });
-      const review = page.getByRole("button", { name: "Expand PT app exercise review video" }).locator("video");
-      await review.scrollIntoViewIfNeeded().catch(() => {});
-      await review.evaluate((video) => video.readyState >= 1 || new Promise((resolve) => {
-        video.addEventListener("loadedmetadata", resolve, { once: true });
-        setTimeout(resolve, 10_000);
-      }));
-      const videoWidth = await review.evaluate((video) => video.videoWidth);
-      expect(videoWidth === REVIEW_VIDEO_WIDTH, `${route} review video reports videoWidth ${videoWidth}, not ${REVIEW_VIDEO_WIDTH}`);
-    }
-
-    // /product: the body surface figure, the two figures side by side under it, no numbered steps, and the sample export.
-    await page.goto(baseUrl + "/product", { waitUntil: "load", timeout: 60_000 });
-    const surface = squash(await page.locator("#how-a-video-is-read p span").first().textContent());
-    expect(surface === SURFACE_FIGURE, `/product body surface figure reads ${JSON.stringify(surface)}, not ${SURFACE_FIGURE}`);
-    const measured = await page.locator("#how-a-video-is-read dl dd").evaluateAll((els) => els.map((el) => el.textContent.trim()));
-    expect(measured.join(" | ") === MEASURED_FIGURES.join(" | "), `/product measured figures read ${JSON.stringify(measured)}`);
-    for (const part of ["dd", "dt"]) {
-      const boxes = await page.locator(`#how-a-video-is-read dl ${part}`).evaluateAll((els) => els.map((el) => {
-        const { top, height } = el.getBoundingClientRect();
-        return `${Math.round(top)}+${Math.round(height)}`;
-      }));
-      expect(new Set(boxes).size === 1, `/product measured ${part} boxes are ${boxes.join(" and ")}, not on one line at one height`);
-    }
-    const numbered = await page.locator("main ol").count();
-    expect(numbered === 0, `/product holds ${numbered} ordered list(s), not 0`);
-    await page.locator("#documentation figure").scrollIntoViewIfNeeded();
-    await page
-      .waitForFunction(() => [...document.querySelectorAll("#documentation img")].every((img) => img.complete && img.naturalWidth > 0), null, { timeout: 10_000 })
-      .catch(() => {});
-    const pages = await page.locator("#documentation img").evaluateAll((imgs) => imgs.map((img) => ({ alt: img.alt, width: img.naturalWidth })));
-    expect(pages.length === 2, `/product shows ${pages.length} sample export pages, not 2`);
-    for (const { alt, width } of pages) expect(width > 1000, `/product "${alt}" loaded at naturalWidth ${width}, not over 1000`);
-    const pdf = await page.locator('#documentation a[href$=".pdf"]').first().getAttribute("href").catch(() => null);
-    if (pdf) {
-      const response = await fetch(new URL(pdf, baseUrl));
-      const contentType = response.headers.get("content-type") ?? "";
-      expect(response.status === 200 && contentType.startsWith("application/pdf"), `${pdf} returned ${response.status} ${contentType}, not 200 application/pdf`);
-    } else {
-      expect(false, "/product has no link to the sample PDF");
-    }
 
     for (const route of [...CLOSING_ROUTES, ...NO_CLOSING_ROUTES]) {
       await page.goto(baseUrl + route, { waitUntil: "load", timeout: 60_000 });
@@ -626,200 +516,33 @@ async function checkSite(browser, baseUrl) {
       await page.setViewportSize(VIEWPORTS.desktop.viewport);
     }
 
-    // The guides on /resources are a list of four plain links, not cards. A 1px rule sits above each row and under the last.
-    // From 1024px the list fills the right half of the sheet beside the heading. Below 1024px the list sits under the heading.
-    await page.goto(baseUrl + "/resources", { waitUntil: "load", timeout: 60_000 });
-    for (const width of [1440, 1024, 390, 320]) {
-      await page.setViewportSize({ width, height: VIEWPORTS.desktop.viewport.height });
-      const guides = await page.evaluate(() => {
-        const lists = document.querySelectorAll("main [data-guides]");
-        const sideways = document.documentElement.scrollWidth - window.innerWidth;
-        if (lists.length !== 1) return { count: lists.length, sideways };
-        const [list] = lists;
-        const box = (node) => node.getBoundingClientRect();
-        const name = (link) => {
-          const copy = link.cloneNode(true);
-          for (const hidden of copy.querySelectorAll("[aria-hidden]")) hidden.remove();
-          return copy.textContent.replace(/\s+/g, " ").trim();
-        };
-        const frame = list.parentElement;
-        const pad = getComputedStyle(frame);
-        const h2 = list.closest("section").querySelector("h2");
-        // The heading's text can end short of its block, so its right edge comes from a range. Its top comes from the block.
-        const heading = document.createRange();
-        heading.selectNodeContents(h2);
-        return {
-          count: 1,
-          sideways,
-          list: { left: box(list).left, right: box(list).right, top: box(list).top, ruleBelow: getComputedStyle(list).borderBottomWidth },
-          content: { left: box(frame).left + parseFloat(pad.paddingLeft), right: box(frame).right - parseFloat(pad.paddingRight) },
-          heading: { right: box(heading).right, top: box(h2).top, bottom: box(h2).bottom },
-          links: [...list.querySelectorAll("a")].map((link) => ({
-            name: name(link),
-            href: link.getAttribute("href"),
-            download: link.hasAttribute("download"),
-            fill: getComputedStyle(link).backgroundColor,
-            radius: getComputedStyle(link).borderTopLeftRadius,
-            ruleAbove: getComputedStyle(link.closest("li")).borderTopWidth,
-            left: box(link).left,
-            right: box(link).right,
-            top: box(link).top,
-            height: box(link).height,
-          })),
-        };
-      });
-      const where = `/resources at ${width}px`;
-      expect(guides.count === 1, `${where} has ${guides.count} [data-guides] list(s), not 1`);
-      expect(guides.sideways <= 0, `${where} scrolls sideways by ${guides.sideways}px`);
-      if (guides.count !== 1) continue;
-      const { list, content, heading, links } = guides;
-      const read = links.map((link) => `${link.name} ${link.href}`).join(", ");
-      const wanted = GUIDES.map(([name, href]) => `${name} ${href}`).join(", ");
-      expect(read === wanted, `the guide links on ${where} read ${read}, not ${wanted}`);
-      const downloads = links.filter((link) => link.download).map((link) => link.href).join(", ");
-      expect(downloads === GUIDES.at(-1)[1], `the guide links on ${where} that download are ${downloads || "none"}, not ${GUIDES.at(-1)[1]}`);
-      const near = (a, b) => Math.abs(a - b) <= 1;
-      for (const [index, link] of links.entries()) {
-        const row = `guide row ${index + 1} on ${where}`;
-        expect(link.fill === "rgba(0, 0, 0, 0)" && link.radius === "0px", `${row} is a card with a ${link.fill} fill and ${link.radius} corners`);
-        expect(link.ruleAbove === "1px", `${row} has a ${link.ruleAbove} rule above it, not 1px`);
-        expect(link.height >= 36, `${row} is ${Math.round(link.height)}px tall, under 36`);
-        expect(near(link.left, list.left) && near(link.right, list.right), `${row} does not span the list`);
-        expect(index === 0 || link.top > links[index - 1].top, `${row} does not sit under row ${index}`);
-      }
-      expect(list.ruleBelow === "1px", `the guide list on ${where} ends with a ${list.ruleBelow} rule, not 1px`);
-      expect(near(list.right, content.right), `the guide list on ${where} ends ${Math.round(content.right - list.right)}px short of the content edge`);
-      if (width >= 1024) {
-        // The right half of the four-column grid starts half of the 40px gap past the middle of the content.
-        const half = (content.left + content.right) / 2 + 20;
-        expect(near(list.left, half), `the guide list on ${where} starts at ${Math.round(list.left)}px, not at the right half's ${Math.round(half)}px`);
-        expect(heading.right <= list.left, `the heading on ${where} runs into the guide list`);
-        expect(near(list.top, heading.top), `the guide list on ${where} starts ${Math.round(list.top - heading.top)}px from the heading's top, not level with it`);
-      } else {
-        expect(near(list.left, content.left), `the guide list on ${where} starts ${Math.round(list.left - content.left)}px from the content edge`);
-        expect(list.top >= heading.bottom, `the guide list on ${where} does not sit under the heading`);
-      }
-    }
-    await page.setViewportSize(VIEWPORTS.desktop.viewport);
   } catch (error) {
     findings.push(`harness: ${error.message.split("\n")[0]}`);
   } finally {
     await context.close();
   }
 
-  // The reveal panel needs motion on, so it gets its own context. Once the automatic move has ended,
-  // the panel must show a picture on both sides of the divider, and the two sides must differ. The
-  // canvas draws through WebGL and keeps no readable buffer, so the check reads a screenshot of it.
+  // The app loop in the hero needs motion on, so it gets its own context. It plays while it is on screen and stops off screen.
   const motion = await browser.newContext(VIEWPORTS.desktop);
   try {
-    const reveal = await motion.newPage();
-    await reveal.goto(baseUrl + "/", { waitUntil: "load", timeout: 60_000 });
-    const slider = reveal.locator('main [data-hero-reveal] [role="slider"]');
-    await slider.first().waitFor({ timeout: 10_000 }).catch(() => {});
-    const sliders = await slider.count();
-    expect(sliders === 1, `/ has ${sliders} role="slider" elements in the hero, not 1`);
-    await reveal.waitForTimeout(1500);
-    const readSplit = () => slider.first().getAttribute("aria-valuenow").then(Number);
-    let split = await readSplit();
-    for (let tries = 0; tries < 30; tries += 1) {
-      await reveal.waitForTimeout(200);
-      const next = await readSplit();
-      if (next === split) break;
-      split = next;
-    }
-    const shot = await reveal.locator("main [data-hero-reveal] canvas").screenshot({ type: "png" });
-    const sides = await reveal.evaluate(
-      async ({ png, split }) => {
-        const bytes = Uint8Array.from(atob(png), (char) => char.charCodeAt(0));
-        const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
-        const { width, height } = bitmap;
-        if (!width || !height) return { split, size: 0 };
-        const probe = document.createElement("canvas");
-        probe.width = width;
-        probe.height = height;
-        const context = probe.getContext("2d");
-        context.drawImage(bitmap, 0, 0);
-        const data = context.getImageData(0, 0, width, height).data;
-        // The handle sits on the divider at mid height, so the rows around the middle are left out.
-        const rows = [];
-        for (let y = Math.floor(height / 4); y < (height * 3) / 4; y += 2) if (Math.abs(y / height - 0.5) > 0.07) rows.push(y);
-        let low = 255;
-        let high = 0;
-        // Mean colour of a band of columns over those rows.
-        const mean = (from, to) => {
-          const sum = [0, 0, 0];
-          let n = 0;
-          for (const y of rows) {
-            for (let x = Math.max(0, from); x < Math.min(width, to); x += 2) {
-              const i = (y * width + x) * 4;
-              sum[0] += data[i];
-              sum[1] += data[i + 1];
-              sum[2] += data[i + 2];
-              low = Math.min(low, data[i], data[i + 1], data[i + 2]);
-              high = Math.max(high, data[i], data[i + 1], data[i + 2]);
-              n++;
-            }
-          }
-          return n ? sum.map((v) => Math.round(v / n)) : null;
-        };
-        const at = Math.round((width * split) / 100);
-        const band = Math.round(width * 0.08);
-        const left = mean(at - band - 6, at - 6);
-        const right = mean(at + 6, at + band + 6);
-        return { split, size: width * height, spread: high - low, left, right };
-      },
-      { png: shot.toString("base64"), split },
-    );
-    const differ = sides.left && sides.right && sides.left.some((v, i) => Math.abs(v - sides.right[i]) > 4);
-    expect(sides.size > 0 && sides.spread > 8, `/ reveal canvas is blank once the divider rests: ${JSON.stringify(sides)}`);
-    expect(Boolean(differ), `/ reveal canvas sides do not differ at split ${sides.split}: left ${JSON.stringify(sides.left)}, right ${JSON.stringify(sides.right)}`);
+    const home = await motion.newPage();
+    await home.goto(baseUrl + "/", { waitUntil: "load", timeout: 60_000 });
+    const loop = home.locator("main [data-hero] video");
+    const count = await loop.count();
+    expect(count === 1, `the hero on / holds ${count} video(s), not 1`);
+    const played = await loop.first().evaluate(async (video) => {
+      const deadline = Date.now() + 10_000;
+      while (video.currentTime < 0.5 && Date.now() < deadline) await new Promise((resolve) => setTimeout(resolve, 100));
+      return video.currentTime;
+    });
+    expect(played >= 0.5, `the hero video on / reached ${played}s in 10s, so it does not play`);
+    await home.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+    await home.waitForTimeout(500);
+    expect(await loop.first().evaluate((video) => video.paused), "the hero video on / keeps playing off screen");
   } catch (error) {
-    findings.push(`harness: reveal ${error.message.split("\n")[0]}`);
+    findings.push(`harness: hero video ${error.message.split("\n")[0]}`);
   } finally {
     await motion.close();
-  }
-
-  // The share bar follows a slider drag at once. A change that comes less than 100ms after the one before skips the span's
-  // 300ms transition, so while the pointer is still down the In recovery span shows the share the slider asks for. The
-  // second slider is the In recovery reimbursement, 0 to 300, so a drag from end to end takes that share from 0% to 60%.
-  // The transition is off under reduced motion, so this check gets its own context with motion on.
-  const drag = await browser.newContext(VIEWPORTS.desktop);
-  try {
-    const page = await drag.newPage();
-    await page.goto(baseUrl + "/", { waitUntil: "load", timeout: 60_000 });
-    const slider = page.locator('main #calculator input[type="range"]').nth(1);
-    await slider.waitFor({ timeout: 10_000 });
-    await slider.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(1000);
-    const box = await slider.boundingBox();
-    const y = box.y + box.height / 2;
-    const [from, to] = [box.x + 10, box.x + box.width - 10];
-    await page.mouse.move(from, y);
-    await page.mouse.down();
-    await page.waitForTimeout(400);
-    // One move per 60Hz frame for one second, on a fixed schedule so a slow move does not stretch the drag.
-    const moves = 60;
-    const start = Date.now();
-    for (let i = 1; i <= moves; i++) {
-      await page.mouse.move(from + ((to - from) * i) / moves, y);
-      const wait = start + (i * 1000) / moves - Date.now();
-      if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
-    }
-    const share = await page.locator('main #calculator [data-share="recovery"]').evaluate((span) => ({
-      asked: Number(/(\d+)% of monthly revenue/.exec(span.querySelector(".sr-only")?.textContent ?? "")?.[1] ?? NaN) / 100,
-      shown: span.getBoundingClientRect().width / span.parentElement.getBoundingClientRect().width,
-    }));
-    await page.mouse.up();
-    // The asked share is the span's whole percent from its screen reader line, so a span that follows the drag sits within
-    // half a point of it.
-    expect(
-      Math.abs(share.shown - share.asked) <= 0.01,
-      `the In recovery span on / shows a share of ${share.shown.toFixed(3)} during a fast drag of its reimbursement slider, not within 0.01 of the ${share.asked} the slider asks for before release`,
-    );
-  } catch (error) {
-    findings.push(`harness: share bar drag ${error.message.split("\n")[0]}`);
-  } finally {
-    await drag.close();
   }
 
   // next.config.mjs sends these on every answer, pages and public files alike. A page that breaks the policy logs a console error,
@@ -842,28 +565,17 @@ async function checkSite(browser, baseUrl) {
   const reporting = securityPage.split(`<section id="${policy.hash.slice(1) || "report"}"`)[1]?.split("</section>")[0] ?? "";
   expect(field("Contact").length === 1 && reporting.includes(`href="${field("Contact")[0]}"`), `security.txt gives Contact ${JSON.stringify(field("Contact"))}, which ${policy.pathname}${policy.hash} does not link to`);
 
-  // /safesock and /company were removed and are temporary redirects to the home page.
-  for (const route of ["/safesock", "/company"]) {
+  for (const [route, destination] of REDIRECTS) {
     const answer = await fetch(baseUrl + route, { redirect: "manual" }).then(
       (response) => ({ status: response.status, location: response.headers.get("location") ?? "" }),
       (error) => ({ status: error.message, location: "" }),
     );
     const target = answer.location ? new URL(answer.location, baseUrl) : null;
     expect(
-      answer.status === 307 && target?.pathname === "/" && !target.search && !target.hash,
-      `GET ${route} answered ${answer.status} with location ${JSON.stringify(answer.location)}, not 307 to /`,
+      answer.status === 307 && target?.pathname === destination && !target.search && !target.hash,
+      `GET ${route} answered ${answer.status} with location ${JSON.stringify(answer.location)}, not 307 to ${destination}`,
     );
   }
-
-  // /revenue is a temporary redirect to the calculator on the home page.
-  const revenue = await fetch(baseUrl + "/revenue", { redirect: "manual" }).then(
-    (response) => ({ status: response.status, location: response.headers.get("location") ?? "" }),
-    (error) => ({ status: error.message, location: "" }),
-  );
-  expect(
-    revenue.status === 307 && revenue.location.endsWith("/#calculator"),
-    `GET /revenue answered ${revenue.status} with location ${JSON.stringify(revenue.location)}, not 307 to /#calculator`,
-  );
   return findings;
 }
 
@@ -972,7 +684,7 @@ function printSummary(pages, links, site, outDir) {
   const brokenLinks = links.filter((l) => !l.ok);
   console.log(`\nlinks: ${links.length} same-origin checked, ${brokenLinks.length} broken`);
   for (const l of brokenLinks) console.log(`  ${l.status} ${l.url}${l.final !== l.url ? ` -> ${l.final}` : ""} (from ${l.from.join(", ")})`);
-  console.log(`site: ${site.length} finding(s) across header nav, footer links, the /safesock, /company and /revenue redirects, the home hero, the home calculator, the closing sheet, the /resources guide list, the footer and the careers form`);
+  console.log(`site: ${site.length} finding(s) across header nav, footer links, redirects from removed pages, the home hero, the home sections, the setup timeline, header edges, closing sheet, footer, security headers and security.txt`);
   for (const finding of site) console.log(`  FAIL site: ${finding.slice(0, 220)}`);
   for (const p of pages) {
     for (const n of names) {

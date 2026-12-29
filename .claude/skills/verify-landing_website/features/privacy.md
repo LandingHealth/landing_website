@@ -1,12 +1,12 @@
 # Privacy
 
-`/privacy` (title `Privacy policy | Landing`) is a long static policy with the h1 "Privacy policy" and the meta line "Updated December 25, 2026". It has three parts, each with its own scope line, and a closing Contact section. An "On this page" nav of three jump links sits under the hero.
+`/privacy` (title `Privacy policy | Landing`) is a long static policy with the h1 "Privacy policy" and the line "Updated December 29, 2026". It has five parts, each with its own scope line. An "On this page" nav of five jump links sits under the hero. The words live in `legal/privacy.tsx`.
 
 ## Sub-features
 
-- `privacy-jump` is `<nav aria-label="On this page">` (`components/sections/trust/TrustPage.tsx`) with three numbered links, each showing a label and a scope note. They are `This website` (`#website`), `Patient and clinic data in Landing` (`#patient-data`), and `Google connections in the admin dashboard` (`#google`).
-- `privacy-parts` renders the three sections as `<section id=... aria-labelledby=...>`. Each has a number, an h2, its scope line, and a ruled `<dl>` of rows. The Google part also shows "Updated December 25, 2026". The website part has 5 rows, the patient part 6, and the Google part 9.
-- `privacy-contact` is the `#contact` section, which has an email link and no entry in the jump nav.
+- `privacy-jump` is `<nav aria-label="On this page">` (`components/sections/trust/TrustPage.tsx`) with five numbered links, each showing a label and a scope note. They target `#website`, `#patient-data`, `#automatic-checks`, `#google` and `#contact`.
+- `privacy-parts` renders the five sections as `<section id=... aria-labelledby=...>`. Each has a number, an h2, its scope line, and a ruled `<dl>` of 5, 9, 7, 9 and 1 rows. The Google part also shows "Updated December 25, 2026".
+- `privacy-checks` is `#automatic-checks`, the one place on the site that describes the software and the staff review for videos from the patient website. `/patient-privacy` and `/security` link to it, so keep the id.
 - The page ends at its last section, then the footer. It has no closing sheet (see the README).
 
 ## How to get to it (user POV)
@@ -26,7 +26,7 @@ Preconditions:
   ```js
   await page.goto(base + "/privacy");
   const nav = page.getByRole("navigation", { name: "On this page" });
-  for (const [name, id] of [["This website", "website"], ["Patient and clinic data in Landing", "patient-data"], ["Google connections in the admin dashboard", "google"]]) {
+  for (const [name, id] of [["This website", "website"], ["Patient and clinic data in Landing", "patient-data"], ["Automatic checks on the patient website", "automatic-checks"], ["Google connections in the admin dashboard", "google"]]) {
     await nav.getByRole("link", { name: new RegExp("^\\d*\\s*" + name) }).click();
     await page.waitForFunction((i) => location.hash === "#" + i, id);
     await page.waitForTimeout(600);
@@ -37,7 +37,7 @@ Preconditions:
   ```
 
   Each link ends with its section just under the sticky header (`scroll-mt-24`).
-- **Row counts.** Assert `page.locator("dl > div").count()` is 19 across the three parts.
+- **Row counts.** Assert `page.locator("dl > div").count()` is 31 across the five parts.
 
 ## Gotchas
 
