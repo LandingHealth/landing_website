@@ -1,5 +1,6 @@
 import type { Policy } from "@/components/sections/trust/PolicyPage";
 import { PatientSupportEmail, proseLink } from "@/components/sections/trust/TrustPage";
+import { patientSupportPhone } from "@/lib/site";
 
 export const support: Policy = {
   title: "Patient support",
@@ -11,9 +12,9 @@ export const support: Policy = {
       title: "Contact",
       scope: "Who to contact about the app, about your care, and in an emergency.",
       rows: [
-        { label: "Help with the app", body: <>Email <PatientSupportEmail />. Tell us what went wrong, but leave out details about your health.</> },
+        { label: "Help with the app", body: <>Email <PatientSupportEmail /> or call <a href={patientSupportPhone.href} className={proseLink}>{patientSupportPhone.label}</a>. Tell us what went wrong, but leave out details about your health.</> },
         { label: "Questions about your care", body: "Contact your physical therapist (PT) or your clinic about an exercise, pain, or your plan." },
-        { label: "Emergencies", body: "Call 911. Do not use the app or email in an emergency." },
+        { label: "Emergencies", body: "Call 911. Do not use the app, email, or our support number in an emergency." },
       ],
     },
     {

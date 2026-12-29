@@ -12,7 +12,8 @@ export const demo = { heading: "See how Landing would work at your clinic" } as 
 export const linkedinHref = "https://www.linkedin.com/company/landinghealth/posts/?feedView=all";
 export const contactEmail = "pragat@getlandinghealth.com";
 export const contactHref = `mailto:${contactEmail}`;
-export const patientSupportEmail = "support@getlandinghealth.com";
+export const patientSupportEmail = "evan@getlandinghealth.com";
+export const patientSupportPhone = { label: "(314) 691-1165", href: "tel:+13146911165" } as const;
 
 // The phone app opens these pages. They run no analytics and show no offers to clinics.
 export const patientPages: readonly string[] = ["/patient-privacy", "/patient-terms", "/support"];
