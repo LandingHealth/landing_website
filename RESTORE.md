@@ -1,8 +1,17 @@
-# Bring back the earlier site
+# Publish this site, or bring back the earlier one
+
+## Before this site goes live
+
+Do not publish until both of these are done.
+
+1. **Patient support mailbox.** The patient pages tell people to write to `support@getlandinghealth.com`. That mailbox does not exist yet. Create it, make sure more than one person reads it, and check that a test message arrives. The address is `patientSupportEmail` in `lib/site.ts`. The phone app must show the same address.
+2. **Company phone number.** The support page has no phone number, because the company does not have one yet. When there is one, add it to `legal/support.tsx`, with the hours when someone answers.
+
+## The earlier site
 
 This site was rebuilt on December 29, 2026 around exercise plans, videos, and messages. The earlier site also had the video analysis sections, six articles, and the revenue calculator. It is commit `a80d7c677`, which is in the history of `main`. The local branch `archive/with-video-checks-2026-12-29` points at the same commit. The steps below use the commit, so they work in any clone.
 
-## Look at the earlier site
+### Look at the earlier site
 
 ```bash
 git worktree add --detach ../earlier-site a80d7c677
@@ -14,7 +23,7 @@ pnpm start
 
 To remove it, go back to your checkout and run `git worktree remove --force ../earlier-site`.
 
-## Put the earlier site back on main
+### Put the earlier site back on main
 
 1. Start a branch from the latest `main`.
 
@@ -32,10 +41,10 @@ To remove it, go back to your checkout and run `git worktree remove --force ../e
 3. Keep the current policies, terms, and support page. The phone app links to `/patient-privacy`, `/patient-terms`, and `/support`, so those addresses must keep working.
 
    ```bash
-   git restore --source=origin/main --staged --worktree -- legal app/patient-privacy app/patient-terms app/support app/privacy app/terms components/sections/trust instrumentation-client.ts
+   git restore --source=origin/main --staged --worktree -- legal app/patient-privacy app/patient-terms app/support app/privacy app/terms components/sections/trust components/Header.tsx components/AnnouncementBar.tsx instrumentation-client.ts
    ```
 
-4. In `lib/site.ts`, add Support and Patient Privacy to `footerLinks`.
+4. In `lib/site.ts`, add Support and Patient Privacy to `footerLinks`. Then copy `patientSupportEmail` and `patientPages` from `lib/site.ts` on `origin/main`, because the pages from step 3 use them.
 
 5. Read the policies again. They describe the current apps, and the earlier pages describe more of the product.
 
@@ -48,7 +57,7 @@ To remove it, go back to your checkout and run `git worktree remove --force ../e
    pnpm start
    ```
 
-## Bring back the articles only
+### Bring back the articles only
 
 1. Restore the articles and the files that they use.
 

@@ -1,35 +1,43 @@
 import type { Policy } from "@/components/sections/trust/PolicyPage";
-import { Email, proseLink } from "@/components/sections/trust/TrustPage";
+import { PatientSupportEmail, proseLink } from "@/components/sections/trust/TrustPage";
 
 export const patientTerms: Policy = {
   title: "Patient terms of use",
-  description: "The terms for patients who use the Landing phone app with their physical therapy clinic.",
-  lead: "These terms cover the Landing phone app. In these terms, “we” means Landing Health, Inc., “you” means the patient, and “PT” means physical therapist.",
+  description: "The terms for patients who use the Landing Health phone app with their physical therapy clinic.",
+  lead: "These terms cover the Landing Health phone app. The app is for patients who have an invitation from their physical therapy clinic or surgeon. In these terms, “we” means Landing Health, Inc., “you” means the patient, and “PT” means physical therapist.",
   meta: "Updated December 29, 2026",
   parts: [
     {
-      id: "care",
-      title: "Your care and safety",
-      scope: "What the app is for, when to stop exercising, and what to do in an emergency.",
+      id: "app",
+      title: "Who can use the app",
+      scope: "What the app is for, who can use it, and our rule against abuse.",
       rows: [
         { label: "What the app does", body: "The app shows the exercise plan from your PT, sends your exercise videos to your PT, and lets the two of you write to each other." },
-        { label: "Medical advice", body: "Your medical advice comes from your PT and your doctor. We do not diagnose conditions or prescribe treatment, and the app does not replace your PT or your doctor." },
+        { label: "Who can use it", body: "The app is only for patients who have an invitation from their clinic or surgeon. It is not a do-it-yourself exercise program." },
+        { label: "Age", body: "Children under 13 may not use the app. If you are 13 to 17, a parent or legal guardian must agree to these terms for you before you can use it." },
+        { label: "No abuse", body: "Do not send messages or videos that are abusive, threatening, sexual, or against the law. We may close the account of anyone who does this, including a PT." },
+      ],
+    },
+    {
+      id: "care",
+      title: "Your care and safety",
+      scope: "What to do in an emergency, when to stop exercising, and who gives you medical advice.",
+      rows: [
         { label: "Emergencies", body: "Do not use the app in an emergency. Call 911. Nobody watches videos or messages for emergencies, and your PT may take days to see them." },
         { label: "When to stop", body: "Stop exercising if you have new or worse pain, numbness, dizziness, shortness of breath, or chest pain. Then contact your PT or doctor." },
-        { label: "Demonstrations", body: "The exercise demonstrations in the app are general guides, and they may contain mistakes. Follow your PT’s instructions first. Exercise in a clear space, and ask your PT about any movement that feels unsafe." },
+        { label: "Medical advice", body: "Your medical advice comes from your PT and your doctor. We do not diagnose conditions or prescribe treatment, and the app does not replace your PT or your doctor." },
+        { label: "Demonstrations", body: "The exercise demonstrations in the app are general, so a demonstration may not fit your body or your injury. If a demonstration differs from what your PT told you, follow your PT. Exercise in a clear space, and ask your PT about any movement that feels unsafe." },
         { label: "Risk of exercise", body: "Exercise can cause soreness, falls, and injury. As far as the law allows, you accept the ordinary risks of exercise. These terms do not change your clinic’s responsibility for your care." },
       ],
     },
     {
       id: "account",
       title: "Using the app",
-      scope: "Who can use the app, and the rules for videos and messages.",
+      scope: "Your account, your videos, how to report a message, and cost.",
       rows: [
-        { label: "Your account", body: "You get an account by invitation from your clinic or your surgeon. Keep your password private, and use the app only for your own care." },
-        { label: "Patients under 18", body: "If you are under 18, a parent or legal guardian must agree to these terms for you before you can use the app." },
+        { label: "Your account", body: "Keep your password private, and use the app only for your own care." },
         { label: "Videos", body: "Record only the exercises in your plan. Do not record other people without their permission." },
-        { label: "Messages", body: "Do not send messages or videos that are abusive, threatening, sexual, or against the law." },
-        { label: "Reporting a message", body: <>To report a message, choose Report under the message in the app, or email <Email />. Your report goes to our staff, not to your PT. We may close the account of a person who breaks these terms.</> },
+        { label: "Reporting a message", body: <>To report a message, choose Report above the message in the app, or email <PatientSupportEmail />. Your report goes to our staff, not to your PT.</> },
         { label: "Cost", body: "You pay us nothing for the app. Bills for your care are between you, your clinic, and your insurer." },
         { label: "Ending your account", body: "You can delete your account in the app at any time. We may close an account that breaks these terms." },
       ],
@@ -45,7 +53,7 @@ export const patientTerms: Policy = {
         { label: "Limits on liability", body: "As far as the law allows, we are not liable for indirect, incidental, or consequential damages. These terms do not take away any right, or limit any liability, that the law does not let a contract change." },
         { label: "Which law applies", body: "Delaware law applies to these terms, except where the consumer law of your home state requires otherwise." },
         { label: "Changes to these terms", body: "If we change these terms, we put the new version on this page with a new date." },
-        { label: "Contact us", body: <>Landing Health, Inc. Email <Email /> with any question about these terms.</> },
+        { label: "Contact us", body: <>Landing Health, Inc. Email <PatientSupportEmail /> with any question about these terms.</> },
       ],
     },
   ],

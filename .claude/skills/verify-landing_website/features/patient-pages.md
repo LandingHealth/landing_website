@@ -4,10 +4,11 @@
 
 ## Sub-features
 
-- `patient-privacy` has the h1 "Patient privacy policy", a date, seven jump links and 36 rows.
-- `patient-terms` has the h1 "Patient terms of use", a date, three jump links and 20 rows.
-- `support` has the h1 "Patient support", three jump links and 10 rows.
+- `patient-privacy` has the h1 "Patient privacy policy", a date, seven jump links and 44 rows.
+- `patient-terms` has the h1 "Patient terms of use", a date, four jump links and 21 rows.
+- `support` has the h1 "Patient support", three jump links and 11 rows.
 - `patient-no-analytics` is `instrumentation-client.ts`, which does not start PostHog when one of the three pages is the first page loaded.
+- `patient-no-offers` is `patientPages` in `lib/site.ts`. The three pages show no announcement bar and no `Book a demo` button. The phone menu's `Contact` button and every address in the text use `patientSupportEmail`.
 
 ## How to get to it (user POV)
 
@@ -21,7 +22,8 @@ Preconditions:
 - `doctor: ready`.
 
 - **Load proof.** Run `MSYS_NO_PATHCONV=1 node .claude/skills/verify-landing_website/scripts/verify.mjs --routes /patient-privacy,/patient-terms,/support`.
-- **Row counts.** With a server held on `<port>`, assert `page.locator("dl > div").count()` is 36, 20 and 10.
+- **Row counts.** With a server held on `<port>`, assert `page.locator("dl > div").count()` is 44, 21 and 11.
+- **No offers.** On each page, assert that no visible text matches `/earn \$500|Book a demo/`, at desktop size and with the phone menu open. Then choose `Product` in the menu and check that the bar comes back.
 
 ## Gotchas
 

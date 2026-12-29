@@ -28,7 +28,7 @@ const website: PolicyPart = {
             A visitor’s browser sends the analytics data to <code className={`${type.small} font-mono`}>/ingest</code> on this website’s own address, and the website passes the data to PostHog’s US servers. PostHog keeps an anonymous identifier in a cookie and in local storage in the visitor’s browser to tell repeat visits apart. This website does not send PostHog a visitor’s name or email.
           </p>
           <p>
-            PostHog does not start when a patient opens the <a href="/patient-privacy" className={proseLink}>patient privacy policy</a>, the <a href="/patient-terms" className={proseLink}>patient terms</a>, or the <a href="/support" className={proseLink}>support page</a> from the Landing phone app.
+            PostHog does not start when a patient opens the <a href="/patient-privacy" className={proseLink}>patient privacy policy</a>, the <a href="/patient-terms" className={proseLink}>patient terms</a>, or the <a href="/support" className={proseLink}>support page</a> from the Landing Health phone app.
           </p>
         </div>
       ),
@@ -57,7 +57,7 @@ const patientData: PolicyPart = {
       label: "The phone app and the patient website",
       body: (
         <>
-          Patients use Landing in one of two ways. The phone app has its own <a href="/patient-privacy" className={proseLink}>patient privacy policy</a>. The patient website opens in a web browser and shows each patient a consent page before the patient records. The next part of this policy covers the automatic checks on the patient website.
+          Patients use Landing in one of two ways. The Landing Health phone app has its own <a href="/patient-privacy" className={proseLink}>patient privacy policy</a>. The patient website opens in a web browser and shows each patient a consent page before the patient records. The next part of this policy covers the automatic checks on the patient website.
         </>
       ),
     },
@@ -77,11 +77,11 @@ const patientData: PolicyPart = {
       label: "Who can see it",
       body: (
         <ul className={list}>
-          <li>A physical therapist (PT) sees the patients linked to that PT, and single items that another PT at the clinic shares. The PT who owns the clinic’s account sees every patient at the clinic.</li>
+          <li>A physical therapist (PT) sees the patients linked to that PT, including past patients, and single items that another PT at the clinic shares. The PT who runs the clinic’s Landing account sees every patient at the clinic.</li>
           <li>
-            A surgeon sees nothing until the patient approves the surgeon. The surgeon then sees the patient’s progress, pain scores, plan changes, surgeon reports, referrals, exercise mistakes the PT confirmed, and the messages and notes PTs write for surgeons. A surgeon cannot open exercise videos.
+            A surgeon sees nothing until the patient approves the surgeon. The surgeon then sees the patient’s progress, pain scores, plan changes, surgeon reports, referrals, knee movement measurements, exercise mistakes the PT confirmed, and the messages and notes PTs write for surgeons. A surgeon cannot open exercise videos.
           </li>
-          <li>Landing staff with admin access can open patient records, and videos sent from the patient website, to give support or fix a problem. Landing’s staff tools cannot open videos sent from the phone app, but the engineers who run the storage and database still could. Landing keeps a record each time a staff member opens a patient’s record or video in the staff tools.</li>
+          <li>Landing staff with admin access can open patient records, and videos sent from the patient website, to give support or fix a problem. Landing’s staff tools cannot open videos sent from the phone app. A few engineers who run the storage and database could still reach those files, for example to repair the system. Landing keeps a record each time a staff member opens a patient’s record or video in the staff tools.</li>
           <li>Landing reviewers can open videos from the patient website, as the next part explains.</li>
         </ul>
       ),
@@ -90,7 +90,7 @@ const patientData: PolicyPart = {
       label: "Text messages",
       body: (
         <>
-          On the patient website, a patient can choose to give Landing Health a mobile number for text reminders. Landing Health uses the number only to send the reminders, through AWS and the patient’s mobile carrier. Landing Health does not share mobile numbers, text message opt-in data, or consent with third parties or affiliates for marketing or promotional purposes. See the{" "}
+          Landing Health does not send text reminders to patients yet. When the reminders start, a patient can choose on the patient website to give Landing Health a mobile number for them. Landing Health will use the number only to send the reminders, through AWS and the patient’s mobile carrier. Landing Health does not share mobile numbers, text message opt-in data, or consent with third parties or affiliates for marketing or promotional purposes. See the{" "}
           <a href="/terms" className={proseLink}>
             text message terms
           </a>
@@ -294,7 +294,7 @@ const google: PolicyPart = {
 export const privacy: Policy = {
   title: "Privacy policy",
   description: "How Landing Health handles data from this website, patient and clinic data in Landing, automatic checks on the patient website, and Google connections in the admin dashboard.",
-  lead: "Landing Health, Inc. runs this website, the Landing phone app, and the Landing websites for physical therapy clinics and their patients. Each part of this policy says what it covers.",
+  lead: "Landing Health, Inc. runs this website, the Landing Health phone app, and the Landing websites for physical therapy clinics and their patients. Each part of this policy says what it covers.",
   meta: "Updated December 29, 2026",
   parts: [
     website,

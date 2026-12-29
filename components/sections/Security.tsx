@@ -56,7 +56,7 @@ const topics: readonly Topic[] = [
       },
       {
         label: "Roles",
-        body: "Landing’s backend checks a person’s role on every request for patient data. A PT sees the patients linked to that PT, and single items that another PT at the clinic shares. The PT who owns the clinic’s account sees every patient at the clinic. A surgeon the patient approves can see the patient’s progress but cannot open home exercise videos. The backend rejects sign-in tokens issued to a different Landing app.",
+        body: "Landing’s backend checks a person’s role on every request for patient data. A PT sees the patients linked to that PT, including past patients, and single items that another PT at the clinic shares. The PT who runs the clinic’s Landing account sees every patient at the clinic. A surgeon the patient approves can see the patient’s progress but cannot open home exercise videos. The backend rejects sign-in tokens issued to a different Landing app.",
       },
       {
         label: "Landing staff",
