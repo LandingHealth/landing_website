@@ -1,0 +1,53 @@
+# Bring back the earlier site
+
+This site was rebuilt on December 29, 2026 around exercise plans, videos, and messages. The earlier site also had the video analysis sections, six articles, and the revenue calculator. It is commit `a80d7c677`, which is in the history of `main`. The local branch `archive/with-video-checks-2026-12-29` points at the same commit. The steps below use the commit, so they work in any clone.
+
+## Look at the earlier site
+
+```bash
+git worktree add --detach ../earlier-site a80d7c677
+cd ../earlier-site
+pnpm install
+pnpm build
+pnpm start
+```
+
+To remove it, go back to your checkout and run `git worktree remove --force ../earlier-site`.
+
+## Put the earlier site back on main
+
+1. Start a branch from the latest `main`.
+
+   ```bash
+   git fetch origin
+   git switch --create restore-earlier-site origin/main
+   ```
+
+2. Replace every file with the earlier version. This command also deletes the files that the earlier site did not have.
+
+   ```bash
+   git restore --source=a80d7c677 --staged --worktree -- .
+   ```
+
+3. Keep the current policies, terms, and support page. The phone app links to `/patient-privacy`, `/patient-terms`, and `/support`, so those addresses must keep working.
+
+   ```bash
+   git restore --source=origin/main --staged --worktree -- legal app/patient-privacy app/patient-terms app/support app/privacy app/terms components/sections/trust instrumentation-client.ts
+   ```
+
+4. In `lib/site.ts`, add Support and Patient Privacy to `footerLinks`.
+
+5. Read the policies again. They describe the current apps, and the earlier pages describe more of the product.
+
+6. Check the site, then commit the change and open a pull request.
+
+   ```bash
+   pnpm install
+   pnpm typecheck
+   pnpm build
+   pnpm start
+   ```
+
+## Bring back one page
+
+Pass the path of the page to `git restore --source=a80d7c677` instead of `.`. An article also needs `lib/resources.ts` and `components/Article.tsx`. Then remove the redirect for that address from `next.config.mjs`. The redirects are temporary, so browsers do not remember them.

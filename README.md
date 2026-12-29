@@ -1,14 +1,11 @@
 # Landing website
 
-This is the marketing site for Landing Health. It uses the Next.js App Router, TypeScript, Tailwind CSS, HeroUI v3, and pnpm. `DESIGN.md` describes the theme, and `AGENTS.md` tells coding agents how to build with it. Landing is the company. SafeSock is the sensor sleeve it is designing for recovery. The navigation links to the Product, SafeSock, Getting Started, Resources, and Company pages, and the footer links to Security, Privacy, Careers, and Referral.
+This is the marketing site for Landing Health. It uses the Next.js App Router, TypeScript, Tailwind CSS, HeroUI v3, and pnpm. `DESIGN.md` describes the theme, and `AGENTS.md` tells coding agents how to build with it.
 
-The dashboard preview and the SafeSock demo video use sample data. Neither shows live patient data.
-
-## Svelte animations
-
-`components/SvelteIsland.tsx` mounts Svelte 5 components inside React. The two calculators on `/revenue` use it, through `components/RevenueCalculator.tsx`. Svelte, Motion SV, and the Svelte webpack loader are installed.
-
-Run `pnpm check:svelte` to check Svelte components.
+- Every picture of the product is a capture of the real apps with sample data, and no picture shows a patient. `lib/app-screens.ts` lists them.
+- `legal/` holds the words of the policies, the terms, and the support page, one file for each page.
+- `flyer/export.sh` prints `flyer/clinic-flyer.html` to `public/landing-clinic-flyer.pdf`.
+- `RESTORE.md` says where the earlier site is kept and how to bring it back.
 
 ## Run locally
 
