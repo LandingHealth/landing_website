@@ -27,9 +27,10 @@ export const announcement: Announcement | null = {
 };
 
 type FooterLink = { label: string; href: string };
+type FooterLinkRows = { pages: ReadonlyArray<FooterLink>; contact: ReadonlyArray<FooterLink> };
 
 // The footer's two rows: the site pages, then the contact links, which share a row with the copyright line.
-export const footerLinks: { pages: ReadonlyArray<FooterLink>; contact: ReadonlyArray<FooterLink> } = {
+export const footerLinks: FooterLinkRows = {
   pages: [
     { label: "Product", href: "/product" },
     { label: "Getting Started", href: "/getting-started" },
@@ -44,6 +45,15 @@ export const footerLinks: { pages: ReadonlyArray<FooterLink>; contact: ReadonlyA
     { label: "Email", href: contactHref },
     { label: "LinkedIn", href: linkedinHref },
   ],
+};
+
+export const patientFooterLinks: FooterLinkRows = {
+  pages: [
+    { label: "Support", href: "/support" },
+    { label: "Patient Privacy", href: "/patient-privacy" },
+    { label: "Patient Terms", href: "/patient-terms" },
+  ],
+  contact: [{ label: "Email", href: `mailto:${patientSupportEmail}` }],
 };
 
 const buttonBase =

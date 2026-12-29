@@ -35,7 +35,7 @@ export const patientPrivacy: Policy = {
         { label: "Exercise videos", body: "The videos you record in the app. The app does not record sound." },
         { label: "Your plan and sessions", body: "Your injury, your exercise plan, and the time you start and finish each session. For each exercise, the sets, repetitions, time, and weight that you enter, or the reason you skipped it." },
         { label: "Your answers about your health", body: "Your ratings for pain, soreness, and difficulty. Your answers to health questionnaires, which can ask about pain and disability." },
-        { label: "Documents", body: "Documents that your care team adds." },
+        { label: "What your care team adds", body: "Documents, notes about your care, and body scans. A body scan is a set of body measurements, such as your weight, body fat, and posture. Your PT takes the scan at the clinic. The app does not take it." },
         { label: "Messages and notes", body: "Messages between you and your PT, and the notes you write about a session or an exercise. We record which messages and comments from your PT you have read." },
         { label: "Reports and blocks", body: "If you report a PT’s message or comment, we keep the report, the reason you choose, and any note you add. If you block a PT, we keep a record of the block." },
         { label: "Your agreement to our terms", body: "Before you use the app, we check whether you are 18 or older, 13 to 17, or under 13. We use the date of birth from your clinic, or we ask you. We keep a record of who agreed to our terms, which version they agreed to, and when. If you are under 18, the record holds the full name of the parent or guardian who agreed. It also says whether that person is your parent or your legal guardian." },
@@ -89,7 +89,7 @@ export const patientPrivacy: Policy = {
       scope: "When we delete your information, and which records stay after that.",
       rows: [
         { label: "While you use the app", body: "We keep your information while your clinic uses Landing Health for your care, unless you delete your account first." },
-        { label: "If you delete your account", body: "Open Account in the app and choose Delete account. We then delete your account, videos, messages, ratings, questionnaire answers, reports, and blocks. This usually takes several hours. Our backup copies are gone within 35 days after that." },
+        { label: "If you delete your account", body: "Open Account in the app and choose Delete account. We then delete your account, videos, messages, ratings, questionnaire answers, body scans, reports, and blocks. This usually takes several hours. Our backup copies are gone within 35 days after that." },
         { label: "If your clinic leaves Landing Health", body: "We delete your information within 30 days. Our backup copies are gone within 35 days after that." },
         { label: "Technical records", body: "We delete our own records of requests to our servers within 13 months." },
         { label: "Sign-in history", body: "AWS keeps your sign-in history for 2 years." },

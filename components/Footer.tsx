@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
-import { footerLinks } from "@/lib/site";
+import { usePathname } from "next/navigation";
+import { footerLinks, patientFooterLinks, patientPages } from "@/lib/site";
 
 const focusRingOnDark = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 const linkClass = `rounded-sm text-base font-medium text-white underline-offset-4 hover:underline ${focusRingOnDark}`;
@@ -25,15 +28,17 @@ function FooterLinks({ links }: { links: (typeof footerLinks)["pages"] }) {
 // three and four on a phone, so no link sits alone on a row. The copyright line shares the last row with the contact links. The
 // footer has no top border, so the footer continues the charcoal closing sheet on the pages that end in one.
 export default function Footer() {
+  const links = patientPages.includes(usePathname()) ? patientFooterLinks : footerLinks;
+
   return (
     <footer className="bg-charcoal px-4 pt-6 pb-16 text-white sm:px-6">
       <nav aria-label="Footer" className="flex max-w-md flex-col gap-8 sm:gap-6 lg:max-w-none">
         <ul className={rowClass}>
-          <FooterLinks links={footerLinks.pages} />
+          <FooterLinks links={links.pages} />
         </ul>
         <ul className={rowClass}>
           <li className="text-base text-white/55">© {new Date().getFullYear()} Landing Health</li>
-          <FooterLinks links={footerLinks.contact} />
+          <FooterLinks links={links.contact} />
         </ul>
       </nav>
     </footer>
