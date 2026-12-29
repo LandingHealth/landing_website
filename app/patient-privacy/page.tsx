@@ -36,12 +36,12 @@ const parts: readonly PolicyPart[] = [
   {
     id: "shared",
     title: "Who can see the information",
-    scope: "The people and companies that handle patient information.",
+    scope: "The people and the hosting company that handle patient information.",
     rows: [
       { label: "The care team", body: "The patient’s physical therapist sees the patient’s information in the app. The clinic can ask Landing Health for the patient’s records." },
       { label: "Surgeons", body: "A surgeon the patient approves can see progress, pain ratings, plan changes, and form mistakes the physical therapist confirmed. A surgeon cannot open home exercise videos." },
       { label: "Landing Health staff", body: "Landing Health staff who check exercise videos, answer support requests, or keep the service working can see patient information, including videos and messages." },
-      { label: "Service providers", body: "Companies that host the service and process data for Landing Health. Written agreements require these companies to protect patient information and use the information only for Landing Health’s service." },
+      { label: "Hosting company", body: "A cloud hosting company stores and processes patient information for Landing Health. A written agreement under HIPAA requires the hosting company to protect the information." },
       { label: "Legal requests", body: "Landing Health shares patient information when the law requires Landing Health to share the information." },
     ],
   },
