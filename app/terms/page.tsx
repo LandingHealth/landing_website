@@ -97,7 +97,7 @@ export default function TermsPage() {
     <main>
       <TrustHero
         title="Text message terms"
-        lead="These terms cover the optional text reminders Landing Health sends to physical therapy patients who sign up for them in the Landing app."
+        lead="These terms cover the optional text reminders Landing Health sends to physical therapy patients who sign up for them in the Landing app. Landing Health is operated by Landing Health Inc."
         meta="Updated December 23, 2026"
         jumpLinks={parts.map(({ id, title, scope }) => ({ id, label: title, note: scope }))}
       />

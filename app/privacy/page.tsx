@@ -242,7 +242,7 @@ export default function PrivacyPage() {
     <main>
       <TrustHero
         title="Privacy policy"
-        lead="Landing Health runs this website and the Landing app for physical therapy clinics. This policy has three parts, and each one says what it covers."
+        lead="Landing Health runs this website and the Landing app for physical therapy clinics. Landing Health is operated by Landing Health Inc. This policy has three parts, and each one says what it covers."
         meta="Updated December 25, 2026"
         jumpLinks={parts.map(({ id, title, scope }) => ({ id, label: title, note: scope }))}
       />
