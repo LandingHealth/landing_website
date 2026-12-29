@@ -54,7 +54,7 @@ export const patientPrivacy: Policy = {
         { label: "Videos from the phone app", body: "We send your video to your PT. No software checks how you move in it, and our staff do not review it. We do not use it to train artificial intelligence (AI) or any other software." },
         { label: "Virus scan and playback", body: "Amazon Web Services (AWS), the company that runs our servers, scans every video for viruses. AWS also makes a copy that plays on phones and computers, and saves one still picture from the video as a preview. These steps do not check how you exercise." },
         { label: "Word check", body: "Before a message or a video comment is sent, software compares it with a simple word list. If the software finds a slur, a threat, or sexual abuse, the message or comment is not sent. The word list is not AI." },
-        { label: "Reports", body: "When you report a PT’s message or comment, our team gets an alert and uses the report to look into abuse." },
+        { label: "Reports", body: "When you report a PT’s message or comment, our team gets an alert and uses the report to look into the problem." },
         { label: "Support and repairs", body: "We use your information to answer your support requests and to fix problems." },
         { label: "Security", body: "We use technical records and your sign-in history to protect your account, for example when someone else tries to sign in to it." },
         { label: "Billing", body: "You pay us nothing. Clinics pay us for the app. To bill a clinic, we list which of its patients were active each month." },
@@ -67,7 +67,7 @@ export const patientPrivacy: Policy = {
       scope: "The people and companies that can reach your information.",
       rows: [
         { label: "PTs at your clinic", body: "Every PT at your clinic who has you as a patient in Landing Health can see your information. This includes a PT who treated you in the past. The PT who runs your clinic’s Landing Health account can see every patient at the clinic. Your PT can also share one item with another PT at your clinic, such as a video or your chat." },
-        { label: "A PT you report or block", body: "We do not tell a PT that you reported them. A PT you block can still see your messages, your plan, and your videos. That PT also learns that a message to you was not delivered." },
+        { label: "A PT you report or block", body: "We do not tell a PT that you reported them, and no PT can read your reports. A PT you block can still see your messages, your plan, and your videos. That PT learns that you blocked them." },
         {
           label: "Your surgeon",
           body: (
@@ -77,7 +77,7 @@ export const patientPrivacy: Policy = {
             </>
           ),
         },
-        { label: "Our staff", body: "Some of our staff can open patient information, including messages and reports, for support, repairs, and work on abuse. Our staff tools cannot open a video that you send from the phone app. A few engineers who run our storage and database could still reach the file, for example to repair the system. We keep a record each time one of our staff opens your patient record in our staff tools." },
+        { label: "Our staff", body: "Some of our staff can open patient information, including messages and reports. They do this to answer support requests, look into reports, and fix problems. Our staff tools cannot open a video that you send from the phone app. A few engineers who run our storage and database could still reach the file, for example to repair the system. We keep a record each time one of our staff opens your patient record in our staff tools." },
         { label: "Amazon Web Services", body: "AWS stores your information on servers in the United States and sends our account emails. AWS has signed a contract with us that requires AWS to protect health information." },
         { label: "Google", body: "Google hosts our email. If you email us, Google stores your message." },
         { label: "When the law requires it", body: "We share information if the law requires us to." },
@@ -89,12 +89,26 @@ export const patientPrivacy: Policy = {
       scope: "When we delete your information, and which records stay after that.",
       rows: [
         { label: "While you use the app", body: "We keep your information while your clinic uses Landing Health for your care, unless you delete your account first." },
-        { label: "If you delete your account", body: "Open Account in the app and choose Delete account. We then delete your account, videos, messages, ratings, and questionnaire answers. This usually takes several hours. Our backup copies are gone within 35 days after that." },
+        { label: "If you delete your account", body: "Open Account in the app and choose Delete account. We then delete your account, videos, messages, ratings, questionnaire answers, reports, and blocks. This usually takes several hours. Our backup copies are gone within 35 days after that." },
         { label: "If your clinic leaves Landing Health", body: "We delete your information within 30 days. Our backup copies are gone within 35 days after that." },
         { label: "Technical records", body: "We delete our own records of requests to our servers within 13 months." },
         { label: "Sign-in history", body: "AWS keeps your sign-in history for 2 years." },
         { label: "Security log", body: "AWS also logs each sign-in, and each time a video or document is sent or opened. The log includes the IP address. We keep it for at least 6 years, even if you delete your account." },
-        { label: "Other records that stay", body: "Some other records stay after we delete your account. We keep the record of who opened your information for at least 6 years. We keep proof that you, or a parent or guardian, agreed to our terms. The proof has the version and the dates, but not the parent or guardian’s name. We keep a record of the deletion. We also keep a list of the months when we billed your clinic for you. The list shows an ID number, not your name." },
+        {
+          label: "Other records that stay",
+          body: (
+            <div className="space-y-2">
+              <p>We also keep these records after we delete your account.</p>
+              <ul className="list-disc space-y-2 pl-5">
+                <li>The record of who opened your information. We keep it for at least 6 years.</li>
+                <li>Proof that you, or a parent or guardian, agreed to our terms. The proof has the version and the dates, but not the parent or guardian’s name.</li>
+                <li>A log of actions on your account, such as when you approved a surgeon, reported a message, or blocked a PT. The log has dates, ID numbers, and the reason for a report. It does not have your note or the message.</li>
+                <li>A record of the deletion.</li>
+                <li>A list of the months when we billed your clinic for you. The list shows an ID number, not your name.</li>
+              </ul>
+            </div>
+          ),
+        },
         { label: "Your clinic’s records", body: "Your clinic keeps its own medical records. Deleting your Landing Health account does not delete them." },
       ],
     },

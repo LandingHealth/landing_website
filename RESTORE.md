@@ -13,7 +13,7 @@ Do not publish until all three of these are done.
    - The app and the server refuse a patient under 13.
    - The app's name on the phone is Landing Health.
 
-   Then find out what happens to a patient's reports and blocks when the patient deletes the account, and add it to "How long we keep it" in `legal/patient-privacy.tsx`. The page does not say it yet.
+   Then read the sentences about reports, blocks, and the word check again next to the released code, because they were written before the code was finished.
 
 ## The earlier site
 

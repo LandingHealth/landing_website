@@ -28,7 +28,7 @@ export const support: Policy = {
         { label: "My video has not been sent", body: "Connect your phone to the internet and open the app. The app sends saved videos on its own. If a video shows Try again, choose it. The app deletes an unsent video if you choose Sign out. It also deletes a video that is still unsent after 14 days, the next time you open the app." },
         { label: "My message has not been sent", body: "Before a message is sent, software compares it with a simple word list. If the software finds a slur, a threat, or sexual abuse, the message is not sent. Change the words and try again." },
         { label: "How do I report a PT?", body: <>In a chat, choose Report above the PT’s message. For a comment on a video, choose Report under the comment. Then choose a reason, and add a note if you want to. Your report goes to our team, and we do not tell the PT. You can also email <PatientSupportEmail /> with the PT’s name and the date of the message.</> },
-        { label: "How do I block a PT?", body: "Choose Block in the app. New messages, reactions, and comments from that PT stop. Older messages stay, and you can undo the block. The PT can still see your messages, your plan, and your videos. If you block a PT, call your clinic about your care. In an emergency, call 911." },
+        { label: "How do I block a PT?", body: "Choose Block in the app. New messages, reactions, and comments from that PT stop. Older messages stay, and you can undo the block. The PT can still see your messages, your plan, and your videos, and learns that you blocked them. If you block a PT, call your clinic about your care. In an emergency, call 911." },
       ],
     },
     {
