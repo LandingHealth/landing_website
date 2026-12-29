@@ -1,9 +1,3 @@
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import svelteConfig from "./svelte.config.mjs";
-
-const projectRoot = path.dirname(fileURLToPath(import.meta.url));
-
 // The site loads everything from its own address, and PostHog runs through /ingest. Pages are prerendered, so the inline
 // scripts Next.js writes can carry no nonce and need 'unsafe-inline'. `next dev` also needs 'unsafe-eval'.
 const contentSecurityPolicy = [
@@ -42,38 +36,18 @@ const nextConfig = {
     return [
       { source: "/apply", destination: "/careers#apply", permanent: false },
       { source: "/schedule", destination: "https://calendly.com/landinghealth", permanent: false },
-      { source: "/revenue", destination: "/#calculator", permanent: false },
+      // Temporary, so a browser asks again if these pages come back. RESTORE.md says how to bring them back.
+      { source: "/revenue", destination: "/getting-started", permanent: false },
+      { source: "/resources/clinic-planning", destination: "/getting-started", permanent: false },
+      { source: "/resources", destination: "/product", permanent: false },
+      { source: "/resources/:article", destination: "/product", permanent: false },
       { source: "/safesock", destination: "/", permanent: false },
       { source: "/company", destination: "/", permanent: false },
-      { source: "/resources/clinic-planning", destination: "/revenue", permanent: true },
       { source: "/devices", destination: "/", permanent: true },
       { source: "/integration", destination: "/getting-started", permanent: true },
       { source: "/about", destination: "/", permanent: true },
       { source: "/team", destination: "/careers", permanent: true },
     ];
-  },
-  webpack(config) {
-    config.module.rules.push({
-      test: /\.svelte(?:\.js)?$/,
-      use: {
-        loader: "svelte-loader",
-        options: {
-          preprocess: svelteConfig.preprocess,
-          hotReload: false,
-        },
-      },
-    });
-
-    config.module.rules.push({
-      test: /node_modules\/svelte\/.*\.mjs$/,
-      resolve: { fullySpecified: false },
-    });
-
-    config.resolve.extensions.push(".svelte");
-    config.resolve.conditionNames.unshift("svelte");
-    config.resolve.alias.$lib = path.join(projectRoot, "src/lib");
-
-    return config;
   },
 };
 

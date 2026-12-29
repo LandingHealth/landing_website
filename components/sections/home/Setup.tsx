@@ -1,8 +1,8 @@
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
-import { ehrNames, focusRing, type } from "@/lib/site";
+import { focusRing, type } from "@/lib/site";
 
-const steps = ["Landing sets up your clinic", "Your clinic adds its patients", "PTs review home exercise videos"] as const;
+const steps = ["Landing sets up your clinic", "Your clinic adds its patients", "PTs assign the first exercises"] as const;
 
 // The three steps sit on one line that starts at step 1 and ends in an arrowhead at the 15 minutes figure, so the section
 // reads as a timeline with a start and an end. From lg the line runs across. Below lg the line runs down, because the step names
@@ -10,7 +10,7 @@ const steps = ["Landing sets up your clinic", "Your clinic adds its patients", "
 export default function Setup() {
   return (
     <Sheet tone="blue" round="top">
-      <SectionHeading align="left" title="Setting up your clinic." lead="Your clinic installs no software and buys no new hardware." />
+      <SectionHeading align="left" title="Setting up your clinic" lead="Your clinic installs no software and buys no new hardware." />
 
       <div data-setup-timeline className="mt-10 lg:mt-22 lg:grid lg:grid-cols-[1fr_auto]">
         <div className="relative pb-12 lg:pr-10 lg:pb-0 xl:pr-16">
@@ -52,14 +52,7 @@ export default function Setup() {
       </div>
 
       <div className="mt-12 flex flex-col gap-6 border-t border-hair pt-6 sm:flex-row sm:items-baseline sm:justify-between lg:mt-16">
-        <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-          <p className={type.lead}>Landing works alongside your clinic’s EHR</p>
-          <ul className={`${type.lead} flex flex-wrap gap-x-5 gap-y-1 font-medium`}>
-            {ehrNames.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
-        </div>
+        <p className={type.lead}>Your clinic keeps its notes, billing and scheduling in its own EHR.</p>
         <a href="/getting-started" className={`shrink-0 rounded-sm font-medium text-link underline-offset-4 hover:underline ${focusRing}`}>
           See how setup works <span aria-hidden>→</span>
         </a>

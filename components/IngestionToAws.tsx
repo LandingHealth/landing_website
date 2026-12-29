@@ -2,12 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { Video } from "@/components/ExpandableMedia";
 
 const passes = 2;
 const switchMs = 3500;
 
-export default function IngestionToAws({ video }: { video: Video }) {
+export default function IngestionToAws({ video }: { video: { src: string; poster: string } }) {
   const root = useRef<HTMLDivElement>(null);
   const player = useRef<HTMLVideoElement>(null);
   const plays = useRef(0);
