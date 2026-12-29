@@ -38,7 +38,7 @@ const parts: readonly PolicyPart[] = [
     title: "Legal terms",
     scope: "The agreement between the patient and Landing Health, Inc.",
     rows: [
-      { label: "The agreement", body: "A patient who uses the Landing app agrees to these terms with Landing Health, Inc.." },
+      { label: "The agreement", body: "A patient who uses the Landing app agrees to these terms with Landing Health, Inc." },
       { label: "Privacy", body: <>The <a href="/patient-privacy" className={proseLink}>patient privacy policy</a> explains how Landing Health handles patient information.</> },
       { label: "Warranties", body: "Landing Health provides the app “as is” and “as available”. To the extent the law allows, Landing Health gives no implied warranties and does not promise that the app will always work or be free of errors." },
       { label: "Limits on liability", body: "To the extent the law allows, Landing Health is not liable for indirect, incidental, or consequential damages. These terms do not limit any right or liability that the law does not allow a contract to limit." },
