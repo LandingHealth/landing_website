@@ -37,12 +37,6 @@ const roles: ReadonlyArray<Role> = [
     employment: "Internship",
     location: "Remote",
   },
-  {
-    title: "Computer Vision Research Assistant",
-    department: "Research",
-    employment: "Internship",
-    location: "Remote",
-  },
 ];
 
 const expectations = [
@@ -61,7 +55,7 @@ export default function CareersSection() {
           <SectionHeading
             as="h1"
             align="center"
-            title="Help build the between‑visit layer for physical therapy"
+            title="Help PTs and patients stay in touch between visits"
           />
           <div className="mt-10 flex justify-center">
             <ButtonLink href="#apply" variant="primary">Apply now</ButtonLink>
