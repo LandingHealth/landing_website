@@ -81,7 +81,7 @@ It then checks the site-wide claims once, at desktop size with reduced motion, e
 
 It then gathers every same-origin `<a href>` from all pages, drops the `#fragment`, and fetches each one once. It follows same-origin redirects. A link passes when its final status is below 400. A redirect off-site passes and is noted.
 
-For interaction beyond page load (the phone menu, the product feature menu, the application form, the flyer download), use the recipes in [features/](features/README.md). Each recipe is a short Playwright snippet run against the same port while you hold a server up with `pnpm start -p <port>`.
+For interaction beyond page load (the phone menu, the product feature menu, the application form), use the recipes in [features/](features/README.md). Each recipe is a short Playwright snippet run against the same port while you hold a server up with `pnpm start -p <port>`.
 
 ## Evidence
 

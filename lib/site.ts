@@ -5,7 +5,6 @@ export const navigation: ReadonlyArray<{ label: string; href: string }> = [
 ];
 
 export const demoHref = "https://calendly.com/landinghealth";
-export const flyerHref = "/landing-clinic-flyer.pdf";
 
 export const demo = { heading: "See how Landing would work at your clinic" } as const;
 

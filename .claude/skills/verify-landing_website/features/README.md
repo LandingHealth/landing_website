@@ -49,7 +49,7 @@ Every page shares the announcement bar, header and footer from `app/layout.tsx`.
 
 - [Home](./home.md) covers `/`, the hero, the patient and PT sections, setup, the award marquee, and the phone menu.
 - [Product](./product.md) covers `/product`, the FeatureTour sticky menu, and the PT section.
-- [Getting started](./getting-started.md) covers `/getting-started`, the three setup steps, and the flyer PDF.
+- [Getting started](./getting-started.md) covers `/getting-started` and the three setup steps.
 - [Patient pages](./patient-pages.md) covers `/patient-privacy`, `/patient-terms`, and `/support`, which the phone app opens.
 - [Security](./security.md) covers `/security` and its six topics.
 - [Careers](./careers.md) covers `/careers`, the open roles, and the application form at `#apply`.

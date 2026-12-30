@@ -4,7 +4,7 @@ This is the marketing site for Landing Health. It uses the Next.js App Router, T
 
 - Every picture of the product is a capture of the real apps with sample data, and no picture shows a patient. `lib/app-screens.ts` lists them.
 - `legal/` holds the words of the policies, the terms, and the support page, one file for each page.
-- `flyer/export.sh` prints `flyer/clinic-flyer.html` to `public/landing-clinic-flyer.pdf`.
+- `flyer/export.sh` prints `flyer/clinic-flyer.html` to `public/landing-clinic-flyer.pdf`. The site does not publish the flyer, so do not commit that file.
 - `RESTORE.md` says where the earlier site is kept and how to bring it back.
 
 ## Run locally

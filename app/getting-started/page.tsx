@@ -6,7 +6,7 @@ import CtaSheet from "@/components/ui/CtaSheet";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
 import { ptScreens } from "@/lib/app-screens";
-import { container, demoHref, flyerHref, focusRing, type } from "@/lib/site";
+import { container, demoHref, type } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Getting started | Landing",
@@ -63,11 +63,6 @@ export default function GettingStartedPage() {
 
       <Sheet round="top">
         <BlueCard title="Landing works alongside your EHR" items={alongside} />
-        <p className="mt-10 text-center">
-          <a href={flyerHref} className={`rounded-sm font-medium text-link underline-offset-4 hover:underline ${focusRing}`}>
-            Download the clinic flyer (PDF)
-          </a>
-        </p>
       </Sheet>
 
       <CtaSheet />
