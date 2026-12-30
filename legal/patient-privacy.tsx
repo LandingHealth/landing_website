@@ -72,7 +72,7 @@ export const patientPrivacy: Policy = {
           label: "Your surgeon",
           body: (
             <>
-              A surgeon sees your information only after you approve the surgeon. The surgeon can then see your injury, progress, ratings, questionnaire scores, plan changes, care documents, and what your PT writes to the surgeon about you. The surgeon cannot open your videos or your messages with your PT. If you also use the patient website, the surgeon can see more. Our company privacy policy lists{" "}
+              A surgeon sees your information only after you approve the surgeon. The surgeon can then see your injury, progress, ratings, questionnaire scores, knee measurements, how often you skipped exercises and why, plan changes, care documents, and what your PT writes to the surgeon about you. The surgeon cannot open your videos or your messages with your PT. If you also use the patient website, the surgeon can see more. Our company privacy policy lists{" "}
               <a href="/privacy#patient-data" className={proseLink}>what a surgeon can see</a>.
             </>
           ),
