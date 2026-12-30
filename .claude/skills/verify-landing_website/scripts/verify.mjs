@@ -58,7 +58,6 @@ const NO_CLOSING_ROUTES = ["/resources", "/careers"];
 const GUIDES = [
   ["Getting started", "/getting-started"],
   ["Security", "/security"],
-  ["Clinic planning", "/#calculator"],
 ];
 
 const NAVIGATION = [
@@ -67,12 +66,6 @@ const NAVIGATION = [
   ["Resources", "/resources"],
 ];
 
-// The headings in the #calculator sheet on / in page order: the sheet's h2, then the program's name in
-// RevenueCalculator.svelte. Change them together.
-const CALCULATOR_HEADINGS = [
-  "h2 How Landing adds revenue to your clinic.",
-  "h3 After discharge",
-];
 // The two-sentence lead under the home h1, with its curly apostrophes.
 const HERO_LEAD = "Patients film their home exercises on their phone. Landing measures each video for the PT’s review.";
 
@@ -360,7 +353,7 @@ async function checkLinks(urls, origin) {
 }
 
 // Site-wide claims that a per-page check cannot see: header and footer links, the /safesock, /company and /revenue
-// redirects, the home hero, the calculator on the home page, which pages end on the closing sheet, and the footer.
+// redirects, the home hero, the hidden calculator, which pages end on the closing sheet, and the footer.
 async function checkSite(browser, baseUrl) {
   const findings = [];
   const expect = (ok, message) => {
@@ -384,7 +377,7 @@ async function checkSite(browser, baseUrl) {
 
     // The home hero: it fills the first screen, its h1 reads on three lines, and it holds no radio and no input. Its
     // one control is the reveal divider, which the motion check below counts. The left column holds the h1, the lead
-    // and the two buttons, and no link to the calculator, which sits further down the page.
+    // and the two buttons, and no link to the calculator, which is hidden.
     const hero = page.locator("main [data-hero-reveal]");
     const [heroBottom, windowHeight] = await hero.evaluate((el) => [Math.round(el.closest("section").getBoundingClientRect().bottom + window.scrollY), window.innerHeight]);
     expect(heroBottom >= windowHeight, `the hero section on / ends at ${heroBottom}px in a ${windowHeight}px window, so the next section shows on the first screen`);
@@ -417,9 +410,8 @@ async function checkSite(browser, baseUrl) {
     await page.setViewportSize(VIEWPORTS.desktop.viewport);
 
     // The section right under the hero is the session sheet, found by its h2, and
-    // #calculator comes right after the review row. The last section before the closing sheet holds the Awarded by marquee.
-    // Sections nested in a section, such as the calculator's program row, do not count. The calculator mounts after load,
-    // so its headings appear once the program row's heading does.
+    // the setup section comes right after the review row. The last section before the closing sheet holds the Awarded by marquee.
+    // Sections nested in a section do not count.
     const order = await page.locator("main").evaluate((main) => {
       const sections = [...main.querySelectorAll("section")].filter((section) => !section.parentElement.closest("section"));
       const hero = sections.findIndex((section) => section.querySelector("[data-hero-reveal]"));
@@ -427,12 +419,12 @@ async function checkSite(browser, baseUrl) {
       const beforeClosing = closing > 0 ? sections[closing - 1] : null;
       return {
         afterHero: hero >= 0 && sections[hero + 1] ? sections[hero + 1].querySelector("h2")?.textContent.trim() ?? "(no h2)" : "(none)",
-        calculatorAfterReview: sections.findIndex((section) => section.id === "calculator") === sections.findIndex((section) => [...section.querySelectorAll("h2")].some((h2) => h2.textContent.trim() === "The PT’s review starts at Landing’s flags")) + 1,
+        setupAfterReview: sections.findIndex((section) => section.querySelector("[data-setup-timeline]")) === sections.findIndex((section) => [...section.querySelectorAll("h2")].some((h2) => h2.textContent.trim() === "The PT’s review starts at Landing’s flags")) + 1,
         awardsBeforeClosing: Boolean(beforeClosing && [...beforeClosing.querySelectorAll("h2")].some((h2) => h2.textContent.trim() === "Awarded by")),
       };
     });
     expect(order.afterHero === "How Landing analyzes a home exercise video.", `the section after the hero on / has the h2 ${order.afterHero}, not the session h2`);
-    expect(order.calculatorAfterReview, "#calculator on / is not the section right after the PT review row");
+    expect(order.setupAfterReview, "the setup section on / is not the section right after the PT review row");
     expect(order.awardsBeforeClosing, `the last section before [data-closing] on / holds no h2 "Awarded by"`);
 
     // The setup section is a timeline. Three numbered rings sit centered on one line that starts at the first ring and
@@ -488,35 +480,12 @@ async function checkSite(browser, baseUrl) {
       expect(timeline.sideways === 0, `${at} scrolls sideways by ${timeline.sideways}px`);
     }
     await page.setViewportSize(VIEWPORTS.desktop.viewport);
-    const calculator = page.locator("main #calculator");
-    const mounted = await calculator.locator("#stream-after-discharge").waitFor({ timeout: 10_000 }).then(
-      () => true,
-      () => false,
-    );
-    expect(mounted, "#calculator on / shows no #stream-after-discharge heading within 10s, so the calculator did not mount");
-    const headings = (await calculator.locator("h1, h2, h3, h4, h5, h6").evaluateAll((els) => els.map((el) => [el.tagName.toLowerCase(), el.textContent]))).map(
-      ([tag, text]) => `${tag} ${squash(text)}`,
-    );
-    expect(
-      headings.join(" | ") === CALCULATOR_HEADINGS.join(" | "),
-      `#calculator on / holds the headings ${JSON.stringify(headings)}, not ${JSON.stringify(CALCULATOR_HEADINGS)}`,
-    );
 
-    // The calculator has one program, so it has two sliders, patients and the program fee. The totals are their product, and
-    // raising the fee to its maximum raises both totals.
-    const sliders = calculator.locator('input[type="range"]');
-    expect((await sliders.count()) === 2, `#calculator on / holds ${await sliders.count()} slider(s), not 2`);
-    const totals = calculator.locator('[aria-live="polite"]');
-    const before = squash(await totals.textContent());
-    expect(before === "$4,000 a month, $48,000 a year", `the calculator on / opens on "${before}", not "$4,000 a month, $48,000 a year"`);
-    await sliders.nth(1).evaluate((input) => {
-      input.value = input.max;
-      input.dispatchEvent(new Event("input", { bubbles: true }));
-    });
-    const raised = "$40,000 a month, $480,000 a year";
-    await totals.filter({ hasText: raised }).waitFor({ state: "attached", timeout: 5_000 }).catch(() => {});
-    const after = squash(await totals.textContent());
-    expect(after === raised, `the calculator on / reads "${after}" once the program fee is at its maximum, not "${raised}"`);
+    // The revenue calculator is hidden for now, so / shows none of its parts. It mounted in the browser after load, so the
+    // check runs after the timeline checks above.
+    const calculatorParts = await page.locator('main #calculator, main #stream-after-discharge, main input[type="range"]').count();
+    const calculatorText = squash(await page.locator("main").textContent()).includes("How Landing adds revenue to your clinic");
+    expect(calculatorParts === 0 && !calculatorText, `/ shows the revenue calculator: ${calculatorParts} part(s) of it, and its heading is ${calculatorText ? "there" : "not there"}`);
 
     // While the header's Book a demo button is hidden, the logo and the last link's text sit the same distance from the window's edges.
     await page.locator("header div[inert]").waitFor({ state: "attached", timeout: 5_000 }).catch(() => {});
@@ -783,48 +752,6 @@ async function checkSite(browser, baseUrl) {
     await motion.close();
   }
 
-  // The totals follow a slider drag at once. A change that comes less than 100ms after the one before skips the 900ms count,
-  // so while the pointer is still down both numbers show what the slider asks for. The second slider is the program fee, 25 to
-  // 1,000. The count is off under reduced motion, so this check gets its own context with motion on.
-  const drag = await browser.newContext(VIEWPORTS.desktop);
-  try {
-    const page = await drag.newPage();
-    await page.goto(baseUrl + "/", { waitUntil: "load", timeout: 60_000 });
-    const slider = page.locator('main #calculator input[type="range"]').nth(1);
-    await slider.waitFor({ timeout: 10_000 });
-    await slider.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(1000);
-    const box = await slider.boundingBox();
-    const y = box.y + box.height / 2;
-    const [from, to] = [box.x + 10, box.x + box.width - 10];
-    await page.mouse.move(from, y);
-    await page.mouse.down();
-    await page.waitForTimeout(400);
-    // One move per 60Hz frame for one second, on a fixed schedule so a slow move does not stretch the drag.
-    const moves = 60;
-    const start = Date.now();
-    for (let i = 1; i <= moves; i++) {
-      await page.mouse.move(from + ((to - from) * i) / moves, y);
-      const wait = start + (i * 1000) / moves - Date.now();
-      if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
-    }
-    // The screen reader line holds the exact totals, month then year. The page shows the year first.
-    const shown = await page.locator("main #calculator").evaluate((sheet) => ({
-      asked: sheet.querySelector('[aria-live="polite"]').textContent.match(/\$[\d,]+/g).reverse(),
-      numbers: [...sheet.querySelectorAll("span.tabular-nums.inline-block")].map((el) => el.textContent),
-    }));
-    await page.mouse.up();
-    expect(shown.asked[1] !== "$4,000", "the fast drag of the program fee slider on / did not change the monthly total");
-    expect(
-      shown.numbers.join(" ") === shown.asked.join(" "),
-      `the calculator on / shows ${JSON.stringify(shown.numbers)} during a fast drag of the program fee slider, not the ${JSON.stringify(shown.asked)} the slider asks for before release`,
-    );
-  } catch (error) {
-    findings.push(`harness: calculator drag ${error.message.split("\n")[0]}`);
-  } finally {
-    await drag.close();
-  }
-
   // next.config.mjs sends these on every answer, pages and public files alike. A page that breaks the policy logs a console error,
   // which the page checks above report.
   for (const route of ["/", "/security", "/.well-known/security.txt"]) {
@@ -845,8 +772,8 @@ async function checkSite(browser, baseUrl) {
   const reporting = securityPage.split(`<section id="${policy.hash.slice(1) || "report"}"`)[1]?.split("</section>")[0] ?? "";
   expect(field("Contact").length === 1 && reporting.includes(`href="${field("Contact")[0]}"`), `security.txt gives Contact ${JSON.stringify(field("Contact"))}, which ${policy.pathname}${policy.hash} does not link to`);
 
-  // /safesock and /company were removed and are temporary redirects to the home page.
-  for (const route of ["/safesock", "/company"]) {
+  // /safesock and /company were removed, and /revenue led to the hidden calculator. All three are temporary redirects to the home page.
+  for (const route of ["/safesock", "/company", "/revenue"]) {
     const answer = await fetch(baseUrl + route, { redirect: "manual" }).then(
       (response) => ({ status: response.status, location: response.headers.get("location") ?? "" }),
       (error) => ({ status: error.message, location: "" }),
@@ -858,15 +785,6 @@ async function checkSite(browser, baseUrl) {
     );
   }
 
-  // /revenue is a temporary redirect to the calculator on the home page.
-  const revenue = await fetch(baseUrl + "/revenue", { redirect: "manual" }).then(
-    (response) => ({ status: response.status, location: response.headers.get("location") ?? "" }),
-    (error) => ({ status: error.message, location: "" }),
-  );
-  expect(
-    revenue.status === 307 && revenue.location.endsWith("/#calculator"),
-    `GET /revenue answered ${revenue.status} with location ${JSON.stringify(revenue.location)}, not 307 to /#calculator`,
-  );
   return findings;
 }
 
@@ -975,7 +893,7 @@ function printSummary(pages, links, site, outDir) {
   const brokenLinks = links.filter((l) => !l.ok);
   console.log(`\nlinks: ${links.length} same-origin checked, ${brokenLinks.length} broken`);
   for (const l of brokenLinks) console.log(`  ${l.status} ${l.url}${l.final !== l.url ? ` -> ${l.final}` : ""} (from ${l.from.join(", ")})`);
-  console.log(`site: ${site.length} finding(s) across header nav, footer links, the /safesock, /company and /revenue redirects, the home hero, the home calculator, the closing sheet, the /resources guide list, the footer and the careers form`);
+  console.log(`site: ${site.length} finding(s) across header nav, footer links, the /safesock, /company and /revenue redirects, the home hero, the hidden calculator, the closing sheet, the /resources guide list, the footer and the careers form`);
   for (const finding of site) console.log(`  FAIL site: ${finding.slice(0, 220)}`);
   for (const p of pages) {
     for (const n of names) {

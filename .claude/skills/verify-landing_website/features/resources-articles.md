@@ -1,10 +1,10 @@
 # Resources and articles
 
-`/resources` (title `Resources | Landing`) has the h1 "Learn how Landing works and why we build it.", three guide links (Getting started, Security, Clinic planning), and an "Articles" section grouped as Product, Research, and Company perspective. Each article lives at `/resources/<slug>` and renders through `components/Article.tsx`. Article metadata comes from `lib/resources.ts`.
+`/resources` (title `Resources | Landing`) has the h1 "Learn how Landing works and why we build it.", two guide links (Getting started, Security), and an "Articles" section grouped as Product, Research, and Company perspective. Each article lives at `/resources/<slug>` and renders through `components/Article.tsx`. Article metadata comes from `lib/resources.ts`.
 
 ## Sub-features
 
-- `res-guides` renders a list of three plain links under the h2 "Plan your clinic’s first steps." (`[data-guides]`). `Getting started` goes to `/getting-started`, `Security` to `/security`, and `Clinic planning` to `/#calculator` (the clinic-planning feature file). None of them downloads a file. Each row shows the name and an arrow with a thin rule above it. From 1024px the list fills the right half of the sheet beside the heading.
+- `res-guides` renders a list of two plain links under the h2 "Plan your clinic’s first steps." (`[data-guides]`). `Getting started` goes to `/getting-started`, and `Security` to `/security`. Neither of them downloads a file. Each row shows the name and an arrow with a thin rule above it. From 1024px the list fills the right half of the sheet beside the heading.
 - `res-groups` renders three `<section>` groups in the order Product, Research, Company perspective. Each has an eyebrow, a description, and the group's article cards. A card has a cover image, an optional status tag (`Future concept` or `In development`), the title, a description, and the published date.
 - `res-article` renders each of the six articles: `the-partnership-licklider-imagined-in-1960`, `a-sleeve-that-reads-the-bones-own-alarm`, `how-we-track-the-166-hours-of-recovery-outside-the-clinic`, `betting-on-computer-vision-in-rehabilitation`, `betting-on-ai-agents-in-healthcare`, and `recovery-world-model`. Each has a `Resources` back link, the h1, a byline linking the author's LinkedIn, the share button, a `Takeaway` aside, the body, numbered "Notes and sources", and "Related reading" cards, then the footer, with no closing sheet (see the README).
 - `res-sources` links each citation (`aria-label="Source N"`, target `#source-N`) to a numbered list entry. Each entry's `↑` link (`Back to citation N`) returns to `#cite-N`.
@@ -26,7 +26,7 @@ Preconditions:
 - `doctor: ready`.
 
 - **Load proof.** Run `node .claude/skills/verify-landing_website/scripts/verify.mjs`. Discovery picks up every article, including a newly added one. The link check confirms each card target returns 200.
-- **Guide and article counts.** The site check `Resource guides` in `verify.mjs` covers the three guide links, their order, their targets and the list layout at 1440, 1024, 390 and 320px. For the articles, with a server held on `<port>`, open `/resources` and assert that the Articles area has six cards.
+- **Guide and article counts.** The site check `Resource guides` in `verify.mjs` covers the two guide links, their order, their targets and the list layout at 1440, 1024, 390 and 320px. For the articles, with a server held on `<port>`, open `/resources` and assert that the Articles area has six cards.
 - **Share button.** Run this at desktop size.
 
   ```js
