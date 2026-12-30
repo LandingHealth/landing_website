@@ -60,6 +60,7 @@ For each route at `desktop` (1440x900, DPR 1) and `mobile` (390x844, DPR 2, touc
 | `overflow` | `documentElement.scrollWidth > clientWidth`. The finding names the five widest elements past the edge |
 | `unrevealed` | A `[data-reveal]` element still lacks `data-revealed` after the full scroll, so a visitor never sees it |
 | `retiredColors` | A color the site no longer uses shows up: `sun`, `peach`, or one from the old navy, sky and orange palette (`navy`, `sky`, `sky-soft`, `sky-hover`, `orange`, `orange-hover`, `attention`, `blue`). It fails when the `--color-*` variable is still defined, a class names it, or any element computes it as its text, background, border, outline, fill, stroke, underline or shadow color. The finding lists up to 10 elements. It reads the page's elements only, so it can't see a color inside an image or a video |
+| `payerClaims` | The page's text, title, meta tags, alt text or labels name Medicare, Medicaid, RTM, remote therapeutic monitoring, CPT, reimbursement or one of the 989xx monitoring codes. It reads closed `<details>` too. It does not read text inside pictures, videos or PDFs |
 
 It then checks the site-wide claims once, at desktop size with reduced motion, except the hero loop, which runs with motion on. Each one fails the run as a `site` finding.
 

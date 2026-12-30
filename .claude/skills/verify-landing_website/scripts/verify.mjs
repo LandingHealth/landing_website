@@ -28,6 +28,7 @@ const CHECKS = {
   overflow: (p) => (p.overflow ? [`scrollWidth ${p.overflow.scrollWidth} > clientWidth ${p.overflow.clientWidth}; widest: ${p.overflow.offenders.join(", ")}`] : []),
   unrevealed: (p) => p.unrevealed,
   retiredColors: (p) => p.retiredColors,
+  payerClaims: (p) => p.payerClaims,
 };
 
 // The headers next.config.mjs puts on a production answer. Change both together.
@@ -270,7 +271,17 @@ async function inspect(page) {
         if (prop || utility) retiredColors.push(`${describe(el)} uses ${name} ${prop ? `in ${prop}` : "in its classes"}`);
       }
     }
-    return { overflow, images, unrevealed, links, retiredColors: retiredColors.slice(0, 10) };
+    // No page may say that Medicare or a remote monitoring code pays a clinic. The check reads all text, closed details
+    // included, plus the title, the meta tags and the text that only a screen reader gets.
+    const copy = document.body.cloneNode(true);
+    for (const el of copy.querySelectorAll("script, style, noscript, template")) el.remove();
+    const spoken = [...document.querySelectorAll("[alt], [aria-label], [title]")].flatMap((el) => ["alt", "aria-label", "title"].map((name) => el.getAttribute(name) ?? ""));
+    const meta = [...document.querySelectorAll("meta[content]")].map((el) => el.content);
+    const claim = /\b(medicare|medicaid|rtm|cpt|989(75|77|79|8[0-9]))\b|remote therapeutic|reimburs/i;
+    const payerClaims = [document.title, ...meta, ...spoken, ...[...copy.querySelectorAll("*")].flatMap((el) => [...el.childNodes].filter((node) => node.nodeType === 3).map((node) => node.data))]
+      .filter((text) => claim.test(text))
+      .map((text) => `names a payer or a billing code: "${text.replace(/\s+/g, " ").trim().slice(0, 120)}"`);
+    return { overflow, images, unrevealed, links, retiredColors: retiredColors.slice(0, 10), payerClaims };
   });
 }
 
@@ -278,7 +289,7 @@ async function checkPage(browser, baseUrl, route, viewportName, outDir) {
   const context = await browser.newContext(VIEWPORTS[viewportName]);
   const page = await context.newPage();
   const origin = new URL(baseUrl).origin;
-  const result = { route, viewport: viewportName, status: 0, console: [], pageErrors: [], requests: [], images: [], overflow: null, unrevealed: [], retiredColors: [], links: [], shots: {} };
+  const result = { route, viewport: viewportName, status: 0, console: [], pageErrors: [], requests: [], images: [], overflow: null, unrevealed: [], retiredColors: [], payerClaims: [], links: [], shots: {} };
   page.on("console", (msg) => {
     if (msg.type() === "error") result.console.push(msg.text());
   });
