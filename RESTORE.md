@@ -17,14 +17,14 @@ Do not publish until all three of these are done.
 
 ## The earlier site
 
-This site was rebuilt on December 29, 2026 around exercise plans, videos, and messages. The earlier site also had the video analysis sections, six articles, and the revenue calculator. It is commit `73873c1e3`, which is in the history of `main`. The steps below use the commit, so they work in any clone.
+This site was rebuilt on December 29, 2026 around exercise plans, videos, and messages. The earlier site also had the video analysis sections, six articles, and the revenue calculator. It is commit `a6d0ce540`, which is in the history of `main`. The steps below use the commit, so they work in any clone.
 
-Do not restore an older commit, or the local branch `archive/with-video-checks-2026-12-29`. They still say that Medicare and remote monitoring codes pay a clinic, and landing_website #131 removed those claims because version 1 is cash pay. Three places in `73873c1e3` still say that a clinic bills or gets paid for monitoring: the clinic flyer, the page description in `app/layout.tsx`, and `demo` in `lib/site.ts`. Correct them before you publish that version.
+Do not restore an older commit, or the local branch `archive/with-video-checks-2026-12-29`. They still say that a clinic gets paid for monitoring, and most of them name Medicare and remote monitoring codes. landing_website #131 and #132 removed those claims because version 1 is cash pay. #132 also took the clinic flyer off the site. The flyer's source, `flyer/clinic-flyer.html` in `a6d0ce540`, still says that a clinic can bill for monitoring. Correct it before you print or publish that flyer.
 
 ### Look at the earlier site
 
 ```bash
-git worktree add --detach ../earlier-site 73873c1e3
+git worktree add --detach ../earlier-site a6d0ce540
 cd ../earlier-site
 pnpm install
 pnpm build
@@ -45,7 +45,7 @@ To remove it, go back to your checkout and run `git worktree remove --force ../e
 2. Replace every file with the earlier version. This command also deletes the files that the earlier site did not have.
 
    ```bash
-   git restore --source=73873c1e3 --staged --worktree -- .
+   git restore --source=a6d0ce540 --staged --worktree -- .
    ```
 
 3. Keep the current policies, terms, and support page. The phone app links to `/patient-privacy`, `/patient-terms`, and `/support`, so those addresses must keep working.
@@ -72,7 +72,7 @@ To remove it, go back to your checkout and run `git worktree remove --force ../e
 1. Restore the articles and the files that they use.
 
    ```bash
-   git restore --source=73873c1e3 --staged --worktree -- app/resources lib/resources.ts components/Article.tsx components/ShareLink.tsx components/ui/BackLink.tsx components/Icon.tsx public/resources
+   git restore --source=a6d0ce540 --staged --worktree -- app/resources lib/resources.ts components/Article.tsx components/ShareLink.tsx components/ui/BackLink.tsx components/Icon.tsx public/resources
    ```
 
 2. In `lib/site.ts`, add the `prose` size back to `type`. The value is `"text-base leading-[1.6] sm:text-[17px]"`.
