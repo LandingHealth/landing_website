@@ -23,12 +23,6 @@ const sources = defineSources({
       <a href="https://doi.org/10.1007/s00264-017-3481-7">Weight-bearing recommendations after operative fracture treatment-fact or fiction? Gait results with and feasibility of a dynamic, continuous pedobarography insole</a>. Int Orthop. 2017.
     </>
   ),
-  cms: (
-    <>
-      Since 2022, Medicare has let therapists bill the remote therapeutic monitoring codes. Treatment management time also needs at least one interactive communication with the patient each month. CMS.{" "}
-      <a href="https://www.federalregister.gov/documents/2021/11/19/2021-23972/medicare-program-cy-2022-payment-policies-under-the-physician-fee-schedule-and-other-changes-to-part">CY 2022 Physician Fee Schedule final rule</a>. Federal Register. 2021.
-    </>
-  ),
 });
 
 export default function RecoveryWorldModelPage() {
@@ -64,10 +58,8 @@ export default function RecoveryWorldModelPage() {
       <p>
         When the PT progresses, holds, or regresses the plan, that decision labels the slow timescale: this tissue, at this point, was ready or it wasn’t. Over time the flags should get closer to what this PT would catch, and the model should learn what healing looks like from the PT’s own calls.
       </p>
-
-      <h2>How review could be paid for</h2>
       <p>
-        Today a PT’s judgment between visits is unpaid work, or it doesn’t happen at all. Flags point the PT to the reps worth watching, instead of every minute of every video. We want that review to count as remote therapeutic monitoring time, which clinics can bill.{sources.cite("cms")}
+        Today a PT’s judgment between visits is unpaid work, or it doesn’t happen at all. Flags point the PT to the reps worth watching, instead of every minute of every video.
       </p>
       <p>
         Patients who see their PT respond to their home sessions could have more reason to keep coming, which would help the clinic keep visits it already booked. A PT who knows how each patient did between visits could spend less of each visit finding out, and could carry more patients.

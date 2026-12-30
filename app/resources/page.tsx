@@ -9,7 +9,7 @@ import { flyerHref, focusRing, type } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Resources | Landing",
   description:
-    "Guides for clinics evaluating Landing, a clinic planning page on two ways Landing adds revenue, and articles on Landing’s product, research, and perspective.",
+    "Guides for clinics evaluating Landing, a clinic planning page on how Landing adds revenue, and articles on Landing’s product, research, and perspective.",
 };
 
 const guides = [

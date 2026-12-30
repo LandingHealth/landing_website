@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { type CSSProperties, type KeyboardEvent, type PointerEvent, useCallback, useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
-import { formatDollars, typicalRtmMonth } from "@/lib/revenue";
 import { focusRing, type } from "@/lib/site";
 import { create2DRenderer, createWebGLRenderer, type RevealSource } from "./revealRenderer";
 
@@ -302,18 +301,18 @@ export default function RevealPanel() {
           <Icon name="chevronLeft" className="-ml-1 size-4 -scale-x-100" />
         </span>
       </div>
-      {/* Two lines each at every width: what the video is, then what it pays. Below sm the left tag sits in the top corner, because the two do not fit side by side on a phone. */}
+      {/* One line each at every width. Below sm the left tag sits in the top corner, because the two do not fit side by side on a phone. */}
       <p
         ref={leftTagRef}
         className={`${type.label} pointer-events-none absolute top-3 left-3 rounded-md sm:top-auto sm:bottom-3 bg-ink/80 px-2 py-1 whitespace-nowrap text-white transition-opacity duration-200 ${split < leftTagFrom ? "opacity-0" : ""}`}
       >
-        Home video today <span className="block">pays $0</span>
+        Home video today
       </p>
       <p
         ref={rightTagRef}
         className={`${type.label} pointer-events-none absolute right-3 bottom-3 rounded-md bg-ink/80 px-2 py-1 whitespace-nowrap text-white transition-opacity duration-200 ${split > rightTagUpTo ? "opacity-0" : ""}`}
       >
-        Measured and reviewed home video <span className="block">pays {formatDollars(typicalRtmMonth)} per patient each month</span>
+        Measured and reviewed home video
       </p>
     </div>
   );
