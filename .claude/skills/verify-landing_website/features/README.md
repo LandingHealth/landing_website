@@ -47,10 +47,10 @@ Every page shares the announcement bar, header and footer from `app/layout.tsx`.
 
 ## Features
 
-- [Home](./home.md) covers `/`, the hero, the `#calculator` sheet, the session section, the PT review row, setup, the award marquee, and the phone menu.
+- [Home](./home.md) covers `/`, the hero, the session section, the PT review row, setup, the award marquee, and the phone menu.
 - [Product](./product.md) covers `/product` and the FeatureTour sticky menu (`#home-exercise`, `#pt-review`, `#progress`).
 - [Getting started](./getting-started.md) covers `/getting-started` and the three setup steps.
-- [Clinic planning](./clinic-planning.md) covers the revenue calculator at `/#calculator` on the home page, and the `/revenue` and `/resources/clinic-planning` redirects to it.
+- [Clinic planning](./clinic-planning.md) covers the revenue calculator, which is hidden for now, and the `/revenue` and `/resources/clinic-planning` redirects to the home page.
 - [Resources and articles](./resources-articles.md) covers `/resources` and the six article pages.
 - [Security](./security.md) covers `/security`, its jump links, and the five topic lists.
 - [Careers](./careers.md) covers `/careers`, the open roles, and the application form at `#apply`.
@@ -60,7 +60,7 @@ Every page shares the announcement bar, header and footer from `app/layout.tsx`.
 
 ## Redirects
 
-`next.config.mjs` redirects `/apply` to `/careers#apply` (307), `/schedule` to Calendly (307), `/revenue` to `/#calculator` (307), `/safesock` and `/company` to `/` (307), and, permanently (308), `/resources/clinic-planning` to `/revenue`, `/devices` and `/about` to `/`, `/integration` to `/getting-started`, and `/team` to `/careers`. `verify.mjs` checks only links that pages render. After you touch the redirects, run `curl -sI http://127.0.0.1:<port>/about` for each one and read the status and `location` header.
+`next.config.mjs` redirects `/apply` to `/careers#apply` (307), `/schedule` to Calendly (307), `/revenue`, `/safesock` and `/company` to `/` (307), and, permanently (308), `/resources/clinic-planning` to `/revenue`, `/devices` and `/about` to `/`, `/integration` to `/getting-started`, and `/team` to `/careers`. `verify.mjs` checks only links that pages render. After you touch the redirects, run `curl -sI http://127.0.0.1:<port>/about` for each one and read the status and `location` header.
 
 ## Scripts
 

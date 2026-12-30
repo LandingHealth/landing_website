@@ -9,13 +9,12 @@ import { focusRing, type } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Resources | Landing",
   description:
-    "Guides for clinics evaluating Landing, a clinic planning page on how Landing adds revenue, and articles on Landing’s product, research, and perspective.",
+    "Guides for clinics evaluating Landing and articles on Landing’s product, research, and perspective.",
 };
 
 const guides = [
   { title: "Getting started", href: "/getting-started" },
   { title: "Security", href: "/security" },
-  { title: "Clinic planning", href: "/#calculator" },
 ] as const;
 
 export default function ResourcesPage() {

@@ -42,7 +42,7 @@ const nextConfig = {
     return [
       { source: "/apply", destination: "/careers#apply", permanent: false },
       { source: "/schedule", destination: "https://calendly.com/landinghealth", permanent: false },
-      { source: "/revenue", destination: "/#calculator", permanent: false },
+      { source: "/revenue", destination: "/", permanent: false },
       { source: "/safesock", destination: "/", permanent: false },
       { source: "/company", destination: "/", permanent: false },
       { source: "/resources/clinic-planning", destination: "/revenue", permanent: true },

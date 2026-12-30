@@ -1,4 +1,3 @@
-import RevenueCalculator from "@/components/RevenueCalculator";
 import Awards from "@/components/sections/home/Awards";
 import HeroReveal from "@/components/sections/home/HeroReveal";
 import Setup from "@/components/sections/home/Setup";
@@ -68,18 +67,6 @@ export default function Home() {
           <div className="lg:col-span-3">
             <DemoClip name="exerciseReview" />
           </div>
-        </div>
-      </Sheet>
-
-      {/* White under the white review sheet, so this sheet has no rounded top to show. */}
-      <Sheet id="calculator" tone="white">
-        <SectionHeading
-          align="center"
-          title="How Landing adds revenue to your clinic."
-          lead="Your clinic gets paid for a monthly program after discharge."
-        />
-        <div className="mt-12 lg:mt-16">
-          <RevenueCalculator />
         </div>
       </Sheet>
 
