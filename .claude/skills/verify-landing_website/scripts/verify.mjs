@@ -28,6 +28,7 @@ const CHECKS = {
   overflow: (p) => (p.overflow ? [`scrollWidth ${p.overflow.scrollWidth} > clientWidth ${p.overflow.clientWidth}; widest: ${p.overflow.offenders.join(", ")}`] : []),
   unrevealed: (p) => p.unrevealed,
   retiredColors: (p) => p.retiredColors,
+  payerClaims: (p) => p.payerClaims,
 };
 
 // /product prints these as they stand in lib/reading.ts: the body surface figure, then the two figures under it. Change both together.
@@ -67,19 +68,14 @@ const NAVIGATION = [
   ["Resources", "/resources"],
 ];
 
-// The headings in the #calculator sheet on / in page order: the sheet's h2, the stream names in RevenueCalculator.svelte, then
-// the rate groups from rtmCodeGroups in lib/revenue.ts. Change them together.
+// The headings in the #calculator sheet on / in page order: the sheet's h2, then the program's name in
+// RevenueCalculator.svelte. Change them together.
 const CALCULATOR_HEADINGS = [
   "h2 How Landing adds revenue to your clinic.",
-  "h3 In recovery",
   "h3 After discharge",
-  "h3 Home monitoring",
-  "h4 Setup",
-  "h4 Device supply",
-  "h4 Treatment management",
 ];
 // The two-sentence lead under the home h1, with its curly apostrophes.
-const HERO_LEAD = "Patients film their home exercises on their phone. Landing measures each video, and Medicare pays your clinic each month for the PT’s review.";
+const HERO_LEAD = "Patients film their home exercises on their phone. Landing measures each video for the PT’s review.";
 
 // Made-up answers for the /careers form, keyed by field name.
 const APPLICATION = {
@@ -285,7 +281,17 @@ async function inspect(page) {
         if (prop || utility) retiredColors.push(`${describe(el)} uses ${name} ${prop ? `in ${prop}` : "in its classes"}`);
       }
     }
-    return { overflow, images, unrevealed, links, retiredColors: retiredColors.slice(0, 10) };
+    // No page may say that Medicare or a remote monitoring code pays a clinic. The check reads all text, closed details
+    // included, plus the title, the meta tags and the text that only a screen reader gets.
+    const copy = document.body.cloneNode(true);
+    for (const el of copy.querySelectorAll("script, style, noscript, template")) el.remove();
+    const spoken = [...document.querySelectorAll("[alt], [aria-label], [title]")].flatMap((el) => ["alt", "aria-label", "title"].map((name) => el.getAttribute(name) ?? ""));
+    const meta = [...document.querySelectorAll("meta[content]")].map((el) => el.content);
+    const claim = /\b(medicare|medicaid|rtm|cpt|989(75|77|79|8[0-9]))\b|remote therapeutic|reimburs/i;
+    const payerClaims = [document.title, ...meta, ...spoken, ...[...copy.querySelectorAll("*")].flatMap((el) => [...el.childNodes].filter((node) => node.nodeType === 3).map((node) => node.data))]
+      .filter((text) => claim.test(text))
+      .map((text) => `names a payer or a billing code: "${text.replace(/\s+/g, " ").trim().slice(0, 120)}"`);
+    return { overflow, images, unrevealed, links, retiredColors: retiredColors.slice(0, 10), payerClaims };
   });
 }
 
@@ -293,7 +299,7 @@ async function checkPage(browser, baseUrl, route, viewportName, outDir) {
   const context = await browser.newContext(VIEWPORTS[viewportName]);
   const page = await context.newPage();
   const origin = new URL(baseUrl).origin;
-  const result = { route, viewport: viewportName, status: 0, console: [], pageErrors: [], requests: [], images: [], overflow: null, unrevealed: [], retiredColors: [], links: [], shots: {} };
+  const result = { route, viewport: viewportName, status: 0, console: [], pageErrors: [], requests: [], images: [], overflow: null, unrevealed: [], retiredColors: [], payerClaims: [], links: [], shots: {} };
   page.on("console", (msg) => {
     if (msg.type() === "error") result.console.push(msg.text());
   });
@@ -413,8 +419,8 @@ async function checkSite(browser, baseUrl) {
 
     // The section right under the hero is the session sheet, found by its h2, and
     // #calculator comes right after the review row. The last section before the closing sheet holds the Awarded by marquee.
-    // Sections nested in a section, such as the calculator's stream rows, do not count. The calculator mounts after load,
-    // so its headings appear once the first stream heading does.
+    // Sections nested in a section, such as the calculator's program row, do not count. The calculator mounts after load,
+    // so its headings appear once the program row's heading does.
     const order = await page.locator("main").evaluate((main) => {
       const sections = [...main.querySelectorAll("section")].filter((section) => !section.parentElement.closest("section"));
       const hero = sections.findIndex((section) => section.querySelector("[data-hero-reveal]"));
@@ -484,11 +490,11 @@ async function checkSite(browser, baseUrl) {
     }
     await page.setViewportSize(VIEWPORTS.desktop.viewport);
     const calculator = page.locator("main #calculator");
-    const mounted = await calculator.locator("#stream-recovery").waitFor({ timeout: 10_000 }).then(
+    const mounted = await calculator.locator("#stream-after-discharge").waitFor({ timeout: 10_000 }).then(
       () => true,
       () => false,
     );
-    expect(mounted, "#calculator on / shows no #stream-recovery heading within 10s, so the calculator did not mount");
+    expect(mounted, "#calculator on / shows no #stream-after-discharge heading within 10s, so the calculator did not mount");
     const headings = (await calculator.locator("h1, h2, h3, h4, h5, h6").evaluateAll((els) => els.map((el) => [el.tagName.toLowerCase(), el.textContent]))).map(
       ([tag, text]) => `${tag} ${squash(text)}`,
     );
@@ -497,22 +503,21 @@ async function checkSite(browser, baseUrl) {
       `#calculator on / holds the headings ${JSON.stringify(headings)}, not ${JSON.stringify(CALCULATOR_HEADINGS)}`,
     );
 
-    // The share bar has one span per stream, and a span's width follows its stream's share of the monthly total. The fourth
-    // slider is the program fee, so raising it to its maximum widens the After discharge span.
-    const shareWidths = () =>
-      calculator.locator("[data-share]").evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width)));
-    const sharesBefore = await shareWidths();
-    expect(sharesBefore.length === 3, `#calculator on / holds ${sharesBefore.length} share bar span(s), not 3`);
-    await calculator.locator('input[type="range"]').nth(3).evaluate((input) => {
+    // The calculator has one program, so it has two sliders, patients and the program fee. The totals are their product, and
+    // raising the fee to its maximum raises both totals.
+    const sliders = calculator.locator('input[type="range"]');
+    expect((await sliders.count()) === 2, `#calculator on / holds ${await sliders.count()} slider(s), not 2`);
+    const totals = calculator.locator('[aria-live="polite"]');
+    const before = squash(await totals.textContent());
+    expect(before === "$4,000 a month, $48,000 a year", `the calculator on / opens on "${before}", not "$4,000 a month, $48,000 a year"`);
+    await sliders.nth(1).evaluate((input) => {
       input.value = input.max;
       input.dispatchEvent(new Event("input", { bubbles: true }));
     });
-    await page.waitForFunction((before) => document.querySelector('[data-share="after-discharge"]')?.getBoundingClientRect().width > before, sharesBefore[1] ?? 0, { timeout: 5_000 }).catch(() => {});
-    const sharesAfter = await shareWidths();
-    expect(
-      sharesAfter[1] > sharesBefore[1],
-      `the After discharge span on / is ${sharesAfter[1]}px wide once the program fee is at its maximum, not wider than ${sharesBefore[1]}px`,
-    );
+    const raised = "$40,000 a month, $480,000 a year";
+    await totals.filter({ hasText: raised }).waitFor({ state: "attached", timeout: 5_000 }).catch(() => {});
+    const after = squash(await totals.textContent());
+    expect(after === raised, `the calculator on / reads "${after}" once the program fee is at its maximum, not "${raised}"`);
 
     // While the header's Book a demo button is hidden, the logo and the last link's text sit the same distance from the window's edges.
     await page.locator("header div[inert]").waitFor({ state: "attached", timeout: 5_000 }).catch(() => {});
@@ -779,10 +784,9 @@ async function checkSite(browser, baseUrl) {
     await motion.close();
   }
 
-  // The share bar follows a slider drag at once. A change that comes less than 100ms after the one before skips the span's
-  // 300ms transition, so while the pointer is still down the In recovery span shows the share the slider asks for. The
-  // second slider is the In recovery reimbursement, 0 to 300, so a drag from end to end takes that share from 0% to 60%.
-  // The transition is off under reduced motion, so this check gets its own context with motion on.
+  // The totals follow a slider drag at once. A change that comes less than 100ms after the one before skips the 900ms count,
+  // so while the pointer is still down both numbers show what the slider asks for. The second slider is the program fee, 25 to
+  // 1,000. The count is off under reduced motion, so this check gets its own context with motion on.
   const drag = await browser.newContext(VIEWPORTS.desktop);
   try {
     const page = await drag.newPage();
@@ -805,19 +809,19 @@ async function checkSite(browser, baseUrl) {
       const wait = start + (i * 1000) / moves - Date.now();
       if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
     }
-    const share = await page.locator('main #calculator [data-share="recovery"]').evaluate((span) => ({
-      asked: Number(/(\d+)% of monthly revenue/.exec(span.querySelector(".sr-only")?.textContent ?? "")?.[1] ?? NaN) / 100,
-      shown: span.getBoundingClientRect().width / span.parentElement.getBoundingClientRect().width,
+    // The screen reader line holds the exact totals, month then year. The page shows the year first.
+    const shown = await page.locator("main #calculator").evaluate((sheet) => ({
+      asked: sheet.querySelector('[aria-live="polite"]').textContent.match(/\$[\d,]+/g).reverse(),
+      numbers: [...sheet.querySelectorAll("span.tabular-nums.inline-block")].map((el) => el.textContent),
     }));
     await page.mouse.up();
-    // The asked share is the span's whole percent from its screen reader line, so a span that follows the drag sits within
-    // half a point of it.
+    expect(shown.asked[1] !== "$4,000", "the fast drag of the program fee slider on / did not change the monthly total");
     expect(
-      Math.abs(share.shown - share.asked) <= 0.01,
-      `the In recovery span on / shows a share of ${share.shown.toFixed(3)} during a fast drag of its reimbursement slider, not within 0.01 of the ${share.asked} the slider asks for before release`,
+      shown.numbers.join(" ") === shown.asked.join(" "),
+      `the calculator on / shows ${JSON.stringify(shown.numbers)} during a fast drag of the program fee slider, not the ${JSON.stringify(shown.asked)} the slider asks for before release`,
     );
   } catch (error) {
-    findings.push(`harness: share bar drag ${error.message.split("\n")[0]}`);
+    findings.push(`harness: calculator drag ${error.message.split("\n")[0]}`);
   } finally {
     await drag.close();
   }
