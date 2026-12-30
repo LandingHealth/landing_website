@@ -53,13 +53,12 @@ const SECURITY_HEADERS = {
 const CLOSING_ROUTES = ["/", "/product", "/getting-started"];
 const NO_CLOSING_ROUTES = ["/resources", "/careers"];
 
-// The guide links on /resources in page order: each link's name, then its href. The last one downloads. Change them with
+// The guide links on /resources in page order: each link's name, then its href. None downloads. Change them with
 // `guides` in app/resources/page.tsx.
 const GUIDES = [
   ["Getting started", "/getting-started"],
   ["Security", "/security"],
   ["Clinic planning", "/#calculator"],
-  ["Clinic flyer (PDF)", "/landing-clinic-flyer.pdf"],
 ];
 
 const NAVIGATION = [
@@ -631,7 +630,7 @@ async function checkSite(browser, baseUrl) {
       await page.setViewportSize(VIEWPORTS.desktop.viewport);
     }
 
-    // The guides on /resources are a list of four plain links, not cards. A 1px rule sits above each row and under the last.
+    // The guides on /resources are a list of three plain links, not cards. A 1px rule sits above each row and under the last.
     // From 1024px the list fills the right half of the sheet beside the heading. Below 1024px the list sits under the heading.
     await page.goto(baseUrl + "/resources", { waitUntil: "load", timeout: 60_000 });
     for (const width of [1440, 1024, 390, 320]) {
@@ -682,7 +681,7 @@ async function checkSite(browser, baseUrl) {
       const wanted = GUIDES.map(([name, href]) => `${name} ${href}`).join(", ");
       expect(read === wanted, `the guide links on ${where} read ${read}, not ${wanted}`);
       const downloads = links.filter((link) => link.download).map((link) => link.href).join(", ");
-      expect(downloads === GUIDES.at(-1)[1], `the guide links on ${where} that download are ${downloads || "none"}, not ${GUIDES.at(-1)[1]}`);
+      expect(downloads === "", `the guide links on ${where} that download are ${downloads}, not none`);
       const near = (a, b) => Math.abs(a - b) <= 1;
       for (const [index, link] of links.entries()) {
         const row = `guide row ${index + 1} on ${where}`;
