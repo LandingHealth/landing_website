@@ -5,7 +5,7 @@ export const patientPrivacy: Policy = {
   title: "Patient privacy policy",
   description: "What the Landing Health phone app collects from patients, who can see it, how long we keep it, and how to delete it.",
   lead: "This policy covers the Landing Health phone app. The app is for patients who have an invitation from their physical therapy clinic or surgeon. In this policy, “we” means Landing Health, Inc., “you” means the patient, and “PT” means physical therapist.",
-  meta: "Updated December 29, 2026",
+  meta: "Effective December 30, 2026",
   parts: [
     {
       id: "app",
@@ -38,7 +38,7 @@ export const patientPrivacy: Policy = {
         { label: "What your care team adds", body: "Documents, notes about your care, and body scans. A body scan is a set of body measurements, such as your weight, body fat, and posture. Your PT takes the scan at the clinic. The app does not take it." },
         { label: "Messages and notes", body: "Messages between you and your PT, and the notes you write about a session or an exercise. We record which messages and comments from your PT you have read." },
         { label: "Reports and blocks", body: "If you report a PT’s message or comment, we keep the report, the reason you choose, and any note you add. If you block a PT, we keep a record of the block." },
-        { label: "Your agreement to our terms", body: "Before you use the app, we check whether you are 18 or older, 13 to 17, or under 13. We use the date of birth from your clinic, or we ask you. We keep a record of who agreed to our terms, which version they agreed to, and when. If you are under 18, the record holds the full name of the parent or guardian who agreed. It also says whether that person is your parent or your legal guardian." },
+        { label: "Your agreement to our terms", body: "Before you use the app, we check whether you are 18 or older, 13 to 17, or under 13. We use the date of birth from your clinic, or we ask you. In some states, the app also asks your iPhone for your age range. We do not store or share that age range. We keep a record of who agreed to our terms, which version they agreed to, and when. If you are under 18, the record holds the full name of the parent or guardian who agreed. It also says whether that person is your parent or your legal guardian." },
         { label: "Technical records", body: "When your phone contacts our servers, we record the time, your account ID, your IP address, and what the app asked for. An IP address is the number that identifies an internet connection." },
         { label: "Sign-in history", body: "Each time you sign in, we record the time, your IP address, the kind of device, and the city and country of your internet connection." },
         { label: "What stays on your phone", body: "A video that has not been sent yet stays on your phone. If you choose Sign out, the app deletes it. If the video is still there after 14 days, the app deletes it the next time you open the app." },
@@ -58,7 +58,7 @@ export const patientPrivacy: Policy = {
         { label: "Support and repairs", body: "We use your information to answer your support requests and to fix problems." },
         { label: "Security", body: "We use technical records and your sign-in history to protect your account, for example when someone else tries to sign in to it." },
         { label: "Billing", body: "You pay us nothing. Clinics pay us for the app. To bill a clinic, we list which of its patients were active each month." },
-        { label: "No ads and no sale", body: "We do not sell your information, show ads, or track you across other companies’ apps and websites." },
+        { label: "No ads and no sale", body: "We do not sell your information or show ads. Neither we nor any other company tracks you across other companies’ apps and websites when you use the app." },
       ],
     },
     {
