@@ -4,7 +4,7 @@ import { ArticleCard } from "@/components/Article";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
 import { resources } from "@/lib/resources";
-import { flyerHref, focusRing, type } from "@/lib/site";
+import { focusRing, type } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Resources | Landing",
@@ -16,7 +16,6 @@ const guides = [
   { title: "Getting started", href: "/getting-started" },
   { title: "Security", href: "/security" },
   { title: "Clinic planning", href: "/#calculator" },
-  { title: "Clinic flyer (PDF)", href: flyerHref, download: true },
 ] as const;
 
 export default function ResourcesPage() {
@@ -37,12 +36,10 @@ export default function ResourcesPage() {
             <li key={guide.title} className="border-t border-hair">
               <Link
                 href={guide.href}
-                download={"download" in guide ? true : undefined}
-                prefetch={"download" in guide ? false : undefined}
                 className={`${type.h3} group flex items-center justify-between gap-4 py-4 sm:py-5 ${focusRing}`}
               >
                 <span className="underline-offset-4 group-hover:underline">{guide.title}</span>
-                <span aria-hidden>{"download" in guide ? "↓" : "→"}</span>
+                <span aria-hidden>→</span>
               </Link>
             </li>
           ))}
