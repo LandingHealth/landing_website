@@ -91,10 +91,14 @@ const patientData: Part = {
       ),
     },
     {
-      label: "Not yet published",
+      label: "Patient app",
       body: (
         <>
-          Landing has not yet published a patient privacy notice. Schedule 1 of the Business Associate Agreement Landing signs with your clinic lists the service providers that handle patient data for Landing. For what happens to your clinic’s data after your clinic leaves Landing, see{" "}
+          The{" "}
+          <a href="/patient-privacy" className={proseLink}>
+            patient privacy policy
+          </a>{" "}
+          covers the app that patients use. Schedule 1 of the Business Associate Agreement Landing signs with your clinic lists the service providers that handle patient data for Landing. For what happens to your clinic’s data after your clinic leaves Landing, see{" "}
           <a href="/security#retention" className={proseLink}>
             Retention and deletion
           </a>{" "}

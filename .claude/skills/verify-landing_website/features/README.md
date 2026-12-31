@@ -56,6 +56,7 @@ Every page shares the announcement bar, header and footer from `app/layout.tsx`.
 - [Careers](./careers.md) covers `/careers`, the open roles, and the application form at `#apply`.
 - [Privacy](./privacy.md) covers `/privacy` and its three jump links.
 - [Text message terms](./terms.md) covers `/terms` and its three jump links.
+- [Patient app pages](./patient-app.md) covers `/patient-privacy`, `/patient-terms` and `/support`, which the patient phone app and its App Store listing open.
 - [Referral](./referral.md) covers `/referral`.
 
 ## Redirects
