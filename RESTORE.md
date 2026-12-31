@@ -39,7 +39,7 @@ To remove it, go back to your checkout and run `git worktree remove --force ../e
    git restore --source=origin/main --staged --worktree -- legal app/patient-privacy app/patient-terms app/support app/privacy app/terms components/sections/trust components/Header.tsx components/AnnouncementBar.tsx instrumentation-client.ts
    ```
 
-4. In `lib/site.ts`, add Support and Patient Privacy to `footerLinks`. Then copy `patientSupportEmail`, `patientSupportPhone`, `patientPages` and `isPatientPage` from `lib/site.ts` on `origin/main`, because the pages from step 3 use them.
+4. In `lib/site.ts`, add Support and Patient Privacy to `footerLinks`. Then copy `patientSupportEmail`, `patientSupportPhone`, `patientPages`, `isPatientPage` and `isUntrackedPage` from `lib/site.ts` on `origin/main`, because the pages from step 3 use them.
 
 5. Read the policies again. They describe the current apps, and the earlier pages describe more of the product.
 

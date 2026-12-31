@@ -28,7 +28,7 @@ const website: PolicyPart = {
             A visitor’s browser sends the analytics data to <code className={`${type.small} font-mono`}>/ingest</code> on this website’s own address, and the website passes the data to PostHog’s US servers. PostHog keeps an anonymous identifier in a cookie and in local storage in the visitor’s browser to tell repeat visits apart. This website does not send PostHog a visitor’s name or email.
           </p>
           <p>
-            PostHog does not start when a patient opens the <a href="/patient-privacy" className={proseLink}>patient privacy policy</a>, the <a href="/patient-terms" className={proseLink}>patient terms</a>, or the <a href="/support" className={proseLink}>support page</a> from the Landing Health phone app.
+            PostHog does not start when a patient opens the <a href="/patient-privacy" className={proseLink}>patient privacy policy</a>, the <a href="/patient-terms" className={proseLink}>patient terms</a>, the <a href="/support" className={proseLink}>support page</a>, or this policy from the Landing Health phone app.
           </p>
         </div>
       ),

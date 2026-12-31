@@ -10,12 +10,11 @@ export const patientTerms: Policy = {
     {
       id: "app",
       title: "Who can use the app",
-      scope: "What the app is for, who can use it, and our rule against abuse.",
+      scope: "What the app is for, and who can use it.",
       rows: [
         { label: "What the app does", body: "The app shows the exercise plan from your PT, sends your exercise videos to your PT, and lets the two of you write to each other." },
         { label: "Who can use it", body: "The app is only for patients who have an invitation from their clinic or surgeon. It is not a do-it-yourself exercise program." },
         { label: "Age", body: "Children under 13 may not use the app. If you are 13 to 17, a parent or legal guardian must agree to these terms for you before you can use it." },
-        { label: "No abuse", body: "Do not send messages or videos that are abusive, threatening, sexual, or against the law. We may close the account of anyone who does this, including a PT." },
       ],
     },
     {
@@ -33,10 +32,11 @@ export const patientTerms: Policy = {
     {
       id: "account",
       title: "Using the app",
-      scope: "Your account, your videos, how to report or block a PT, and cost.",
+      scope: "Your account, your videos, our rule against abuse, how to report or block a PT, and cost.",
       rows: [
         { label: "Your account", body: "Keep your password private, and use the app only for your own care." },
         { label: "Videos", body: "Record only the exercises in your plan. Do not record other people without their permission." },
+        { label: "No abuse", body: "We have no tolerance for abusive or objectionable content. Do not send messages or videos that are abusive, threatening, sexual, or against the law. We act on each report within 24 hours. We take down a PT’s message or comment that breaks this rule and end the access of a PT who sends it. We can also close the account of a patient who sends such content." },
         { label: "Reporting a PT", body: <>You can report a chat message or a video comment from a PT. Choose Report on the message or comment, choose a reason, and add a note if you want to. Your report goes to our team, and we do not tell the PT. You can also email <PatientSupportEmail />.</> },
         { label: "Blocking a PT", body: "You can block a PT in the app, and you can undo the block. New messages, reactions, and comments from that PT stop. Older messages stay, and you can still open them. The PT can still see your messages, your plan, and your videos, and learns that you blocked them. If you block a PT, call your clinic about your care. In an emergency, call 911." },
         { label: "Word check", body: "Before a message or a video comment is sent, software compares it with a simple word list. If the software finds an insult, a slur, a threat, or sexual abuse, the message or comment is not sent. The person who wrote it can change the words and try again." },

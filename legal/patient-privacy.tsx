@@ -35,13 +35,13 @@ export const patientPrivacy: Policy = {
         { label: "Exercise videos", body: "The videos you record in the app. The app does not record sound." },
         { label: "Your plan and sessions", body: "Your injury, your exercise plan, and the time you start and finish each session. For each exercise, the sets, repetitions, time, and weight that you enter, or the reason you skipped it." },
         { label: "Your answers about your health", body: "Your ratings for pain, soreness, and difficulty. Your answers to health questionnaires, which can ask about pain and disability." },
-        { label: "What your care team adds", body: "Documents, notes about your care, and body scans. A body scan is a set of body measurements, such as your weight, body fat, and posture. Your PT takes the scan at the clinic. The app does not take it." },
+        { label: "What your care team adds", body: "Documents, notes about your care, and body scans. A body scan is a set of body measurements, such as your weight, body fat, and posture. Your PT takes the scan at the clinic. The app does not take it. Your PT can also log a call with you, with the date, the length, and a note. We record when your PT reviews your videos and about how long each review takes." },
         { label: "Messages and notes", body: "Messages between you and your PT, and the notes you write about a session or an exercise. We record which messages and comments from your PT you have read." },
         { label: "Reports and blocks", body: "If you report a PT’s message or comment, we keep the report, the reason you choose, and any note you add. If you block a PT, we keep a record of the block." },
         { label: "Your agreement to our terms", body: "Before you use the app, we check whether you are 18 or older, 13 to 17, or under 13. We use the date of birth from your clinic, or we ask you. Where the law requires it, the app also asks your iPhone for your age range and uses it only to apply these age rules. We do not store the age range, and we do not share it except as the law requires. We keep a record of who agreed to our terms, which version they agreed to, and when. If you are under 18, the record holds the full name of the parent or guardian who agreed. It also says whether that person is your parent or your legal guardian." },
         { label: "Technical records", body: "When your phone contacts our servers, we record the time, your account ID, your IP address, the country of your internet connection, the kind of app or browser and device, and what the app asked for. An IP address is the number that identifies an internet connection." },
         { label: "Sign-in history", body: "Each time you sign in, we record the time, your IP address, the kind of device, and the city and country of your internet connection." },
-        { label: "What stays on your phone", body: "A video that has not been sent yet stays on your phone. If you choose Sign out, the app deletes it. If the video is still there after 14 days, the app deletes it the next time you open the app." },
+        { label: "What stays on your phone", body: "A video that has not been sent yet stays on your phone. If you choose Sign out, the app deletes it. If the video is still there after 14 days, the app deletes it the next time you open the app. If you answer “Under 13”, your phone keeps that answer, so the app stays closed. If you choose Sign out, the app deletes the answer." },
         { label: "Your phone’s permissions", body: "The app asks to use your camera. It does not ask for your microphone, your contacts, your photos, or your phone’s location." },
       ],
     },
@@ -50,14 +50,14 @@ export const patientPrivacy: Policy = {
       title: "How we use it",
       scope: "What we do with your information, and what we do not do with it.",
       rows: [
-        { label: "Your care", body: "We use your information to show your exercise plan, send your videos and messages to your PT, and show your progress to you and your PT." },
+        { label: "Your care", body: "We use your information to show your exercise plan, send your videos and messages to your PT, and show your progress to you and your PT. We use your time zone to know what day it is for you, so your sessions and questionnaires are due on the right day." },
         { label: "Videos from the phone app", body: "We send your video to your PT. No software checks how you move in it, and our staff do not review it. We do not use it to train artificial intelligence (AI) or any other software." },
         { label: "Virus scan and playback", body: "Amazon Web Services (AWS), the company that runs our servers, scans every video for viruses. AWS also makes a copy that plays on phones and computers, and saves one still picture from the video as a preview. These steps do not check how you exercise." },
         { label: "Word check", body: "Before a message or a video comment is sent, software compares it with a simple word list. If the software finds an insult, a slur, a threat, or sexual abuse, the message or comment is not sent. The word list is not AI." },
         { label: "Reports", body: "When you report a PT’s message or comment, our team gets an alert and uses the report to look into the problem." },
         { label: "Support and repairs", body: "We use your information to answer your support requests and to fix problems." },
         { label: "Security", body: "We use technical records and your sign-in history to protect your account, for example when someone else tries to sign in to it." },
-        { label: "Billing", body: "You pay us nothing. Clinics pay us for the app. To bill a clinic, we list which of its patients were active each month." },
+        { label: "Billing", body: "You pay us nothing. Clinics pay us for the app. To bill a clinic, we list which of its patients were active each month. We also estimate what your clinic could bill for remote care each month, based on the days you finish a session. The person who runs your clinic’s Landing Health account sees the estimate in total and for each PT, without patient names." },
         { label: "No ads and no sale", body: "We do not sell your information or show ads. Neither we nor any other company uses information from the app to track you across other companies’ apps and websites for advertising." },
       ],
     },
@@ -78,8 +78,8 @@ export const patientPrivacy: Policy = {
           ),
         },
         { label: "Our staff", body: "Some of our staff can open patient information, including messages and reports. They do this to answer support requests, look into reports, and fix problems. Our staff tools cannot open a video that you send from the phone app. A few engineers who run our storage and database could still reach the file, for example to repair the system. We keep a record each time one of our staff opens your patient record in our staff tools." },
-        { label: "Amazon Web Services", body: "AWS stores your information on servers in the United States and sends our account emails. AWS has signed a contract with us that requires AWS to protect health information." },
-        { label: "Google", body: "Google hosts our email. If you email us, Google stores your message." },
+        { label: "Amazon Web Services", body: "AWS stores your information on servers in the United States and sends our account emails. AWS has signed a contract with us that requires AWS to protect health information. AWS gives your information the same or equal protection as this policy describes." },
+        { label: "Google", body: "Google hosts our email. The app does not send your information to Google. If you email us, Google stores your message, so leave out details about your health. If a security check finds a problem with one of your files, our team gets an email alert. The alert can show ID numbers for you and the file, and what the check found, but not your name." },
         { label: "When the law requires it", body: "We share information if the law requires us to." },
       ],
     },
@@ -106,6 +106,9 @@ export const patientPrivacy: Policy = {
                 <li>A record of each time we gave your information to someone outside your care, if that happened.</li>
                 <li>A record of the deletion.</li>
                 <li>A list of the months when we billed your clinic for you. The list shows an ID number, not your name.</li>
+                <li>Text and files about you outside your own record that our staff or a PT added, such as a staff note, a task, or a support ticket. The text and files stay until a person removes them.</li>
+                <li>An email that you sent us, or a security alert about one of your files. These emails stay in our mailbox at Google until we delete them.</li>
+                <li>Your email address, usually for a few minutes and at most for about a day after the deletion, so we can send the email that confirms the deletion.</li>
               </ul>
             </div>
           ),

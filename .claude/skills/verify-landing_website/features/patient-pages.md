@@ -7,7 +7,7 @@
 - `patient-privacy` has the h1 "Patient privacy policy", a date, seven jump links and 48 rows.
 - `patient-terms` has the h1 "Patient terms of use", a date, four jump links and 23 rows.
 - `support` has the h1 "Patient support", three jump links and 13 rows.
-- `patient-no-analytics` is `instrumentation-client.ts`, which does not start PostHog when one of the three pages is the first page loaded.
+- `patient-no-analytics` is `instrumentation-client.ts`, which does not start PostHog when one of the three pages, or `/privacy`, is the first page loaded. The list is `isUntrackedPage` in `lib/site.ts`.
 - `patient-no-offers` is `patientPages` in `lib/site.ts`. The three pages show no announcement bar and no `Book a demo` button. The phone menu's `Contact` button and every address in the text use `patientSupportEmail`.
 
 ## How to get to it (user POV)

@@ -1,13 +1,14 @@
 # Privacy
 
-`/privacy` (title `Privacy policy | Landing`) is a long static policy with the h1 "Privacy policy" and the line "Updated December 29, 2026". It has five parts, each with its own scope line. An "On this page" nav of five jump links sits under the hero. The words live in `legal/privacy.tsx`.
+`/privacy` (title `Privacy policy | Landing`) is a long static policy with the h1 "Privacy policy" and the line "Updated January 1, 2027". It has five parts, each with its own scope line. An "On this page" nav of five jump links sits under the hero. The words live in `legal/privacy.tsx`.
 
 ## Sub-features
 
 - `privacy-jump` is `<nav aria-label="On this page">` (`components/sections/trust/TrustPage.tsx`) with five numbered links, each showing a label and a scope note. They target `#website`, `#patient-data`, `#automatic-checks`, `#google` and `#contact`.
-- `privacy-parts` renders the five sections as `<section id=... aria-labelledby=...>`. Each has a number, an h2, its scope line, and a ruled `<dl>` of 5, 9, 7, 9 and 1 rows. The Google part also shows "Updated December 25, 2026".
+- `privacy-parts` renders the five sections as `<section id=... aria-labelledby=...>`. Each has a number, an h2, its scope line, and a ruled `<dl>` of 5, 9, 7, 9 and 1 rows. The Google part also shows "Updated December 31, 2026".
 - `privacy-checks` is `#automatic-checks`, the one place on the site that describes the software and the staff review for videos from the patient website. `/patient-privacy` and `/security` link to it, so keep the id.
 - The page ends at its last section, then the footer. It has no closing sheet (see the README).
+- `privacy-no-analytics` is `isUntrackedPage` in `lib/site.ts`. PostHog does not start when `/privacy` is the first page loaded.
 
 ## How to get to it (user POV)
 
