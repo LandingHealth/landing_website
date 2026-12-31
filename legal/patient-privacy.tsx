@@ -50,7 +50,7 @@ export const patientPrivacy: Policy = {
       title: "How we use it",
       scope: "What we do with your information, and what we do not do with it.",
       rows: [
-        { label: "Your care", body: "We use your information to show your exercise plan, send your videos and messages to your PT, and show your progress to you and your PT. We use your time zone to know what day it is for you, so your sessions and questionnaires are due on the right day." },
+        { label: "Your care", body: "We use your information to show your exercise plan, send your videos and messages to your PT, and show your progress to you and your PT. We use your time zone to know what day it is for you, so your sessions and questionnaires are due on the right day. Simple fixed rules point out high or rising pain, soreness, and difficulty scores to your PT or surgeon." },
         { label: "Videos from the phone app", body: "We send your video to your PT. No software checks how you move in it, and our staff do not review it. We do not use it to train artificial intelligence (AI) or any other software." },
         { label: "Virus scan and playback", body: "Amazon Web Services (AWS), the company that runs our servers, scans every video for viruses. AWS also makes a copy that plays on phones and computers, and saves one still picture from the video as a preview. These steps do not check how you exercise." },
         { label: "Word check", body: "Before a message or a video comment is sent, software compares it with a simple word list. If the software finds an insult, a slur, a threat, or sexual abuse, the message or comment is not sent. The word list is not AI." },
