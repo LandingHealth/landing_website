@@ -57,7 +57,7 @@ export const patientPrivacy: Policy = {
         { label: "Reports", body: "When you report a PT’s message or comment, our team gets an alert and uses the report to look into the problem." },
         { label: "Support and repairs", body: "We use your information to answer your support requests and to fix problems." },
         { label: "Security", body: "We use technical records and your sign-in history to protect your account, for example when someone else tries to sign in to it." },
-        { label: "Billing", body: "You pay us nothing. Clinics pay us for the app. To bill a clinic, we list which of its patients were active each month. We also use Medicare’s prices to estimate what your clinic could bill for remote care each month, based on the days you finish a session. The person who runs your clinic’s Landing Health account sees the estimate in total and for each PT, without patient names." },
+        { label: "Billing", body: "You pay us nothing. Clinics pay us for the app. To bill a clinic, we list which of its patients were active each month. We also estimate what your clinic could bill for remote care each month, based on the days you finish a session. The person who runs your clinic’s Landing Health account sees the estimate in total and for each PT, without patient names." },
         { label: "No ads and no sale", body: "We do not sell your information or show ads. Neither we nor any other company uses information from the app to track you across other companies’ apps and websites for advertising." },
       ],
     },
