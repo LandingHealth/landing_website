@@ -96,7 +96,7 @@ const topics: readonly Topic[] = [
       },
       {
         label: "When your clinic leaves",
-        body: "Our policy is to delete your clinic’s data within 30 days after the agreement with Landing ends. Backups age out after that.",
+        body: "When the agreement with Landing ends, we return or delete your clinic’s data as your clinic directs, within 30 days after your clinic tells us which. If your clinic gives no instruction, we return the data and delete the active copies within 30 days after the agreement ends. Backups age out after that.",
       },
       {
         label: "Audit log",

@@ -79,7 +79,7 @@ const patientData: PolicyPart = {
         <ul className={list}>
           <li>A physical therapist (PT) sees the patients linked to that PT, including past patients, and single items that another PT at the clinic shares. The PT who runs the clinic’s Landing account sees every patient at the clinic.</li>
           <li>
-            A surgeon sees nothing until the patient approves the surgeon. The surgeon then sees the patient’s progress, pain scores, skipped exercises and the reasons, plan changes, surgeon reports, referrals, knee movement measurements, exercise mistakes the PT confirmed, and the messages and notes PTs write for surgeons. A surgeon cannot open exercise videos.
+            A surgeon sees nothing until the patient approves the surgeon. The surgeon then sees the patient’s injury, progress, ratings of pain, soreness and difficulty, questionnaire scores, skipped exercises and the reasons, plan changes, surgeon reports, referrals, knee movement measurements, exercise mistakes the PT confirmed, and the messages and notes PTs write for surgeons. A surgeon cannot open exercise videos.
           </li>
           <li>Landing staff with admin access can open patient records, and videos sent from the patient website, to give support or fix a problem. Landing’s staff tools cannot open videos sent from the phone app. A few engineers who run the storage and database could still reach those files, for example to repair the system. Landing keeps a record each time a staff member opens a patient’s record or video in the staff tools.</li>
           <li>Landing reviewers can open videos from the patient website, as the next part explains.</li>
@@ -108,13 +108,13 @@ const patientData: PolicyPart = {
     },
     {
       label: "Service providers",
-      body: "Landing signs a Business Associate Agreement with your clinic. Schedule 1 of that agreement lists the companies that handle patient data for Landing.",
+      body: "Landing signs a Business Associate Agreement with your clinic. Schedule 1 of that agreement names Amazon Web Services (AWS), which runs Landing’s servers and stores patient data for Landing. Google hosts Landing’s email. If an email to Landing contains patient information, Google stores that email.",
     },
     {
       label: "When a clinic leaves",
       body: (
         <>
-          Landing’s policy is to delete the clinic’s data within 30 days after the agreement ends. The{" "}
+          When a clinic’s agreement with Landing ends, Landing returns or deletes the clinic’s data as the clinic directs, within 30 days after the clinic tells Landing which. If the clinic gives no instruction, Landing returns the data and deletes the active copies within 30 days after the agreement ends. The{" "}
           <a href="/security#retention" className={proseLink}>
             Security page
           </a>{" "}
@@ -144,7 +144,7 @@ const automaticChecks: PolicyPart = {
     },
     {
       label: "Staff review",
-      body: "Landing reviewers may watch the videos, and they check a possible mistake before the PT sees it.",
+      body: "A Landing reviewer checks each video from the patient website, and each possible mistake in it, before the PT sees the video. The PT sees the measurements from an evaluation video at once.",
     },
     {
       label: "What the results mean",

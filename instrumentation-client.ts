@@ -3,7 +3,7 @@ import { patientPages } from "@/lib/site";
 
 const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 
-if (key && !patientPages.includes(window.location.pathname)) {
+if (key && !patientPages.includes(window.location.pathname.replace(/\/+$/, ""))) {
   posthog.init(key, {
     api_host: "/ingest",
     ui_host: "https://us.posthog.com",

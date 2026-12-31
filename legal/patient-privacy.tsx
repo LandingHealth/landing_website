@@ -19,7 +19,7 @@ export const patientPrivacy: Policy = {
           label: "The patient website",
           body: (
             <>
-              We also have a website for patients, which opens in a web browser. On that website, software can check exercise videos for common mistakes, and our staff can watch the videos. Videos that you send from the phone app never go through those checks. Our company privacy policy explains the{" "}
+              We also have a website for patients, which opens in a web browser. On that website, software can check exercise videos for common mistakes, and our staff can watch the videos. Videos that you send from the phone app do not go through those checks. Our company privacy policy explains the{" "}
               <a href="/privacy#automatic-checks" className={proseLink}>automatic checks on the patient website</a>.
             </>
           ),
@@ -38,7 +38,7 @@ export const patientPrivacy: Policy = {
         { label: "What your care team adds", body: "Documents, notes about your care, and body scans. A body scan is a set of body measurements, such as your weight, body fat, and posture. Your PT takes the scan at the clinic. The app does not take it." },
         { label: "Messages and notes", body: "Messages between you and your PT, and the notes you write about a session or an exercise. We record which messages and comments from your PT you have read." },
         { label: "Reports and blocks", body: "If you report a PT’s message or comment, we keep the report, the reason you choose, and any note you add. If you block a PT, we keep a record of the block." },
-        { label: "Your agreement to our terms", body: "Before you use the app, we check whether you are 18 or older, 13 to 17, or under 13. We use the date of birth from your clinic, or we ask you. In some states, the app also asks your iPhone for your age range. We do not store or share that age range. We keep a record of who agreed to our terms, which version they agreed to, and when. If you are under 18, the record holds the full name of the parent or guardian who agreed. It also says whether that person is your parent or your legal guardian." },
+        { label: "Your agreement to our terms", body: "Before you use the app, we check whether you are 18 or older, 13 to 17, or under 13. We use the date of birth from your clinic, or we ask you. Where the law requires it, the app also asks your iPhone for your age range and uses it only to apply these age rules. We do not store the age range, and we do not share it except as the law requires. We keep a record of who agreed to our terms, which version they agreed to, and when. If you are under 18, the record holds the full name of the parent or guardian who agreed. It also says whether that person is your parent or your legal guardian." },
         { label: "Technical records", body: "When your phone contacts our servers, we record the time, your account ID, your IP address, the country of your internet connection, the kind of app or browser and device, and what the app asked for. An IP address is the number that identifies an internet connection." },
         { label: "Sign-in history", body: "Each time you sign in, we record the time, your IP address, the kind of device, and the city and country of your internet connection." },
         { label: "What stays on your phone", body: "A video that has not been sent yet stays on your phone. If you choose Sign out, the app deletes it. If the video is still there after 14 days, the app deletes it the next time you open the app." },
@@ -53,12 +53,12 @@ export const patientPrivacy: Policy = {
         { label: "Your care", body: "We use your information to show your exercise plan, send your videos and messages to your PT, and show your progress to you and your PT." },
         { label: "Videos from the phone app", body: "We send your video to your PT. No software checks how you move in it, and our staff do not review it. We do not use it to train artificial intelligence (AI) or any other software." },
         { label: "Virus scan and playback", body: "Amazon Web Services (AWS), the company that runs our servers, scans every video for viruses. AWS also makes a copy that plays on phones and computers, and saves one still picture from the video as a preview. These steps do not check how you exercise." },
-        { label: "Word check", body: "Before a message or a video comment is sent, software compares it with a simple word list. If the software finds a slur, a threat, or sexual abuse, the message or comment is not sent. The word list is not AI." },
+        { label: "Word check", body: "Before a message or a video comment is sent, software compares it with a simple word list. If the software finds an insult, a slur, a threat, or sexual abuse, the message or comment is not sent. The word list is not AI." },
         { label: "Reports", body: "When you report a PT’s message or comment, our team gets an alert and uses the report to look into the problem." },
         { label: "Support and repairs", body: "We use your information to answer your support requests and to fix problems." },
         { label: "Security", body: "We use technical records and your sign-in history to protect your account, for example when someone else tries to sign in to it." },
         { label: "Billing", body: "You pay us nothing. Clinics pay us for the app. To bill a clinic, we list which of its patients were active each month." },
-        { label: "No ads and no sale", body: "We do not sell your information or show ads. Neither we nor any other company tracks you across other companies’ apps and websites when you use the app." },
+        { label: "No ads and no sale", body: "We do not sell your information or show ads. Neither we nor any other company uses information from the app to track you across other companies’ apps and websites for advertising." },
       ],
     },
     {
@@ -89,8 +89,8 @@ export const patientPrivacy: Policy = {
       scope: "When we delete your information, and which records stay after that.",
       rows: [
         { label: "While you use the app", body: "We keep your information while your clinic uses Landing Health for your care, unless you delete your account first." },
-        { label: "If you delete your account", body: "Open Account in the app and choose Delete account. We then delete your account, videos, messages, ratings, questionnaire answers, body scans, reports, and blocks. This usually takes several hours. Our backup copies are gone within 35 days after that." },
-        { label: "If your clinic leaves Landing Health", body: "We delete your information within 30 days. Our backup copies are gone within 35 days after that." },
+        { label: "If you delete your account", body: "Open Account in the app and choose Delete account. We then delete your account, videos, messages, ratings, questionnaire answers, body scans, reports, and blocks from Landing. This usually takes several hours. Our backup copies are gone within 35 days after that." },
+        { label: "If your clinic leaves Landing Health", body: "If your clinic leaves Landing Health, we return or delete your information as your clinic directs, within 30 days after your clinic tells us which. If your clinic does not tell us, we return the information to your clinic and delete our active copies within 30 days after its agreement with us ends. Our backup copies are gone within 35 days after that." },
         { label: "Technical records", body: "We delete our own records of requests to our servers within 13 months." },
         { label: "Sign-in history", body: "AWS keeps your sign-in history for 2 years." },
         { label: "Security log", body: "AWS also logs each sign-in, and each time a video or document is sent or opened. The log includes the IP address. We keep it for at least 6 years, even if you delete your account." },
@@ -98,7 +98,7 @@ export const patientPrivacy: Policy = {
           label: "Other records that stay",
           body: (
             <div className="space-y-2">
-              <p>We also keep these records after we delete your account.</p>
+              <p>We also keep these records after we delete your account. Where no time is given below, we keep the record only as long as we need it for security, billing, legal, or clinic record purposes.</p>
               <ul className="list-disc space-y-2 pl-5">
                 <li>The record of who opened your information. We keep it for at least 6 years.</li>
                 <li>Proof that you, or a parent or guardian, agreed to our terms. The proof has the version and the dates, but not the parent or guardian’s name.</li>
@@ -131,7 +131,7 @@ export const patientPrivacy: Policy = {
       rows: [
         { label: "Security", body: "Your information is encrypted when the app sends it and when we store it. Encrypted means scrambled so that only someone with the key can read it." },
         { label: "Health privacy law", body: "A United States law called HIPAA sets privacy rules for health information. Those rules apply to us when we handle your information for your clinic or surgeon. Your clinic’s own privacy notice explains how the clinic uses your medical records." },
-        { label: "Changes to this policy", body: "If we change this policy, we put the new version on this page with a new date." },
+        { label: "Changes to this policy", body: "If we change this policy, we put the new version on this page with a new date. If a change is significant, we also tell you in the app. If you are 13 to 17, the app asks your parent or guardian to agree again." },
         { label: "Contact us", body: <>Landing Health, Inc. Email <PatientSupportEmail /> with any question about your privacy.</> },
       ],
     },
