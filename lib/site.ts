@@ -15,7 +15,10 @@ export const patientSupportEmail = "evan@getlandinghealth.com";
 export const patientSupportPhone = { label: "(314) 691-1165", href: "tel:+13146911165" } as const;
 
 const patientPages: readonly string[] = ["/patient-privacy", "/patient-terms", "/support"];
-export const isPatientPage = (pathname: string) => patientPages.includes(pathname.replace(/\/+$/, ""));
+const isOneOf = (pages: readonly string[]) => (pathname: string) => pages.includes(pathname.replace(/\/+$/, ""));
+export const isPatientPage = isOneOf(patientPages);
+// The patient privacy policy links to /privacy, so a patient can open it from the phone app.
+export const isUntrackedPage = isOneOf([...patientPages, "/privacy"]);
 
 export type Announcement = { text: string; shortText: string; href: string; action: string };
 

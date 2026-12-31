@@ -28,7 +28,7 @@ const website: PolicyPart = {
             A visitor’s browser sends the analytics data to <code className={`${type.small} font-mono`}>/ingest</code> on this website’s own address, and the website passes the data to PostHog’s US servers. PostHog keeps an anonymous identifier in a cookie and in local storage in the visitor’s browser to tell repeat visits apart. This website does not send PostHog a visitor’s name or email.
           </p>
           <p>
-            PostHog does not start when a patient opens the <a href="/patient-privacy" className={proseLink}>patient privacy policy</a>, the <a href="/patient-terms" className={proseLink}>patient terms</a>, or the <a href="/support" className={proseLink}>support page</a> from the Landing Health phone app.
+            PostHog does not start when a patient opens the <a href="/patient-privacy" className={proseLink}>patient privacy policy</a>, the <a href="/patient-terms" className={proseLink}>patient terms</a>, the <a href="/support" className={proseLink}>support page</a>, or this policy from the Landing Health phone app.
           </p>
         </div>
       ),
@@ -295,7 +295,7 @@ export const privacy: Policy = {
   title: "Privacy policy",
   description: "How Landing Health handles data from this website, patient and clinic data in Landing, automatic checks on the patient website, and Google connections in the admin dashboard.",
   lead: "Landing Health, Inc. runs this website, the Landing Health phone app, and the Landing websites for physical therapy clinics and their patients. Each part of this policy says what it covers.",
-  meta: "Updated December 31, 2026",
+  meta: "Updated January 1, 2027",
   parts: [
     website,
     patientData,
