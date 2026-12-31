@@ -295,7 +295,7 @@ export const privacy: Policy = {
   title: "Privacy policy",
   description: "How Landing Health handles data from this website, patient and clinic data in Landing, automatic checks on the patient website, and Google connections in the admin dashboard.",
   lead: "Landing Health, Inc. runs this website, the Landing Health phone app, and the Landing websites for physical therapy clinics and their patients. Each part of this policy says what it covers.",
-  meta: "Updated January 1, 2027",
+  meta: "Updated December 31, 2026",
   parts: [
     website,
     patientData,
