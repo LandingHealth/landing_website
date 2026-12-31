@@ -14,7 +14,8 @@ export const contactHref = `mailto:${contactEmail}`;
 export const patientSupportEmail = "evan@getlandinghealth.com";
 export const patientSupportPhone = { label: "(314) 691-1165", href: "tel:+13146911165" } as const;
 
-export const patientPages: readonly string[] = ["/patient-privacy", "/patient-terms", "/support"];
+const patientPages: readonly string[] = ["/patient-privacy", "/patient-terms", "/support"];
+export const isPatientPage = (pathname: string) => patientPages.includes(pathname.replace(/\/+$/, ""));
 
 export type Announcement = { text: string; shortText: string; href: string; action: string };
 

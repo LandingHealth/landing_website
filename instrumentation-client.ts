@@ -1,8 +1,8 @@
 import posthog from "posthog-js";
-import { patientPages } from "@/lib/site";
+import { isPatientPage } from "@/lib/site";
 
 const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
-const onPatientPage = () => patientPages.includes(window.location.pathname.replace(/\/+$/, ""));
+const onPatientPage = () => isPatientPage(window.location.pathname);
 
 if (key && !onPatientPage()) {
   posthog.init(key, {

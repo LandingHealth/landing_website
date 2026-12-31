@@ -4,7 +4,7 @@
 
 This site was rebuilt on December 29, 2026 around exercise plans, videos, and messages. The earlier site also had the video analysis sections, six articles, and the revenue calculator. It is commit `a6d0ce540`, which is in the history of `main`. The steps below use the commit, so they work in any clone.
 
-Do not restore an older commit, or the local branch `archive/with-video-checks-2026-12-29`. They still say that a clinic gets paid for monitoring, and most of them name Medicare and remote monitoring codes. landing_website #131 and #132 removed those claims because version 1 is cash pay. #132 also took the clinic flyer off the site. The flyer's source, `flyer/clinic-flyer.html` in `a6d0ce540`, still says that a clinic can bill for monitoring. Correct it before you print or publish that flyer.
+Do not restore a commit older than `a6d0ce540`. The text in older commits and in the old flyer is out of date and must not be published.
 
 ### Look at the earlier site
 
@@ -39,7 +39,7 @@ To remove it, go back to your checkout and run `git worktree remove --force ../e
    git restore --source=origin/main --staged --worktree -- legal app/patient-privacy app/patient-terms app/support app/privacy app/terms components/sections/trust components/Header.tsx components/AnnouncementBar.tsx instrumentation-client.ts
    ```
 
-4. In `lib/site.ts`, add Support and Patient Privacy to `footerLinks`. Then copy `patientSupportEmail` and `patientPages` from `lib/site.ts` on `origin/main`, because the pages from step 3 use them.
+4. In `lib/site.ts`, add Support and Patient Privacy to `footerLinks`. Then copy `patientSupportEmail`, `patientSupportPhone`, `patientPages` and `isPatientPage` from `lib/site.ts` on `origin/main`, because the pages from step 3 use them.
 
 5. Read the policies again. They describe the current apps, and the earlier pages describe more of the product.
 

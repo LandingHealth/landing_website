@@ -7,7 +7,7 @@ import { type CSSProperties, useEffect, useState, useSyncExternalStore } from "r
 import BrandLockup from "@/components/Brand";
 import ButtonLink from "@/components/ButtonLink";
 import Icon from "@/components/Icon";
-import { contactHref, demoHref, focusRing, navigation, patientPages, patientSupportEmail } from "@/lib/site";
+import { contactHref, demoHref, focusRing, isPatientPage, navigation, patientSupportEmail } from "@/lib/site";
 
 const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
@@ -48,7 +48,7 @@ const menuTrigger = (
 );
 
 function PhoneMenu({ pathname }: { pathname: string }) {
-  const forPatients = patientPages.includes(pathname);
+  const forPatients = isPatientPage(pathname);
   const [open, setOpen] = useState(false);
   const [top, setTop] = useState(0);
 
@@ -159,7 +159,7 @@ export default function Header() {
               );
             })}
           </nav>
-          {!patientPages.includes(pathname) && (
+          {!isPatientPage(pathname) && (
             <div
               inert={heroCtaVisible}
               className={`overflow-hidden transition-[max-width,opacity] duration-700 ease-out motion-reduce:transition-none ${heroCtaVisible ? "max-w-0 opacity-0" : "max-w-48 opacity-100"}`}

@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { announcement, container, patientPages } from "@/lib/site";
+import { announcement, container, isPatientPage } from "@/lib/site";
 
 export default function AnnouncementBar() {
   const pathname = usePathname();
-  if (!announcement || patientPages.includes(pathname)) return null;
+  if (!announcement || isPatientPage(pathname)) return null;
   const { text, shortText, href, action } = announcement;
 
   return (
