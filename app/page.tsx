@@ -1,27 +1,29 @@
 import Awards from "@/components/sections/home/Awards";
-import HeroReveal from "@/components/sections/home/HeroReveal";
+import Hero from "@/components/sections/home/Hero";
 import Setup from "@/components/sections/home/Setup";
-import { DemoClip } from "@/components/sections/product/DemoVideo";
+import AppWindow from "@/components/ui/AppWindow";
 import CtaSheet from "@/components/ui/CtaSheet";
-import LoopVideo from "@/components/ui/LoopVideo";
-import RowFigure from "@/components/ui/RowFigure";
+import { PhoneScreen } from "@/components/ui/PhoneFrame";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Sheet from "@/components/ui/Sheet";
-import { type Figure, bodyMeasures, bodySurface, meshLoop } from "@/lib/reading";
-import { announcement, container, focusRing, type } from "@/lib/site";
+import { ptScreens, screens } from "@/lib/app-screens";
+import { announcement, container, type } from "@/lib/site";
 
-// The review row copies the step rows on /getting-started: a heading and one line in the first quarter, the visual across the other three.
 const row = "grid items-center gap-6 lg:grid-cols-4 lg:gap-x-10";
-const textLink = `inline-block py-0.5 rounded-sm font-medium text-link underline-offset-4 hover:underline ${focusRing}`;
+const windowSizes = "(max-width: 1023px) 92vw, 930px";
 
 // The hero fills the first screen under the header (65px) and the announcement bar (40px), so the next sheet starts below the fold.
 const heroHeight = announcement ? "min-h-[calc(100svh-105px)]" : "min-h-[calc(100svh-65px)]";
 
-const sessionRows: readonly { title: string; figure?: Figure }[] = [
-  { title: "The patient films each exercise at home on their phone" },
-  { title: "Landing finds the body in each video", figure: bodySurface },
-  { title: "Landing counts the reps and measures the joints", figure: bodyMeasures },
-  { title: "Landing flags each possible mistake for the PT to review" },
+const patientSteps = [
+  { title: "See today’s exercises", body: "Each plan lists the exercises, the sets and reps, and a note from the PT.", screen: screens.today },
+  { title: "Film a set and send it", body: "The patient props up the phone and records the set. Nothing is sent until the recording stops.", screen: screens.recording },
+  { title: "Read what the PT says", body: "The PT’s notes sit under the video, next to the moment each note is about.", screen: screens.feedback },
+];
+
+const ptSteps = [
+  { title: "The PT builds the plan", body: "The PT picks the exercises, the sets and the reps, and chooses which exercises need a video.", windows: ptScreens.plan },
+  { title: "The PT watches the video and writes back", body: "The PT can attach the video to a message, so the patient knows which set the message is about.", windows: ptScreens.chat },
 ];
 
 export default function Home() {
@@ -29,45 +31,36 @@ export default function Home() {
     <main className="overflow-x-clip">
       <section className={`flex flex-col justify-center pt-12 pb-16 sm:pt-16 lg:py-12 ${heroHeight}`}>
         <div className={container}>
-          <HeroReveal />
+          <Hero />
         </div>
       </section>
 
       <Sheet tone="tint" round="top">
-        <SectionHeading align="center" title="How Landing analyzes a home exercise video." />
-        <div className="mt-12 grid items-center gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-x-12">
-          <figure className="lg:col-span-7">
-            <LoopVideo {...meshLoop} className="block aspect-video h-auto w-full rounded-xl bg-black" />
-            <figcaption className={`${type.caption} mt-3 text-slate`}>A test recording by Landing staff, not a patient.</figcaption>
-          </figure>
-          <div className="lg:col-span-5">
-            <ul className="grid gap-y-10">
-              {sessionRows.map(({ title, figure }) => (
-                <li key={title} className="flex items-end justify-between gap-6">
-                  <h3 className={`${type.h3} max-w-64 text-pretty`}>{title}</h3>
-                  {figure && <RowFigure figure={figure} className="shrink-0 text-right" />}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-10">
-              <a href="/product#how-a-video-is-read" className={textLink}>
-                See what Landing measures <span aria-hidden>→</span>
-              </a>
-            </p>
-          </div>
-        </div>
+        <SectionHeading align="center" title="What patients do in Landing" />
+        <ul className="mt-12 grid gap-14 md:grid-cols-3 md:gap-x-8 md:gap-y-0 lg:mt-16 lg:gap-x-12">
+          {patientSteps.map(({ title, body, screen }) => (
+            <li key={title} className="flex flex-col items-center text-center md:row-span-3 md:grid md:grid-rows-subgrid md:content-start md:items-start md:justify-items-center">
+              <h3 className={type.h3}>{title}</h3>
+              <p className={`${type.body} mt-3 max-w-xs text-pretty`}>{body}</p>
+              <PhoneScreen screen={screen} className="mt-8 w-full max-w-[17rem]" />
+            </li>
+          ))}
+        </ul>
       </Sheet>
 
       <Sheet tone="white" round="top">
-        <div className={row}>
-          <div className="text-center">
-            <h2 className={type.h3}>The PT’s review starts at Landing’s flags</h2>
-            <p className={`${type.body} mx-auto mt-4 text-pretty`}>The PT jumps to each flagged rep and marks it correct or incorrect. The PT makes the final call.</p>
-          </div>
-          <div className="lg:col-span-3">
-            <DemoClip name="exerciseReview" />
-          </div>
-        </div>
+        <SectionHeading align="center" title="What PTs do in Landing" />
+        <ul className="mt-12 flex flex-col gap-16 lg:mt-16 lg:gap-20">
+          {ptSteps.map(({ title, body, windows }) => (
+            <li key={title} className={row}>
+              <div className="text-center">
+                <h3 className={`${type.h3} text-balance`}>{title}</h3>
+                <p className={`${type.body} mx-auto mt-4 text-pretty`}>{body}</p>
+              </div>
+              <AppWindow {...windows} sizes={windowSizes} className="mx-auto w-full max-w-4xl lg:col-span-3" />
+            </li>
+          ))}
+        </ul>
       </Sheet>
 
       <Setup />

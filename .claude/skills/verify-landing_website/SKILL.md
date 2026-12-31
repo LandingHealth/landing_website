@@ -47,7 +47,7 @@ For each route at `desktop` (1440x900, DPR 1) and `mobile` (390x844, DPR 2, touc
 1. Loads the page and waits for `load`.
 2. Scrolls top to bottom in 60%-of-viewport steps. Each `[data-reveal]` element fades in through `components/Reveal.tsx` only after it intersects, and lazy images and videos load only when near the viewport.
 3. Waits for network idle (8s cap) and every `img.complete` (10s cap), scrolls back to the top, and waits 1.5s for the staggered reveal transitions.
-4. Captures `<slug>-<viewport>-viewport.png` (the first screen a visitor sees) and `<slug>-<viewport>-full.png`, with CSS animations frozen so before and after shots compare. The slug is `home` for `/`, `/resources/x` becomes `resources_x`, and a query joins with an underscore, so `/?tab=two` passed in `--routes` becomes `home_tab-two`.
+4. Captures `<slug>-<viewport>-viewport.png` (the first screen a visitor sees) and `<slug>-<viewport>-full.png`, with CSS animations frozen so before and after shots compare. The slug is `home` for `/`, `/a/b` becomes `a_b`, and a query joins with an underscore, so `/?tab=two` passed in `--routes` becomes `home_tab-two`.
 5. Records these findings. Each one fails the run.
 
 | Check | Fails when |
@@ -62,31 +62,26 @@ For each route at `desktop` (1440x900, DPR 1) and `mobile` (390x844, DPR 2, touc
 | `retiredColors` | A color the site no longer uses shows up: `sun`, `peach`, or one from the old navy, sky and orange palette (`navy`, `sky`, `sky-soft`, `sky-hover`, `orange`, `orange-hover`, `attention`, `blue`). It fails when the `--color-*` variable is still defined, a class names it, or any element computes it as its text, background, border, outline, fill, stroke, underline or shadow color. The finding lists up to 10 elements. It reads the page's elements only, so it can't see a color inside an image or a video |
 | `payerClaims` | The page's text, title, meta tags, alt text or labels name Medicare, Medicaid, RTM, remote therapeutic monitoring, CPT, reimbursement or one of the 989xx monitoring codes. It reads closed `<details>` too. It does not read text inside pictures, videos or PDFs |
 
-It then checks the site-wide claims once, at desktop size with reduced motion, except the reveal hero, which runs with motion on. Each one fails the run as a `site` finding.
+It then checks the site-wide claims once, at desktop size with reduced motion, except the hero loop, which runs with motion on. Each one fails the run as a `site` finding.
 
 | Check | Fails when |
 | --- | --- |
-| Header nav | The `Primary navigation` links are not exactly Product, Getting Started and Resources, in that order and to their own routes |
-| Footer links | The footer has a link to `/safesock`, `/company` or `/revenue` |
-| Removed pages | `GET /safesock`, `GET /company` or `GET /revenue`, with redirects not followed, answers anything other than 307 with a `location` that resolves to `/` |
-| Home hero | The hero section on `/` ends above the bottom of the 1440 × 900 window, the hero holds a radio or any input, the hero does not hold exactly one `p` that reads `HERO_LEAD` ("Patients film their home exercises on their phone. Landing measures each video for the PT’s review."), the hero's left column does not hold exactly two links or holds a link whose href contains `calculator`, or in a 1440, 1024 or 390px wide window the h1's spans do not sit at three distinct tops or a span is 1.5 times the h1's font size tall or taller, which means it wrapped |
-| Home order | The first top-level `section` after the hero section does not hold the h2 "How Landing analyzes a home exercise video.", the setup section (`[data-setup-timeline]`) is not the top-level `section` right after the one that holds the h2 "The PT’s review starts at Landing’s flags", or the last top-level `section` before `[data-closing]` holds no h2 "Awarded by" |
-| Hidden calculator | `/` shows the revenue calculator, which means `main` holds `#calculator`, `#stream-after-discharge`, an `input[type="range"]` or the words "How Landing adds revenue to your clinic" |
+| Header nav | The `Primary navigation` links are not exactly Product, Getting Started and Security, in that order and to their own routes |
+| Footer links | The footer has a link to an address in `REDIRECTS` |
+| Redirects | An address in `REDIRECTS`, with redirects not followed, answers anything other than 307 with a `location` that resolves to the page beside it |
+| Home hero | The hero section on `/` ends above the bottom of the 1440 × 900 window, the hero does not hold exactly one `p` that reads `HERO_LEAD`, its left column does not hold exactly two links, or in a 1440, 1024 or 390px wide window the h1's spans do not sit at three distinct tops or a span is 1.5 times the h1's font size tall or taller, which means it wrapped |
+| Home sections | The h2s of the sections between the hero and the closing sheet are not `HOME_SECTIONS`, in that order |
 | Header edges | On `/` at 1440px, while the header's Book a demo button is hidden, the logo's distance from the left edge differs from the distance between the last primary link's text and the right edge |
 | Header logo size | On `/` at 1440px, the header logo's mark is not 24px tall or its wordmark is not 17px tall |
 | Setup timeline | On `/` at 1440, 1024, 390 or 320px, `[data-setup-timeline]` is missing or doubled, does not hold three steps with rings numbered 1, 2, 3, a line, an arrowhead and a figure, the line runs down at 1024px or wider or across below 1024px, a ring's middle sits more than 1px off the line, the line starts more than 1px from the middle of the first ring, the arrowhead ends more than 40px before the 15 minutes figure or past its start, the line passes more than 2px from the middle of the digits, a step name wraps past two lines, or the page scrolls sideways |
-| Reveal hero | The hero on `/` does not have exactly one `role="slider"`, or once the divider rests, a screenshot of its canvas is blank or the mean colour of a band just left of the divider matches the band just right of it (no channel more than 4 apart) |
-| Product figures | On `/product`, the first `span` in a `p` in `#how-a-video-is-read` does not read 18,439 (`SURFACE_FIGURE`), the `dd` figures in its `dl` are not 43 and 5,952 (`MEASURED_FIGURES`), the two figures or the two labels do not share a top and a height at 1440px, or `<main>` holds an `ol` |
-| Review video | The `PT app exercise review` video on `/` or `/product` does not report `videoWidth` 2236 once its metadata loads |
-| Sample export | On `/product`, `#documentation` does not show two page images each loaded with `naturalWidth` over 1000, or its PDF link does not answer 200 with `application/pdf` |
-| Closing sheet | `[data-closing]` is missing, doubled, or not the last child of `<main>` on `/`, `/product` or `/getting-started`, the charcoal sheet inside it does not end exactly on the footer's top edge on one of those pages, or `[data-closing]` renders on `/resources` or `/careers` |
-| Footer and join | At 1440, 1024, 768 or 390px on `/`, `/product`, `/getting-started`, `/resources` or `/careers`: the footer has a top border, the page links take more than one row at 1024px or wider, one page link sits alone on a row, or the page scrolls sideways. On the three pages with the closing sheet: the charcoal sheet and the footer differ in background color, or either one holds an `svg` |
-| Resource guides | On `/resources` at 1440, 1024, 390 or 320px: `[data-guides]` is missing or doubled, its links are not Getting started and Security in that order with the hrefs in `GUIDES`, a link downloads, a row has a fill or rounded corners, a row lacks the 1px rule above it or the list lacks the 1px rule under it, a row is under 36px tall or does not span the list, two rows share a line, the list does not fill the right half of the grid beside the heading at 1024px or wider, the list does not sit under the heading at the full content width below 1024px, or the page scrolls sideways |
+| Hero loop | The hero on `/` does not hold exactly one video, the video does not reach 0.5s within 10s, or it keeps playing once the visitor scrolls to the bottom |
+| Closing sheet | `[data-closing]` is missing, doubled, or not the last child of `<main>` on `/`, `/product` or `/getting-started`, the charcoal sheet inside it does not end exactly on the footer's top edge on one of those pages, or `[data-closing]` renders on `/support` or `/careers` |
+| Footer and join | At 1440, 1024, 768 or 390px on `/`, `/product`, `/getting-started`, `/support` or `/careers`: the footer has a top border, the page links take more than one row at 1024px or wider, one page link sits alone on a row, or the page scrolls sideways. On the three pages with the closing sheet: the charcoal sheet and the footer differ in background color, or either one holds an `svg` |
 | Careers form | On `/careers` at 1440px, with made-up answers and a stand-in for the application sheet: a second send after a refused one does not carry the resume, a cleared resume still shows its name or is sent, a 6 MB resume does not show "Please keep your resume under 4 MB.", a send with the connection cut does not show "We couldn’t send your application. Please try again.", or a typed answer is gone after any of these failed sends |
 
 It then gathers every same-origin `<a href>` from all pages, drops the `#fragment`, and fetches each one once. It follows same-origin redirects. A link passes when its final status is below 400. A redirect off-site passes and is noted.
 
-For interaction beyond page load (the phone menu, video expand, the product feature menu, the application form), use the recipes in [features/](features/README.md). Each recipe is a short Playwright snippet run against the same port while you hold a server up with `pnpm start -p <port>`.
+For interaction beyond page load (the phone menu, the product feature menu, the application form), use the recipes in [features/](features/README.md). Each recipe is a short Playwright snippet run against the same port while you hold a server up with `pnpm start -p <port>`.
 
 ## Evidence
 

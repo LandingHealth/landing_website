@@ -30,7 +30,7 @@ const katagamiFull = localFont({
   declarations: [{ prop: "unicode-range", value: "U+0000-001F,U+007F-009F,U+0100-0130,U+0132-0151,U+0154-02C5,U+02C7-02D9,U+02DB,U+02DD-02FF,U+0305,U+0309,U+030D-0326,U+0329-1FFF,U+2070-20AB,U+20AD-2121,U+2123-218F,U+2194-2211,U+2213-2214,U+2216-2247,U+2249-2263,U+2266-10FFFF" }],
 });
 
-const description = "Landing is clinic software that turns home exercise into reviewed care, without adding hours to the PT’s week.";
+const description = "Landing keeps physical therapists and their patients in touch between visits. PTs build the exercise plan, patients send videos of their exercises, and PTs write back.";
 
 export const metadata: Metadata = {
   title: "Landing Health",

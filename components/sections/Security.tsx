@@ -35,8 +35,8 @@ const topics: readonly Topic[] = [
         body: "Video and document storage is closed to public access. Uploads and downloads go through short-lived signed links.",
       },
       {
-        label: "Malware scanning",
-        body: "Amazon GuardDuty scans every uploaded patient document and home exercise video for malware. Download links stay blocked until the scan comes back clean.",
+        label: "Scanning and playback",
+        body: "Amazon GuardDuty scans every uploaded patient document and home exercise video for malware. Download links stay blocked until the scan comes back clean. AWS Elemental MediaConvert then makes a copy of each video that plays on phones and computers, and saves one still picture from it.",
       },
     ],
   },
@@ -45,19 +45,27 @@ const topics: readonly Topic[] = [
     title: "Access controls",
     art: <LoadingDots />,
     items: [
-      { label: "Sign-in", body: "Every sign-in goes through Amazon Cognito." },
+      {
+        label: "Sign-in",
+        body: "Every sign-in goes through Amazon Cognito. Passwords need at least 12 characters. Two-step verification with an authenticator app is available. Landing reviewers and Landing staff with admin access must use it.",
+      },
       { label: "Clinic staff", body: "Staff join by invitation only. There is no open sign-up for clinic accounts." },
       {
         label: "Patients",
         body: "Patients are added by their PT or by a surgeon, and get an email with a temporary password at the address on their record. Landing links an account to a patient only through that invited email. A surgeon sees nothing from a patient’s record until the patient approves the surgeon.",
       },
       {
-        label: "Passwords and two-step",
-        body: "Passwords need at least 12 characters. Two-step verification with an authenticator app is available, and Landing reviewers and Landing staff with admin access must use two-step verification.",
+        label: "Roles",
+        body: "Landing’s backend checks a person’s role on every request for patient data. A PT sees the patients linked to that PT, including past patients, and single items that another PT at the clinic shares. The PT who runs the clinic’s Landing account sees every patient at the clinic. A surgeon the patient approves can see the patient’s progress but cannot open home exercise videos. The backend rejects sign-in tokens issued to a different Landing app.",
       },
       {
-        label: "Roles",
-        body: "Landing’s backend checks a person’s role on every request for patient data. Therapists see only their own patients and single items that a colleague at the clinic shares with them. The PT who runs the clinic’s Landing account sees every patient at the clinic. A surgeon linked by the patient can see the patient’s progress but cannot open home exercise videos. Landing reviewers see patient names and home exercise videos in Landing’s review queue. Landing staff with admin access can also see clinic data. The backend rejects sign-in tokens issued to a different Landing app.",
+        label: "Landing staff",
+        body: (
+          <>
+            Landing staff with admin access can open patient records, and videos sent from the patient website, to give support or fix a problem. The staff tools cannot open videos sent from the phone app. Landing reviewers can open videos that patients send from the patient website, as the{" "}
+            <a href="/privacy#automatic-checks" className={proseLink}>privacy policy</a> explains. Landing keeps a record each time a staff member opens a patient’s record or video in the staff tools.
+          </>
+        ),
       },
     ],
   },
@@ -88,7 +96,7 @@ const topics: readonly Topic[] = [
       },
       {
         label: "When your clinic leaves",
-        body: "Our policy is to delete your clinic’s data within 30 days after the agreement with Landing ends. Backups age out after that.",
+        body: "When the agreement with Landing ends, we return or delete your clinic’s data as your clinic directs, within 30 days after your clinic tells us which. If your clinic gives no instruction, we return the data and delete the active copies within 30 days after the agreement ends. Backups age out after that.",
       },
       {
         label: "Audit log",
@@ -162,7 +170,7 @@ export default function SecuritySection() {
               </div>
               <div className="mt-10 flex flex-wrap justify-center gap-4">
                 {art && (
-                  <div aria-hidden className={`${cell} flex h-40 items-center justify-center sm:h-56 overflow-hidden p-3`}>
+                  <div aria-hidden className={`${cell} flex h-40 items-center justify-center overflow-hidden p-3 sm:h-56 md:h-auto md:min-h-56`}>
                     {art}
                   </div>
                 )}

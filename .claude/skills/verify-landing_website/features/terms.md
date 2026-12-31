@@ -1,6 +1,6 @@
 # Text message terms
 
-`/terms` (title `Text message terms | Landing`) holds the terms for the optional text reminders to patients. AWS and the US carriers read this page when they review the toll-free number, so it must agree with the "Text messages" row on `/privacy` and with the opt-in screen in the patient app.
+`/terms` (title `Text message terms | Landing`) holds the terms for the optional text reminders to patients. AWS and the US carriers read this page when they review the toll-free number, so it must agree with the "Text messages" row on `/privacy` and with the opt-in screen on the patient website. The words live in `legal/text-message-terms.tsx`.
 
 ## Sub-features
 
@@ -9,7 +9,7 @@
 
 ## How to get to it (user POV)
 
-- Choose `text message terms` in the patient part of `/privacy`. The footer has no link, because an eighth page link stands alone on a row at 390px.
+- Choose `text message terms` in the patient part of `/privacy`. The footer has no link.
 
 ## Driving it with verify.mjs
 

@@ -1,8 +1,12 @@
+"use client";
+
 import Link from "next/link";
-import { announcement, container } from "@/lib/site";
+import { usePathname } from "next/navigation";
+import { announcement, container, isPatientPage } from "@/lib/site";
 
 export default function AnnouncementBar() {
-  if (!announcement) return null;
+  const pathname = usePathname();
+  if (!announcement || isPatientPage(pathname)) return null;
   const { text, shortText, href, action } = announcement;
 
   return (
