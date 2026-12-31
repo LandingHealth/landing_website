@@ -63,7 +63,7 @@ const topics: readonly Topic[] = [
         body: (
           <>
             Landing staff with admin access can open patient records, and videos sent from the patient website, to give support or fix a problem. The staff tools cannot open videos sent from the phone app. Landing reviewers can open videos that patients send from the patient website, as the{" "}
-            <a href="/privacy#automatic-checks" className={proseLink}>privacy policy</a> explains. Landing keeps a record each time a staff member opens a patient’s record or video.
+            <a href="/privacy#automatic-checks" className={proseLink}>privacy policy</a> explains. Landing keeps a record each time a staff member opens a patient’s record or video in the staff tools.
           </>
         ),
       },
