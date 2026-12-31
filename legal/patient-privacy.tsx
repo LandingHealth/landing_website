@@ -5,7 +5,7 @@ export const patientPrivacy: Policy = {
   title: "Patient privacy policy",
   description: "What the Landing Health phone app collects from patients, who can see it, how long we keep it, and how to delete it.",
   lead: "This policy covers the Landing Health phone app. The app is for patients who have an invitation from their physical therapy clinic or surgeon. In this policy, “we” means Landing Health, Inc., “you” means the patient, and “PT” means physical therapist.",
-  meta: "Effective December 31, 2026",
+  meta: "Effective January 1, 2027",
   parts: [
     {
       id: "app",
@@ -57,7 +57,7 @@ export const patientPrivacy: Policy = {
         { label: "Reports", body: "When you report a PT’s message or comment, our team gets an alert and uses the report to look into the problem." },
         { label: "Support and repairs", body: "We use your information to answer your support requests and to fix problems." },
         { label: "Security", body: "We use technical records and your sign-in history to protect your account, for example when someone else tries to sign in to it." },
-        { label: "Billing", body: "You pay us nothing. Clinics pay us for the app. To bill a clinic, we list which of its patients were active each month." },
+        { label: "Billing", body: "You pay us nothing. Clinics pay us for the app. To bill a clinic, we list which of its patients were active each month. We also estimate what your clinic could bill insurance each month, based on the days you finish a session, and we show the clinic only totals without patient names." },
         { label: "No ads and no sale", body: "We do not sell your information or show ads. Neither we nor any other company uses information from the app to track you across other companies’ apps and websites for advertising." },
       ],
     },
@@ -78,8 +78,8 @@ export const patientPrivacy: Policy = {
           ),
         },
         { label: "Our staff", body: "Some of our staff can open patient information, including messages and reports. They do this to answer support requests, look into reports, and fix problems. Our staff tools cannot open a video that you send from the phone app. A few engineers who run our storage and database could still reach the file, for example to repair the system. We keep a record each time one of our staff opens your patient record in our staff tools." },
-        { label: "Amazon Web Services", body: "AWS stores your information on servers in the United States and sends our account emails. AWS has signed a contract with us that requires AWS to protect health information." },
-        { label: "Google", body: "Google hosts our email. If you email us, Google stores your message." },
+        { label: "Amazon Web Services", body: "AWS stores your information on servers in the United States and sends our account emails. AWS has signed a contract with us that requires AWS to protect health information. Under that contract, AWS must give your information the same or equal protection that we must give it." },
+        { label: "Google", body: "Google hosts our email. The app does not send your information to Google. If you email us, Google stores your message, so leave out details about your health." },
         { label: "When the law requires it", body: "We share information if the law requires us to." },
       ],
     },
@@ -107,6 +107,7 @@ export const patientPrivacy: Policy = {
                 <li>A record of the deletion.</li>
                 <li>A list of the months when we billed your clinic for you. The list shows an ID number, not your name.</li>
               </ul>
+              <p>Two other things stay after we delete your account. Our staff or your PT may have named you in text outside your record, such as a staff note, a task, or a support ticket. That text stays until a person removes it. An email you sent us stays in our mailbox at Google until we delete it.</p>
             </div>
           ),
         },
