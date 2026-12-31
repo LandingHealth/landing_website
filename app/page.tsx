@@ -9,7 +9,6 @@ import Sheet from "@/components/ui/Sheet";
 import { ptScreens, screens } from "@/lib/app-screens";
 import { announcement, container, type } from "@/lib/site";
 
-// The PT rows copy the step rows on /getting-started: a heading and one line in the first quarter, the visual across the other three.
 const row = "grid items-center gap-6 lg:grid-cols-4 lg:gap-x-10";
 const windowSizes = "(max-width: 1023px) 92vw, 930px";
 

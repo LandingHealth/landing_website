@@ -164,7 +164,6 @@ export default function Header() {
               inert={heroCtaVisible}
               className={`overflow-hidden transition-[max-width,opacity] duration-700 ease-out motion-reduce:transition-none ${heroCtaVisible ? "max-w-0 opacity-0" : "max-w-48 opacity-100"}`}
             >
-              {/* The space before the button sits inside the wrapper, so the space closes with the button. */}
               <div className="lg:pl-10">
                 <ButtonLink href={demoHref} variant="primary" size="sm" className="whitespace-nowrap">Book a demo</ButtonLink>
               </div>

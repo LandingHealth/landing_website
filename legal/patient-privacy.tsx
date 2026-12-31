@@ -5,7 +5,7 @@ export const patientPrivacy: Policy = {
   title: "Patient privacy policy",
   description: "What the Landing Health phone app collects from patients, who can see it, how long we keep it, and how to delete it.",
   lead: "This policy covers the Landing Health phone app. The app is for patients who have an invitation from their physical therapy clinic or surgeon. In this policy, “we” means Landing Health, Inc., “you” means the patient, and “PT” means physical therapist.",
-  meta: "Effective December 30, 2026",
+  meta: "Effective December 31, 2026",
   parts: [
     {
       id: "app",

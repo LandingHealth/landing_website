@@ -7,7 +7,6 @@ const newPatient = "The New patient form, filled in with a name, an email addres
 const plan = "The PT’s plan builder. It lists exercises with their sets, reps, and rest, and a Video required checkbox for each one.";
 const chat = "The PT’s chat with a patient. The PT writes about the patient’s first set and attaches the video.";
 
-// Captured from the real apps with sample data. The person in the videos is a Landing staff member.
 export const screens = {
   today: phone("today", "The Today screen. It shows a knee strength plan with three exercises, the PT’s instructions, and a note from the PT."),
   exercise: phone("exercise", "One exercise in the plan, a curtsy lunge, with 3 sets, 10 reps, 60 seconds of rest, and a note from the PT."),
@@ -21,7 +20,6 @@ export const screens = {
   ptReply: { src: "/app/pt-reply.webp", width: 1080, height: 294, alt: "The PT’s message to the patient: I watched your first set. Your balance looks much better. On the left, keep your knee over your toes as you come up." },
 } as const satisfies Record<string, Screen>;
 
-// The PT app at two window widths. AppWindow shows the narrow one on phones.
 export const ptScreens = {
   signIn: { screen: { src: "/app/pt-sign-in.webp", width: 2360, height: 1400, alt: signIn }, phone: { src: "/app/pt-sign-in-phone.webp", width: 1040, height: 1400, alt: signIn } },
   newPatient: { screen: { src: "/app/pt-new-patient.webp", width: 2282, height: 1024, alt: newPatient }, phone: { src: "/app/pt-new-patient-phone.webp", width: 1040, height: 1120, alt: newPatient } },

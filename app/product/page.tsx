@@ -15,7 +15,6 @@ export const metadata: Metadata = {
   description: "How patients follow their exercise plan, send videos and message their PT in Landing, and how the PT builds the plan, watches the videos and writes back.",
 };
 
-// On a phone there is room for one screen, so the first of a pair shows only from sm.
 function Phones({ pair: [first, second] }: { pair: readonly [Screen, Screen?] }) {
   return (
     <div className="flex justify-center gap-10 rounded-3xl bg-white px-6 py-10 sm:py-12 lg:gap-16">

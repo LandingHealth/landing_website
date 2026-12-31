@@ -14,7 +14,6 @@ export const contactHref = `mailto:${contactEmail}`;
 export const patientSupportEmail = "evan@getlandinghealth.com";
 export const patientSupportPhone = { label: "(314) 691-1165", href: "tel:+13146911165" } as const;
 
-// The phone app opens these pages. They run no analytics and show no offers to clinics.
 export const patientPages: readonly string[] = ["/patient-privacy", "/patient-terms", "/support"];
 
 export type Announcement = { text: string; shortText: string; href: string; action: string };

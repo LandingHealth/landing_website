@@ -36,7 +36,6 @@ const nextConfig = {
     return [
       { source: "/apply", destination: "/careers#apply", permanent: false },
       { source: "/schedule", destination: "https://calendly.com/landinghealth", permanent: false },
-      // Temporary, so a browser asks again if these pages come back. RESTORE.md says how to bring them back.
       { source: "/revenue", destination: "/getting-started", permanent: false },
       { source: "/resources/clinic-planning", destination: "/getting-started", permanent: false },
       { source: "/resources", destination: "/product", permanent: false },

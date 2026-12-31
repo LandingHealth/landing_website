@@ -165,7 +165,7 @@ const google: PolicyPart = {
   id: "google",
   title: "Google connections in the admin dashboard",
   scope: "Data Landing gets from your Google account when you connect Google Calendar or Google Drive to the Landing admin dashboard.",
-  updated: "Updated December 25, 2026",
+  updated: "Updated December 31, 2026",
   rows: [
     {
       label: "About this part",
@@ -196,7 +196,7 @@ const google: PolicyPart = {
             Landing reads back the events it added so it can keep them in sync. If you delete one of them in Google, Landing adds it back. If you change its title, times, or status in Google, Landing overwrites your change the next time the event changes in Landing. To change or remove an event, change it in Landing.
           </p>
           <p>
-            Event titles go to Google exactly as you type them, so keep patient names out of them. Landing doesn’t send clinic, therapist, or patient records to Google.
+            Event titles go to Google exactly as you type them, so keep patient names out of them. The connections to Google Calendar and Google Drive don’t send clinic, therapist, or patient records to Google.
           </p>
         </div>
       ),
@@ -295,7 +295,7 @@ export const privacy: Policy = {
   title: "Privacy policy",
   description: "How Landing Health handles data from this website, patient and clinic data in Landing, automatic checks on the patient website, and Google connections in the admin dashboard.",
   lead: "Landing Health, Inc. runs this website, the Landing Health phone app, and the Landing websites for physical therapy clinics and their patients. Each part of this policy says what it covers.",
-  meta: "Updated December 29, 2026",
+  meta: "Updated December 31, 2026",
   parts: [
     website,
     patientData,

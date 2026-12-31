@@ -5,7 +5,7 @@ export const patientTerms: Policy = {
   title: "Patient terms of use",
   description: "The terms for patients who use the Landing Health phone app with their physical therapy clinic.",
   lead: "These terms cover the Landing Health phone app. The app is for patients who have an invitation from their physical therapy clinic or surgeon. In these terms, “we” means Landing Health, Inc., “you” means the patient, and “PT” means physical therapist.",
-  meta: "Updated December 29, 2026",
+  meta: "Updated December 31, 2026",
   parts: [
     {
       id: "app",

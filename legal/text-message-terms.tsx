@@ -85,6 +85,6 @@ export const textMessageTerms: Policy = {
   title: "Text message terms",
   description: "The terms for text message reminders from Landing Health: who gets them, how often, what they cost, and how to stop them.",
   lead: "Landing Health does not send text reminders to patients yet. These terms apply when the reminders start. They cover the optional text reminders Landing Health sends to physical therapy patients who sign up for them on the Landing patient website.",
-  meta: "Updated December 29, 2026",
+  meta: "Updated December 31, 2026",
   parts: [program, choice, limits],
 };

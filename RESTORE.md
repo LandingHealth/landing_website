@@ -1,19 +1,4 @@
-# Publish this site, or bring back the earlier one
-
-## Before this site goes live
-
-Do not publish until all three of these are done.
-
-1. **Support contact.** The support page shows Evan's email address and phone number. Both are in `lib/site.ts`. Send a test message from an address outside Landing and check that it arrives. The phone app must show the same email address.
-2. **Legal text.** Christian approves the wording, or Evan's side does if Christian does not answer. Set the date on the pages to the day they are published.
-3. **App and server releases.** The patient pages describe features that are not released yet. Check that patients have each one before you publish:
-   - Videos from the phone app go to the PT with no automatic check, no staff review, and no training.
-   - A patient can report a PT's message or video comment inside the app, and can block a PT and undo the block.
-   - The word check runs on messages and video comments from patients and PTs.
-   - The app and the server refuse a patient under 13.
-   - The app's name on the phone is Landing Health.
-
-   Then read the sentences about reports, blocks, and the word check again next to the released code, because they were written before the code was finished.
+# Bring back the earlier site
 
 ## The earlier site
 
